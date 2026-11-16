@@ -34,6 +34,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bump pipeline to nf-core template v4.1.0
 - Bump modules to latest versions
 
+## 3.0.3
+
+- set `outdir` type to `String` to prevent the exists check at pipeline start.
+
 ## 3.0.2
 
 - remove common plugins in favor of defining them in the nf-cmgg/configs, which will be used across all nf-cmgg pipelines. This allows for better version control and consistency across pipelines, as well as reducing the maintenance burden of keeping plugins up to date in multiple repositories.
