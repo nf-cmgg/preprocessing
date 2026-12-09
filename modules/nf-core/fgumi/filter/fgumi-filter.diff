@@ -1,11 +1,11 @@
 Changes in component 'nf-core/fgumi/filter'
-'modules/nf-core/fgumi/filter/meta.yml' is unchanged
 'modules/nf-core/fgumi/filter/environment.yml' is unchanged
+'modules/nf-core/fgumi/filter/meta.yml' is unchanged
 Changes in 'fgumi/filter/main.nf':
 --- modules/nf-core/fgumi/filter/main.nf
 +++ modules/nf-core/fgumi/filter/main.nf
-@@ -8,8 +8,7 @@
-         : 'community.wave.seqera.io/library/fgumi:0.4.0--1fb5dc6de05ce63b'}"
+@@ -11,8 +11,7 @@
+         : 'community.wave.seqera.io/library/fgumi:0.9.0--1f0a2f2a31a251a3'}"
  
      input:
 -    tuple val(meta), path(bam)
@@ -15,6 +15,8 @@ Changes in 'fgumi/filter/main.nf':
      val keep_rejected
  
 
+'modules/nf-core/fgumi/filter/.conda-lock/linux_amd64-bd-1f0a2f2a31a251a3_1.txt' is unchanged
+'modules/nf-core/fgumi/filter/.conda-lock/linux_arm64-bd-8555aea4f4d2153a_1.txt' is unchanged
 'modules/nf-core/fgumi/filter/tests/main.nf.test' is unchanged
 'modules/nf-core/fgumi/filter/tests/nextflow.config' is unchanged
 'modules/nf-core/fgumi/filter/tests/main.nf.test.snap' is unchanged

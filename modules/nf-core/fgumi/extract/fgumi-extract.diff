@@ -1,0 +1,63 @@
+Changes in component 'nf-core/fgumi/extract'
+'modules/nf-core/fgumi/extract/environment.yml' is unchanged
+Changes in 'fgumi/extract/meta.yml':
+--- modules/nf-core/fgumi/extract/meta.yml
++++ modules/nf-core/fgumi/extract/meta.yml
+@@ -29,6 +29,9 @@
+     - library:
+         type: string
+         description: Library name to store in the output BAM read group.
++    - sample:
++        type: string
++        description: Sample name to store in the output BAM read group (SM tag).
+ output:
+   bam:
+     - - meta:
+
+Changes in 'fgumi/extract/main.nf':
+--- modules/nf-core/fgumi/extract/main.nf
++++ modules/nf-core/fgumi/extract/main.nf
+@@ -11,7 +11,7 @@
+         : 'community.wave.seqera.io/library/fgumi:0.9.0--1f0a2f2a31a251a3'}"
+ 
+     input:
+-    tuple val(meta), path(reads), val(library)
++    tuple val(meta), path(reads), val(library), val(sample)
+ 
+     output:
+     tuple val(meta), path("*.bam"), emit: bam
+@@ -29,7 +29,7 @@
+         --inputs ${reads.join(' ')} \\
+         --output ${prefix}.bam \\
+         ${args} \\
+-        --sample ${prefix} \\
++        --sample "${sample}" \\
+         --library "${library}"
+     """
+ 
+
+'modules/nf-core/fgumi/extract/.conda-lock/linux_amd64-bd-1f0a2f2a31a251a3_1.txt' is unchanged
+'modules/nf-core/fgumi/extract/.conda-lock/linux_arm64-bd-8555aea4f4d2153a_1.txt' is unchanged
+Changes in 'fgumi/extract/tests/main.nf.test':
+--- modules/nf-core/fgumi/extract/tests/main.nf.test
++++ modules/nf-core/fgumi/extract/tests/main.nf.test
+@@ -26,6 +26,7 @@
+                         file(params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/fastq/test.umi_2.fastq.gz', checkIfExists: true)
+                     ],
+                     'illumina',
++                    'test_sample',
+                 ]
+                 """
+             }
+@@ -57,6 +58,7 @@
+                         file(params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/fastq/test.umi_2.fastq.gz', checkIfExists: true)
+                     ],
+                     'test',
++                    'test_sample',
+                 ]
+                 """
+             }
+
+'modules/nf-core/fgumi/extract/tests/nextflow.config' is unchanged
+'modules/nf-core/fgumi/extract/tests/main.nf.test.snap' is unchanged
+************************************************************

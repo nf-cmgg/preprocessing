@@ -52,34 +52,35 @@
                     },
                     "fgumi/extract": {
                         "branch": "master",
-                        "git_sha": "c3e04783b2ac99ffc011745ec092614a7bef86ca",
-                        "installed_by": ["modules"]
+                        "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/fgumi/extract/fgumi-extract.diff"
                     },
                     "fgumi/filter": {
                         "branch": "master",
-                        "git_sha": "c3e04783b2ac99ffc011745ec092614a7bef86ca",
+                        "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/fgumi/filter/fgumi-filter.diff"
                     },
                     "fgumi/group": {
                         "branch": "master",
-                        "git_sha": "c3e04783b2ac99ffc011745ec092614a7bef86ca",
+                        "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
                         "installed_by": ["modules"]
                     },
                     "fgumi/merge": {
                         "branch": "master",
-                        "git_sha": "c3e04783b2ac99ffc011745ec092614a7bef86ca",
+                        "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
                         "installed_by": ["modules"]
                     },
                     "fgumi/simplex": {
                         "branch": "master",
-                        "git_sha": "c3e04783b2ac99ffc011745ec092614a7bef86ca",
+                        "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/fgumi/simplex/fgumi-simplex.diff"
                     },
                     "fgumi/sort": {
                         "branch": "master",
-                        "git_sha": "c3e04783b2ac99ffc011745ec092614a7bef86ca",
+                        "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
                         "installed_by": ["modules"]
                     },
                     "gnu/sort": {

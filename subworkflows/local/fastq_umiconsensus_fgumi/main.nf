@@ -23,7 +23,7 @@ workflow FASTQ_UMICONSENSUS_FGUMI {
     // Step 1: build an unmapped BAM with UMI tags from input FASTQ.
     FGUMI_EXTRACT(
         ch_meta_fastqs
-            .map { meta, fastqs -> [meta, fastqs, (meta.readgroup?.LB ?: meta.library ?: meta.id)] }
+            .map { meta, fastqs -> [meta, fastqs, (meta.readgroup?.LB ?: meta.library ?: meta.id), (meta.readgroup?.SM ?: meta.samplename ?: meta.id)] }
     )
 
     FGUMI_SORT(
