@@ -75,6 +75,8 @@ When `call_consensus` is enabled, the fgumi SNAP/zipper stages require consisten
 
 When `call_consensus` is enabled, fgumi extraction defaults to `fgumi_extract_mode: read_structures` with `fgumi_read_structure_r1: 3M3S+T` and `fgumi_read_structure_r2: +T`. For legacy read-name UMI formats, set `fgumi_extract_mode: read_names`.
 
+When `call_consensus` is enabled, the `SM` tag of the consensus CRAM `@RG` header line is set to the `samplename` of the samplesheet.
+
 An [example samplesheet](../tests/inputs/test.yml) has been provided with the pipeline.
 
 ### Flowcell samplesheet

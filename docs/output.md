@@ -38,6 +38,8 @@ A separate directory will be created in the output directory for each sample con
   - `multiqc/`: Directory containing the MultiQC report for the sample or library
   </details>
 
+For samples with `call_consensus` enabled, the CRAM contains a single `@RG` line (`ID:A`) with `SM` set to the sample name and one `@PG` line per `fgumi` command. The consensus header line `@CO Read group A contains consensus reads generated from 1 input read groups.` may appear twice; this is a known `fgumi zipper` behaviour and is harmless.
+
 ### Extra outputs for flowcell inputs
 
 Some additional files will be created when a flowcell input has been used.
