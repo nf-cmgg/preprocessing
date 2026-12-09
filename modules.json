@@ -53,8 +53,7 @@
                     "fgumi/extract": {
                         "branch": "master",
                         "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
-                        "installed_by": ["modules"],
-                        "patch": "modules/nf-core/fgumi/extract/fgumi-extract.diff"
+                        "installed_by": ["modules"]
                     },
                     "fgumi/filter": {
                         "branch": "master",

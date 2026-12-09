@@ -11,7 +11,7 @@ process FGUMI_EXTRACT {
         : 'community.wave.seqera.io/library/fgumi:0.9.0--1f0a2f2a31a251a3'}"
 
     input:
-    tuple val(meta), path(reads), val(library), val(sample)
+    tuple val(meta), path(reads), val(library)
 
     output:
     tuple val(meta), path("*.bam"), emit: bam
@@ -29,7 +29,7 @@ process FGUMI_EXTRACT {
         --inputs ${reads.join(' ')} \\
         --output ${prefix}.bam \\
         ${args} \\
-        --sample "${sample}" \\
+        --sample ${prefix} \\
         --library "${library}"
     """
 
