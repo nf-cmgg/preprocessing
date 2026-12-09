@@ -4,7 +4,7 @@ process FGUMI_SNAPZIPSORT {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'oras://community.wave.seqera.io/library/fgumi_snap-aligner:b15ee733f4c1f449'
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2f/2f06817f785b22c4c0af9f68346d2683daee52d0b74450dcb7b09cbd1571dc69/data'
         : 'community.wave.seqera.io/library/fgumi_snap-aligner:5d098b2af4cfd971'}"
 
     input:
