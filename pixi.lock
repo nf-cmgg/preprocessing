@@ -20,7 +20,7 @@ environments:
             linux-64:
                 - conda: https://conda.anaconda.org/bioconda/noarch/nextflow-26.10.7-h2a3209d_0.conda
                 - conda: https://conda.anaconda.org/bioconda/noarch/nf-core-4.2.2-pyhdfd78af_1.conda
-                - conda: https://conda.anaconda.org/bioconda/noarch/nf-metro-2.1.0-pyhdfd78af_0.conda
+                - conda: https://conda.anaconda.org/bioconda/noarch/nf-metro-3.3.0-pyhdfd78af_0.conda
                 - conda: https://conda.anaconda.org/bioconda/noarch/nf-test-0.9.5-h2a3209d_0.conda
                 - conda: https://conda.anaconda.org/bioconda/noarch/piper-0.15.2-pyhdfd78af_0.conda
                 - conda: https://conda.anaconda.org/bioconda/noarch/pyfaidx-0.9.4-pyhdfd78af_0.conda
@@ -307,7 +307,7 @@ environments:
             osx-arm64:
                 - conda: https://conda.anaconda.org/bioconda/noarch/nextflow-26.10.7-h2a3209d_0.conda
                 - conda: https://conda.anaconda.org/bioconda/noarch/nf-core-4.2.2-pyhdfd78af_1.conda
-                - conda: https://conda.anaconda.org/bioconda/noarch/nf-metro-2.1.0-pyhdfd78af_0.conda
+                - conda: https://conda.anaconda.org/bioconda/noarch/nf-metro-3.3.0-pyhdfd78af_0.conda
                 - conda: https://conda.anaconda.org/bioconda/noarch/nf-test-0.9.5-h2a3209d_0.conda
                 - conda: https://conda.anaconda.org/bioconda/noarch/piper-0.15.2-pyhdfd78af_0.conda
                 - conda: https://conda.anaconda.org/bioconda/noarch/pyfaidx-0.9.4-pyhdfd78af_0.conda
@@ -602,9 +602,9 @@ packages:
               - nf-core >=4.2.2,<5.0a0
       size: 522390
       timestamp: 1794884546290
-    - conda: https://conda.anaconda.org/bioconda/noarch/nf-metro-2.1.0-pyhdfd78af_0.conda
-      sha256: 440a5168b1bd4cfb65a7f2011e0b83b82b18d4f17f31cfb3515f6d882cb2bfc6
-      md5: 8b859f18f328e2e8d0e6fc80c30b311d
+    - conda: https://conda.anaconda.org/bioconda/noarch/nf-metro-3.3.0-pyhdfd78af_0.conda
+      sha256: 1843a9698def2552f94e36871b116f2ab1da5346e588b301f3ae7528751ff99d
+      md5: 1e5e122aec905037b6f9b5f99f9c0952
       depends:
           - av >=13
           - click >=8.0
@@ -615,13 +615,16 @@ packages:
           - networkx >=3.0
           - pillow >=9.0
           - python >=3.11
+          - pyyaml >=6
           - resvg-py >=0.5
+          - rich >=13
+          - rich-click >=1.8
       license: MIT
       run_exports:
           weak:
-              - nf-metro >=2.1.0,<3.0a0
-      size: 1051974
-      timestamp: 1789474956901
+              - nf-metro >=3.3.0,<4.0a0
+      size: 1216243
+      timestamp: 1796289730606
     - conda: https://conda.anaconda.org/bioconda/noarch/nf-test-0.9.5-h2a3209d_0.conda
       sha256: a99f62b01c74b01854c01bdebe765110f4754e2245ec536df10a521ad96befd5
       md5: 394b91381c88e5c7df30b7e34fefd6e5
