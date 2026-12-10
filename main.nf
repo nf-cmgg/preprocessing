@@ -16,6 +16,7 @@
 include { PIPELINE_INITIALISATION } from './subworkflows/local/utils_nfcore_preprocessing_pipeline'
 include { PREPROCESSING           } from './workflows/preprocessing'
 include { PIPELINE_COMPLETION     } from './subworkflows/local/utils_nfcore_preprocessing_pipeline'
+include { samplePublishDir        } from './subworkflows/local/utils_nfcmgg_preprocessing_pipeline'
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     RUN MAIN WORKFLOW
@@ -39,16 +40,16 @@ params {
     genomes: Map = [:]
 
     // Specify how many reads each split of a FastQ file contains. Set 0 to turn off splitting at all.
-    split_fastq: Integer = 100000000
+    split_fastq: Integer = 0
 
     // Directory containing gene list bed files for granular coverage analysis
     genelists: Path?
 
     // Git commit id for Institutional configs.
-    custom_config_version: String = 'main'
+    custom_config_version: String = 'master'
 
-    // Base directory for custom configs.
-    custom_config_base: String = 'https://raw.githubusercontent.com/nf-cmgg/configs/main'
+    // Base directory for Institutional configs.
+    custom_config_base: String = 'https://raw.githubusercontent.com/nf-core/configs/master'
 
     // Institutional config name.
     config_profile_name: String?
@@ -108,13 +109,7 @@ params {
     show_hidden: Boolean = false
 
     // Directory / URL base for iGenomes references.
-    igenomes_base: String = '/references/'
-
-    // Do not load the iGenomes reference config.
-    igenomes_ignore: Boolean = false
-
-    // Name of iGenomes reference.
-    genome: String?
+    igenomes_base: String = '/references'
 }
 
 workflow {
@@ -126,6 +121,7 @@ workflow {
     PIPELINE_INITIALISATION(
         params.version,
         params.validate_params,
+        params.monochrome_logs,
         args,
         params.outdir,
         params.input,
@@ -145,7 +141,7 @@ workflow {
             ? [file("${projectDir}/assets/multiqc_config.yml", checkIfExists: true), params.multiqc_config]
             : [file("${projectDir}/assets/multiqc_config.yml", checkIfExists: true)],
         params.multiqc_logo ? params.multiqc_logo : [],
-        params.multiqc_methods_description ? params.multiqc_methods_description : file("${projectDir}/assets/methods_description_template.yml", checkIfExists: true),
+        params.multiqc_methods_description,
         params.outdir,
     )
 
@@ -235,253 +231,258 @@ output {
     }
     demultiplex_interop {
         path { _meta, bin ->
-            bin >> "Interop/${bin.name}"
+            bin >> "InterOp/${bin.name}"
         }
     }
     fastq {
         path { meta, fastq ->
-            fastq >> (meta.library ? "${meta.library}/${meta.samplename}/${fastq.name}" : "${meta.samplename}/${fastq.name}")
+            fastq >> "${samplePublishDir(meta)}/${fastq.name}"
         }
     }
     falco_html {
         path { meta, html ->
-            html >> (meta.library ? "${meta.library}/${meta.samplename}/${html.name}" : "${meta.samplename}/${html.name}")
+            html >> "${samplePublishDir(meta)}/${html.name}"
         }
     }
     falco_txt {
         path { meta, txt ->
-            txt >> (meta.library ? "${meta.library}/${meta.samplename}/${txt.name}" : "${meta.samplename}/${txt.name}")
+            txt >> "${samplePublishDir(meta)}/${txt.name}"
         }
     }
     fastp_json {
         path { meta, json ->
-            json >> (meta.library ? "${meta.library}/${meta.samplename}/${json.name}" : "${meta.samplename}/${json.name}")
+            json >> "${samplePublishDir(meta)}/${json.name}"
         }
     }
     fastp_html {
         path { meta, html ->
-            html >> (meta.library ? "${meta.library}/${meta.samplename}/${html.name}" : "${meta.samplename}/${html.name}")
+            html >> "${samplePublishDir(meta)}/${html.name}"
         }
     }
     crams {
         path { meta, cram, crai ->
-            cram >> (meta.library ? "${meta.library}/${meta.samplename}/${meta.samplename}.cram" : "${meta.samplename}/${meta.samplename}.cram")
-            crai >> (meta.library ? "${meta.library}/${meta.samplename}/${meta.samplename}.cram.crai" : "${meta.samplename}/${meta.samplename}.cram.crai")
+            cram >> "${samplePublishDir(meta)}/${meta.samplename}.cram"
+            crai >> "${samplePublishDir(meta)}/${meta.samplename}.cram.crai"
         }
     }
     rna_splice_junctions {
         path { meta, sjt ->
-            sjt >> (meta.library ? "${meta.library}/${meta.samplename}/${sjt.name}" : "${meta.samplename}/${sjt.name}")
+            sjt >> "${samplePublishDir(meta)}/${sjt.name}"
         }
     }
     rna_junctions {
         path { meta, junctions ->
-            junctions >> (meta.library ? "${meta.library}/${meta.samplename}/${junctions.name}" : "${meta.samplename}/${junctions.name}")
+            junctions >> "${samplePublishDir(meta)}/${junctions.name}"
         }
     }
     align_reports {
         path { meta, log ->
-            log >> (meta.library ? "${meta.library}/${meta.samplename}/${log.name}" : "${meta.samplename}/${log.name}")
+            log >> "${samplePublishDir(meta)}/${log.name}"
         }
     }
     sormadup_metrics {
         path { meta, metrics ->
-            metrics >> (meta.library ? "${meta.library}/${meta.samplename}/${meta.samplename}.duplicate_metrics.txt" : "${meta.samplename}/${meta.samplename}.duplicate_metrics.txt")
+            metrics >> "${samplePublishDir(meta)}/${meta.samplename}.duplicate_metrics.txt"
         }
     }
     mosdepth_global {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     mosdepth_summary {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     mosdepth_regions {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     mosdepth_per_base_d4 {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     mosdepth_per_base_bed {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     mosdepth_per_base_csi {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     mosdepth_regions_bed {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     mosdepth_regions_csi {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     mosdepth_quantized_bed {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     mosdepth_quantized_csi {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     mosdepth_thresholds_bed {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     mosdepth_thresholds_csi {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     samtools_coverage {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     panelcoverage {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     samtools_stats {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     samtools_flagstat {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     samtools_idxstats {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_alignment_metrics {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_base_dist {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_mean_qual {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_qual_dist {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_error_mismatch {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_error_overlap {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_error_indel {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_gcbias_detail {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_gcbias_summary {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_hybcap_metrics {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_hybcap_per_target {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_hybcap_per_base {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_isize_metrics {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_isize_histogram {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_wgs_metrics {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_wgs_coverage {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
+        }
+    }
+    riker_wgs_per_base_bw {
+        path { meta, _file ->
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_pdf {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_rna_biotype {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_rna_insert_size_histogram {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_rna_insert_size {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     riker_rna_metrics {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     md5sums {
         path { meta, _file ->
-            return (meta.library ? "${meta.library}/${meta.samplename}/" : "${meta.samplename}/")
+            return "${samplePublishDir(meta)}/"
         }
     }
     multiqcsav_report {

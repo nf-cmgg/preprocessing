@@ -4,16 +4,17 @@ Changes in component 'nf-core/fgumi/simplex'
 Changes in 'fgumi/simplex/main.nf':
 --- modules/nf-core/fgumi/simplex/main.nf
 +++ modules/nf-core/fgumi/simplex/main.nf
-@@ -11,8 +11,7 @@
+@@ -11,9 +11,7 @@
          : 'community.wave.seqera.io/library/fgumi:0.9.0--1f0a2f2a31a251a3'}"
  
      input:
 -    tuple val(meta), path(grouped_bam)
 -    val min_reads
-+    tuple val(meta), path(grouped_bam), val(min_reads)
-     val keep_rejected
+-    val keep_rejected
++    tuple val(meta), path(grouped_bam), val(min_reads), val(keep_rejected)
  
      output:
+     tuple val(meta), path("${prefix}.bam"), emit: bam
 
 'modules/nf-core/fgumi/simplex/.conda-lock/linux_amd64-bd-1f0a2f2a31a251a3_1.txt' is unchanged
 'modules/nf-core/fgumi/simplex/.conda-lock/linux_arm64-bd-8555aea4f4d2153a_1.txt' is unchanged

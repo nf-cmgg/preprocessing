@@ -1,8 +1,7 @@
 #!/usr/bin/env nextflow
 
 // MODULES
-include { FGUMI_EXTRACT                              } from "../../../modules/nf-core/fgumi/extract/main.nf"
-include { FGUMI_SORT                                 } from "../../../modules/nf-core/fgumi/sort/main.nf"
+include { FGUMI_EXTRACTSORT                          } from "../../../modules/local/fgumi/extractsort/main.nf"
 include { FGUMI_FILTER                               } from "../../../modules/nf-core/fgumi/filter/main.nf"
 include { FGUMI_GROUP                                } from "../../../modules/nf-core/fgumi/group/main.nf"
 include { FGUMI_MERGE                                } from "../../../modules/nf-core/fgumi/merge/main.nf"
@@ -21,29 +20,15 @@ workflow FASTQ_UMICONSENSUS_FGUMI {
     main:
     // Step numbers follow the fgumi basic workflow terminology (this path executes steps 1, 3, 4, 5, and 7).
     // Step 1: build an unmapped BAM with UMI tags from input FASTQ.
-    FGUMI_EXTRACT(
-        ch_meta_fastqs
-            .map { meta, fastqs -> [meta, fastqs, (meta.readgroup?.LB ?: meta.library ?: meta.id)] }
-    )
-
-    FGUMI_SORT(
-        FGUMI_EXTRACT.out.bam
+    FGUMI_EXTRACTSORT(
+        ch_meta_fastqs.map { meta, fastqs -> [meta, fastqs, (meta.readgroup?.LB ?: meta.library ?: meta.id)] }
     )
 
     // Step 3: align with SNAP, zipper tags back, then template-coordinate sort.
     RAW_FGUMI_SNAPZIPSORT(
-        FGUMI_SORT.out.bam
-            .join(ch_meta_fastqs)
-            .map { meta, ubams, _fastqs ->
-                [
-                    meta,
-                    ubams,
-                    getGenomeAttribute(meta.genome_data, 'snap'),
-                    getGenomeAttribute(meta.genome_data, 'fasta'),
-                    getGenomeAttribute(meta.genome_data, 'fai'),
-                    getGenomeAttribute(meta.genome_data, 'dict')
-                ]
-            },
+        FGUMI_EXTRACTSORT.out.bam.map { meta, ubams ->
+            [meta, ubams, getGenomeAttribute(meta.genome_data, 'snap'), getGenomeAttribute(meta.genome_data, 'fasta'), getGenomeAttribute(meta.genome_data, 'fai'), getGenomeAttribute(meta.genome_data, 'dict')]
+        }
     )
 
     def ch_merge_input = RAW_FGUMI_SNAPZIPSORT.out.bam
@@ -83,8 +68,7 @@ workflow FASTQ_UMICONSENSUS_FGUMI {
     )
 
     FGUMI_SIMPLEX(
-        FGUMI_GROUP.out.bam.map { meta, bams -> [meta, bams, meta.fgumi_simplex_min_reads] },
-        false,
+        FGUMI_GROUP.out.bam.map { meta, bams -> [meta, bams, meta.fgumi_simplex_min_reads, false] }
     )
 
     // Step 7: filter consensus reads, then coordinate-sort/index for downstream CRAM conversion.
@@ -97,17 +81,9 @@ workflow FASTQ_UMICONSENSUS_FGUMI {
     )
 
     UMI_FGUMI_SNAPZIPSORT(
-        FGUMI_FILTER.out.bam
-            .map { meta, filtered_bams ->
-                [
-                    meta,
-                    filtered_bams,
-                    getGenomeAttribute(meta.genome_data, 'snap'),
-                    getGenomeAttribute(meta.genome_data, 'fasta'),
-                    getGenomeAttribute(meta.genome_data, 'fai'),
-                    getGenomeAttribute(meta.genome_data, 'dict')
-                ]
-            }
+        FGUMI_FILTER.out.bam.map { meta, filtered_bams ->
+            [meta, filtered_bams, getGenomeAttribute(meta.genome_data, 'snap'), getGenomeAttribute(meta.genome_data, 'fasta'), getGenomeAttribute(meta.genome_data, 'fai'), getGenomeAttribute(meta.genome_data, 'dict')]
+        }
     )
 
     emit:

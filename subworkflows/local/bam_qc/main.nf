@@ -88,16 +88,8 @@ workflow BAM_QC {
             def filtered_genelists = (meta.tag && meta.tag.toLowerCase() == "seqcap")
                 ? genelists.findAll { genelist -> genelist.name.toLowerCase().contains("seqcap") }
                 : genelists.findAll { genelist -> !genelist.name.toLowerCase().contains("seqcap") }
-
-            if (filtered_genelists.size() > 0) {
-                return [
-                    meta,
-                    bed,
-                    index,
-                    filtered_genelists,
-                ]
-            }
-        }
+            return [meta, bed, index, filtered_genelists]
+        }.filter { _meta, _bed, _index, filtered_genelists -> filtered_genelists.size() > 0 }
     )
 
     emit:
@@ -130,6 +122,7 @@ workflow BAM_QC {
     riker_isize_histogram           = RIKER_MULTI.out.isize_histogram
     riker_wgs_metrics               = RIKER_MULTI.out.wgs_metrics
     riker_wgs_coverage              = RIKER_MULTI.out.wgs_coverage
+    riker_wgs_per_base_bw           = RIKER_MULTI.out.wgs_per_base_bw
     riker_pdf                       = RIKER_MULTI.out.pdf
     riker_rna_biotype               = RIKER_MULTI.out.rna_biotype
     riker_rna_insert_size_histogram = RIKER_MULTI.out.rna_insert_size_histogram

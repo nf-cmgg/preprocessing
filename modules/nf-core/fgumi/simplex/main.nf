@@ -11,8 +11,7 @@ process FGUMI_SIMPLEX {
         : 'community.wave.seqera.io/library/fgumi:0.9.0--1f0a2f2a31a251a3'}"
 
     input:
-    tuple val(meta), path(grouped_bam), val(min_reads)
-    val keep_rejected
+    tuple val(meta), path(grouped_bam), val(min_reads), val(keep_rejected)
 
     output:
     tuple val(meta), path("${prefix}.bam"), emit: bam

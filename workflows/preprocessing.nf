@@ -20,8 +20,7 @@ include { BAM_QC                      } from '../subworkflows/local/bam_qc'
 include { FASTQ_TO_CRAM               } from '../subworkflows/local/fastq_to_aligned_cram'
 
 // Functions
-include { getReadgroupsFromBclconvert } from '../subworkflows/local/utils_nfcmgg_preprocessing_pipeline'
-include { getReadgroupFromFastq       } from '../subworkflows/local/utils_nfcmgg_preprocessing_pipeline'
+include { associateSampleinfo ; getReadgroupsFromBclconvert ; getReadgroupFromFastq } from '../subworkflows/local/utils_nfcmgg_preprocessing_pipeline'
 include { paramsSummaryMap            } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc        } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { softwareVersionsToYAML      } from '../subworkflows/nf-core/utils_nfcore_pipeline'
@@ -82,7 +81,7 @@ workflow PREPROCESSING {
             return [meta, file(reports).resolve("fastq_list.csv")]
         },
         BCLCONVERT.out.fastq,
-    ).dump(tag: "DEMULTIPLEX: fastq with meta", pretty: true).map { meta, fastq -> [meta.readgroup.SM, meta, fastq] }.set { ch_demultiplexed_fastq }
+    ).dump(tag: "DEMULTIPLEX: fastq with meta", pretty: true).set { ch_demultiplexed_fastq }
 
     // Run QC
     ch_mqcsav_input = ch_illumina_flowcell.flowcell
@@ -109,12 +108,10 @@ workflow PREPROCESSING {
     ch_illumina_flowcell.info
         .flatten()
         .transpose()
-        .map { sampleinfo -> [sampleinfo.samplename, sampleinfo] }
         .set { ch_sampleinfo }
 
-    ch_demultiplexed_fastq
-        .combine(ch_sampleinfo, by: 0)
-        .map { _samplename, meta, fastq, sampleinfo ->
+    associateSampleinfo(ch_demultiplexed_fastq, ch_sampleinfo)
+        .map { meta, fastq, sampleinfo ->
             def new_rg = [:]
             if (sampleinfo.library) {
                 new_rg = meta.readgroup + ['LB': sampleinfo.library]
@@ -148,7 +145,7 @@ workflow PREPROCESSING {
             // add readgroup metadata
             // if the sample name starts with "snp_", remove it so the sampletracking works later on.
             def samplename = meta.samplename.startsWith("snp_") ? meta.samplename.substring(4) : meta.samplename
-            def rg = getReadgroupFromFastq(fastq[0], samplename, meta.library, meta.platform)
+            def rg = getReadgroupFromFastq(fastq[0], samplename, meta.library, meta.sequencing_center)
             def meta_with_readgroup = meta + ['single_end': single_end, 'readgroup': rg]
             return [meta_with_readgroup, fastq]
         }
@@ -172,6 +169,9 @@ workflow PREPROCESSING {
                 else if (meta.organism ==~ /(?i)Danio[\s_]rerio/) {
                     meta = meta + ["genome": "GRCz11"]
                 }
+                else if (meta.organism ==~ /(?i)Equus[\s_]caballus/) {
+                    meta = meta + ["genome": "EquCab2"]
+                }
                 else {
                     meta = meta + ["genome": null]
                 }
@@ -184,7 +184,7 @@ workflow PREPROCESSING {
             }
             return [meta, reads]
         }
-        .map { meta, reads -> [meta.samplename, [meta, reads]] }
+        .map { meta, reads -> [[meta.samplename, meta.library], [meta, reads]] }
         .groupTuple()
         .map { _samplename, meta_fastq -> [meta_fastq, meta_fastq.size()] }
         .transpose()
@@ -193,7 +193,7 @@ workflow PREPROCESSING {
             return [meta - meta.subMap('fcid', 'lane'), fastq]
         }
         .branch { meta, _reads ->
-            supported: meta.genome_data instanceof Map && meta.genome_data.size() > 0 && (meta.aligner && meta.aligner != "false")
+            supported: meta.genome_data instanceof Map && meta.genome_data.size() > 0 && meta.aligner
             other: true
         }
         .set { ch_fastq_per_sample }
@@ -230,7 +230,7 @@ workflow PREPROCESSING {
     // edit meta.id to match sample name
     FASTP.out.reads
         .map { meta, reads ->
-            def read_files = meta.single_end.toBoolean() ? reads : reads.sort { a, b -> a.getName().tokenize('.')[0] <=> b.getName().tokenize('.')[0] }.collate(2)
+            def read_files = meta.single_end.toBoolean() ? reads : reads.sort { fq -> fq.name }.collate(2)
             return [
                 meta + [chunks: read_files instanceof List ? read_files.size() : [read_files].size()],
                 read_files,
@@ -375,7 +375,7 @@ workflow PREPROCESSING {
     // MODULE: MultiQC
     //
     // summary files without meta, e.g. versions, params
-    summary_params = paramsSummaryMap(workflow, parameters_schema: "nextflow_schema.json")
+    summary_params = paramsSummaryMap(parameters_schema: "nextflow_schema.json")
     ch_workflow_summary = channel.value(paramsSummaryMultiqc(summary_params))
     ch_methods_description = channel.value(multiqc_methods_description ? methodsDescriptionText(multiqc_methods_description) : "")
 
@@ -454,6 +454,7 @@ workflow PREPROCESSING {
     riker_isize_histogram           = BAM_QC.out.riker_isize_histogram
     riker_wgs_metrics               = BAM_QC.out.riker_wgs_metrics
     riker_wgs_coverage              = BAM_QC.out.riker_wgs_coverage
+    riker_wgs_per_base_bw           = BAM_QC.out.riker_wgs_per_base_bw
     riker_pdf                       = BAM_QC.out.riker_pdf
     riker_rna_biotype               = BAM_QC.out.riker_rna_biotype
     riker_rna_insert_size_histogram = BAM_QC.out.riker_rna_insert_size_histogram

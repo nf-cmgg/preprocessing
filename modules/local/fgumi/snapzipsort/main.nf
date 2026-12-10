@@ -40,12 +40,14 @@ process FGUMI_SNAPZIPSORT {
         ${args} \\
     | fgumi sort \\
         --input - \\
-        --output ${prefix}.intermediate.bam \\
+        --output - \\
         --threads ${task.cpus} \\
-        ${args2}
-
-    fgumi zipper \\
-        --input ${prefix}.intermediate.bam \\
+        --max-memory ${task.memory.toGiga() / task.cpus}G \\
+        --tmp-dir ./tmp_sort1 \\
+        ${args2} \\
+    | fgumi zipper \\
+        --input - \\
+        --output - \\
         --unmapped ${unmapped_bam} \\
         --reference ${fasta} \\
         --threads ${task.cpus} \\
@@ -54,6 +56,8 @@ process FGUMI_SNAPZIPSORT {
         --input - \\
         --output ${prefix}.bam \\
         --threads ${task.cpus} \\
+        --max-memory ${task.memory.toGiga() / task.cpus}G \\
+        --tmp-dir ./tmp_sort2 \\
         ${args4}
     """
 
