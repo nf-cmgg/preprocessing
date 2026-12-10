@@ -28,6 +28,8 @@
 
   > Vasimuddin M, Misra S, Li H, Aluru S. Efficient Architecture-Aware Acceleration of BWA-MEM for Multicore Systems. 2019 IEEE International Parallel and Distributed Processing Symposium (IPDPS), 2019, pp. 314-324. doi: 10.1109/IPDPS.2019.00041.
 
+- [BWA-MEM3](https://github.com/fg-labs/bwa-mem3)
+
 - [DRAGMAP](https://github.com/Illumina/DRAGMAP)
 
 - [Falco](https://pubmed.ncbi.nlm.nih.gov/33552473/)

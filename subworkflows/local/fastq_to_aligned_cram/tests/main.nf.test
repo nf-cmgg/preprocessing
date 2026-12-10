@@ -210,9 +210,8 @@ nextflow_workflow {
                         fgumi_read_structure_r1: "3M3S+T",
                         fgumi_read_structure_r2: "+T",
                         fgumi_simplex_min_reads: 1,
-                        fgumi_snap_ignore_mismatched_pairs: false,
                         genome_data: [
-                            snap: "s3://test-data/genomics/homo_sapiens/genome/snap/",
+                            bwamem3: "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
                             fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
                             fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
                             dict: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict"
@@ -222,8 +221,8 @@ nextflow_workflow {
                         file("https://github.com/nf-cmgg/test-datasets/raw/main/data/genomics/homo_sapiens/illumina/fastq/sample1_S31_R1_001.fastq.gz", checkIfExists: true),
                         file("https://github.com/nf-cmgg/test-datasets/raw/main/data/genomics/homo_sapiens/illumina/fastq/sample1_S31_R2_001.fastq.gz", checkIfExists: true)
                     ],
-                    "snap", // aligner
-                    file("s3://test-data/genomics/homo_sapiens/genome/snap/", checkIfExists: true),
+                    "bwamem3", // aligner
+                    file("s3://test-data/genomics/homo_sapiens/genome/bwamem3/", checkIfExists: true),
                     file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"),
                     file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai"),
                     []

@@ -7,7 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 3.1.0
 
-- Fix `@RG SM` tag in fgumi consensus CRAMs (now the sample name instead of `<id>.fgumi.unmapped`) by setting the `FGUMI_EXTRACTSORT` prefix to the sample name, which the module uses for `--sample`.
+- Refactor UMI consensus subworkflow (`FASTQ_UMICONSENSUS_FGUMI`) to a 2-phase `fgumi runall` hybrid using `bwa-mem3` (`extract..sort`, conditional `fgumi merge` for multi-lane/split-FASTQ inputs, and `group..filter --realign`), dropping SNAP from UMI consensus and removing the unused `fgumi_snap_ignore_mismatched_pairs` samplesheet parameter.
+- Fix `@RG SM` tag in fgumi consensus CRAMs (now the sample name instead of `<id>.fgumi.unmapped`) by setting `--extract::sample` to the sample name.
 - Bump fgumi to 0.9.0, which writes a single `@PG` record per command and no longer produces compound `@PG` IDs in consensus CRAM headers.
 - Add `bwamem3` aligner support
 - Set default `split_fastq` parameter to 0, disabling FastQ splitting by default.

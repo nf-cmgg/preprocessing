@@ -1,0 +1,61 @@
+Changes in component 'nf-core/fgumi/runall'
+'modules/nf-core/fgumi/runall/environment.yml' is unchanged
+'modules/nf-core/fgumi/runall/meta.yml' is unchanged
+Changes in 'fgumi/runall/main.nf':
+--- modules/nf-core/fgumi/runall/main.nf
++++ modules/nf-core/fgumi/runall/main.nf
+@@ -11,14 +11,16 @@
+         : 'community.wave.seqera.io/library/bwa-mem3_fgumi_coreutils_findutils:586e53443c420260'}"
+ 
+     input:
+-    tuple val(meta), path(reads), val(library)
+-    tuple val(meta2), path(fasta), path(fai), path(dict)
+-    tuple val(meta3), path(index)
++    tuple val(meta), path(reads), val(library), path(fasta), path(fai), path(dict), path(index)
+     val start_from
+     val stop_after
+ 
+     output:
+     tuple val(meta), path("${prefix}.bam"), emit: bam
++    tuple val(meta), path("${prefix}.family_size_histogram.txt"), emit: histogram, optional: true
++    tuple val(meta), path("${prefix}.grouping_metrics.txt"), emit: grouping_metrics, optional: true
++    tuple val(meta), path("${prefix}.simplex.stats.txt"), emit: consensus_metrics, optional: true
++    tuple val(meta), path("${prefix}.filter.stats.txt"), emit: filtering_metrics, optional: true
+     tuple val("${task.process}"), val('fgumi'), eval('fgumi --version | sed "s/^fgumi //"'), topic: versions, emit: versions_fgumi
+     tuple val("${task.process}"), val('bwamem3'), eval("bwa-mem3 version | sed -nE '1 s/^([0-9]+(\\.[0-9]+)+).*/\\1/p'"), topic: versions, emit: versions_bwamem3
+ 
+@@ -28,8 +30,9 @@
+     script:
+     def args = task.ext.args ?: ''
+     prefix = task.ext.prefix ?: "${meta.id}"
++    def sample = meta.readgroup?.SM ?: meta.samplename ?: meta.id
+     def input = start_from == 'extract'
+-        ? "--extract::inputs ${reads} --extract::sample ${meta.id} --extract::library ${library}"
++        ? "--extract::inputs ${reads} --extract::sample ${sample} --extract::library ${library}"
+         : "--input ${reads}"
+     if ("${reads}" == "${prefix}.bam") {
+         error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
+@@ -63,7 +66,16 @@
+ 
+     stub:
+     prefix = task.ext.prefix ?: "${meta.id}"
++    def touch_metrics = start_from == 'group'
++        ? """
++        touch ${prefix}.family_size_histogram.txt
++        touch ${prefix}.grouping_metrics.txt
++        touch ${prefix}.simplex.stats.txt
++        touch ${prefix}.filter.stats.txt
++        """.stripIndent()
++        : ''
+     """
+     touch ${prefix}.bam
++    ${touch_metrics}
+     """
+ }
+
+'modules/nf-core/fgumi/runall/.conda-lock/linux_amd64-bd-586e53443c420260_1.txt' is unchanged
+'modules/nf-core/fgumi/runall/.conda-lock/linux_arm64-bd-71ad13ee1b34247b_1.txt' is unchanged
+'modules/nf-core/fgumi/runall/tests/main.nf.test' is unchanged
+'modules/nf-core/fgumi/runall/tests/nextflow.config' is unchanged
+'modules/nf-core/fgumi/runall/tests/main.nf.test.snap' is unchanged
+************************************************************

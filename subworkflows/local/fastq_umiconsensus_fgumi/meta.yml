@@ -1,18 +1,14 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
 name: "FASTQ_UMICONSENSUS_FGUMI"
-description: Extract UMIs, consensus-call with fgumi, and SNAP-align
+description: Extract UMIs, align with bwa-mem3, and consensus-call with fgumi runall
 keywords:
   - umi
   - fgumi
-  - snap
+  - bwa-mem3
   - consensus
 components:
-  - fgumi/extract
-  - fgumi/filter
-  - fgumi/group
   - fgumi/merge
-  - fgumi/simplex
-  - fgumi/snapzipsort
+  - fgumi/runall
   - getgenomeattribute
 input:
   - ch_meta_fastqs:
@@ -25,9 +21,9 @@ output:
   - bam:
       type: file
       description: |
-        Coordinate-sorted BAM and index.
+        Coordinate-sorted BAM with empty index placeholder (indexed during CRAM conversion).
 
-        Structure: [ val(meta), path(bam), path(bai) ]
+        Structure: [ val(meta), path(bam), val([]) ]
   - grouping_metrics:
       type: file
       description: fgumi group metrics

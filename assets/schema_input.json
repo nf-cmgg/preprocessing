@@ -85,12 +85,6 @@
                 "minimum": 1,
                 "description": "Minimum number of reads required per UMI family for fgumi simplex consensus generation."
             },
-            "fgumi_snap_ignore_mismatched_pairs": {
-                "meta": ["fgumi_snap_ignore_mismatched_pairs"],
-                "type": "boolean",
-                "default": true,
-                "description": "Pass -I to SNAP to ignore mismatched read IDs in paired-end input."
-            },
             "skip_trimming": {
                 "meta": ["skip_trimming"],
                 "type": "boolean",

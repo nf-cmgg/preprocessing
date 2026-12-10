@@ -56,27 +56,16 @@
                         "git_sha": "1e31555fd8e5f4e959283d6db859a1f3a17fe25f",
                         "installed_by": ["modules"]
                     },
-                    "fgumi/filter": {
-                        "branch": "master",
-                        "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
-                        "installed_by": ["modules"],
-                        "patch": "modules/nf-core/fgumi/filter/fgumi-filter.diff"
-                    },
-                    "fgumi/group": {
-                        "branch": "master",
-                        "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
-                        "installed_by": ["modules"]
-                    },
                     "fgumi/merge": {
                         "branch": "master",
                         "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
                         "installed_by": ["modules"]
                     },
-                    "fgumi/simplex": {
+                    "fgumi/runall": {
                         "branch": "master",
-                        "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
+                        "git_sha": "7952a1fb5413f72d63d5d59e2a89141496bb96e0",
                         "installed_by": ["modules"],
-                        "patch": "modules/nf-core/fgumi/simplex/fgumi-simplex.diff"
+                        "patch": "modules/nf-core/fgumi/runall/fgumi-runall.diff"
                     },
                     "gnu/sort": {
                         "branch": "master",

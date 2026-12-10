@@ -55,7 +55,7 @@
   organism: Homo sapiens
   tag: WES
   sample_type: DNA
-  aligner: snap
+  aligner: bwamem3
   markdup: false
   call_consensus: true
   fgumi_extract_mode: read_structures
