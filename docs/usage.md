@@ -43,12 +43,12 @@ Following table shows the fields that are used by the `fastq` samplesheet:
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
 | `id`                                 | Unique sample identifier                                                                                                                                                                                                           | :heavy_check_mark:                              |
 | `samplename`                         | The sample name corresponding to the sample in the Fastq file(s)                                                                                                                                                                   | :heavy_check_mark:                              |
-| `genome`                             | Genome build. Allowed values: `GRCh38`, `GRCh38-noalt`, `GRCm39`, `GRCz11`, `hg38`, `hg38-noalt`. See [organism to genome mapping](#organism-to-genome-mapping) for what is used when only `organism` is set.                      | :heavy_check_mark: (unless `organism` is given) |
+| `genome`                             | Genome build. Allowed values: `EquCab2`, `GRCh38`, `GRCh38-noalt`, `GRCm39`, `GRCz11`, `hg38`, `hg38-noalt`. See [organism to genome mapping](#organism-to-genome-mapping) for what is used when only `organism` is set.           | :heavy_check_mark: (unless `organism` is given) |
 | `organism`                           | Full name of the organism. Currently supports `Homo sapiens`, `Mus musculus`, `Danio rerio` and `Equus caballus`                                                                                                                   | :heavy_check_mark: (unless `genome` is given)   |
 | `library`                            | Sample library name. When set, results are published under `library/samplename`.                                                                                                                                                   | :x:                                             |
 | `sequencing_center`                  | Sequencing centre written to BAM `@RG CN`.                                                                                                                                                                                         | :x:                                             |
 | `tag`                                | Sample tag (`[A-Za-z0-9_-]+`). `SeqCap` restricts panel coverage gene lists to files whose names contain `seqcap`.                                                                                                                 | :x:                                             |
-| `aligner`                            | DNA aligner: `bowtie2`, `bwamem`, `bwamem2`, `bwamem3`, `dragmap`, `strobe` or `snap`. Set to `false` to skip alignment and emit FASTQ. RNA samples (`sample_type: RNA`) always use `star`.                                        | :heavy_check_mark:                              |
+| `aligner`                            | DNA aligner: `bowtie2`, `bwamem`, `bwamem2`, `bwamem3`, `dragmap`, `strobe` or `snap`. Leave empty (`""`) to skip alignment and emit FASTQ. RNA samples (`sample_type: RNA`) always use `star`.                                    | :heavy_check_mark:                              |
 | `markdup`                            | Markdup algorithm to use for duplicate marking. Can be set to `bamsormadup`, `samtools` or `false`                                                                                                                                 | :x:                                             |
 | `umi_aware`                          | Whether UMI-aware processing should be used. Only applies when `markdup` is set to `samtools`                                                                                                                                      | :x:                                             |
 | `call_consensus`                     | Perform consensus calling using the `fgumi` toolsuite. This only works for DNA samples and will always run the SNAP aligner                                                                                                        | :x:                                             |
@@ -152,7 +152,7 @@ Note that the pipeline will create the following files in your working directory
 ```bash
 work                # Directory containing the nextflow working files
 <OUTDIR>            # Finished results in specified location (defined with --outdir)
-.nextflow_log       # Log file from Nextflow
+.nextflow.log       # Log file from Nextflow
 # Other nextflow hidden files, eg. history of pipeline runs and old logs.
 ```
 
@@ -192,7 +192,7 @@ nextflow pull nf-cmgg/preprocessing
 
 It is a good idea to specify a pipeline version when running the pipeline on your data. This ensures that a specific version of the pipeline code and software are used when you run your pipeline. If you keep using the same tag, you'll be running the same version of the pipeline, even if there have been changes to the code since.
 
-First, go to the [nf-cmgg/preprocessing releases page](https://github.com/nf-cmgg/preprocessing/releases) and find the latest pipeline version - numeric only (eg. `1.3.1`). Then specify this when running the pipeline with `-r` (one hyphen) - eg. `-r 1.3.1`. Of course, you can switch to another version by changing the number after the `-r` flag.
+First, go to the [nf-cmgg/preprocessing releases page](https://github.com/nf-cmgg/preprocessing/releases) and find the latest pipeline version - numeric only (eg. `3.0.3`). Then specify this when running the pipeline with `-r` (one hyphen) - eg. `-r 3.0.3`. Of course, you can switch to another version by changing the number after the `-r` flag.
 
 This version number will be logged in reports when you run the pipeline, so that you'll know what you used when you look back in the future. For example, at the bottom of the MultiQC reports.
 

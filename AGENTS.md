@@ -12,7 +12,7 @@ Follow [nf-core pipeline AGENTS.md](https://github.com/nf-core/agents/blob/main/
 - Institutional configs default to [nf-core/configs](https://github.com/nf-core/configs) via `params.custom_config_base`. If that URL contains `nf-cmgg`, `pipeline/preprocessing.config` is also loaded.
 - Main analysis lives in `workflows/preprocessing.nf`. Pipeline-only code belongs in `modules/local/` and `subworkflows/local/`.
 - Use `nf-core modules install` to add new modules. Remember to also amend citations across the repository.
-- Use `nf-metro` to render custom workflow diagram based on the mermaid source in `docs/images/metro_map_light.md` and `docs/images/metro_map_dark.md`.
+- Use `nf-metro` to render the custom workflow diagram from `assets/metro_map.mmd` (see `docs/dev/metro_map.md`).
 - Do not invent files that nf-core tools should generate.
 
 ## After writing

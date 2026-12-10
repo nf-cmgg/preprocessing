@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 3.1.0
 
+- Replaced static workflow diagrams with an `nf-metro` adaptive metro map and updated pipeline documentation.
 - Fix `@RG SM` tag in fgumi consensus CRAMs (now the sample name instead of `<id>.fgumi.unmapped`) by setting the `FGUMI_EXTRACTSORT` prefix to the sample name, which the module uses for `--sample`.
 - Bump fgumi to 0.9.0, which writes a single `@PG` record per command and no longer produces compound `@PG` IDs in consensus CRAM headers.
 - Add `bwamem3` aligner support
