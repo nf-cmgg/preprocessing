@@ -4,8 +4,8 @@ Changes in component 'nf-core/bwamem3/mem'
 Changes in 'bwamem3/mem/main.nf':
 --- modules/nf-core/bwamem3/mem/main.nf
 +++ modules/nf-core/bwamem3/mem/main.nf
-@@ -8,9 +8,7 @@
-         : 'community.wave.seqera.io/library/bwa-mem3_findutils_htslib_samtools:06f7d72b721717bd'}"
+@@ -11,9 +11,7 @@
+         : 'community.wave.seqera.io/library/bwa-mem3_htslib_samtools_findutils:f285d7570c11554b'}"
  
      input:
 -    tuple val(meta), path(reads)
@@ -13,9 +13,12 @@ Changes in 'bwamem3/mem/main.nf':
 -    tuple val(meta3), path(fasta)
 +    tuple val(meta), path(reads), path(index), path(fasta)
      val sort_bam
+     val index_format
  
-     output:
 
 'modules/nf-core/bwamem3/mem/tests/main.nf.test.snap' is unchanged
+'modules/nf-core/bwamem3/mem/tests/nextflow.config' is unchanged
 'modules/nf-core/bwamem3/mem/tests/main.nf.test' is unchanged
+'modules/nf-core/bwamem3/mem/.conda-lock/linux_arm64-bd-86b7b25171a09505_1.txt' is unchanged
+'modules/nf-core/bwamem3/mem/.conda-lock/linux_amd64-bd-f285d7570c11554b_1.txt' is unchanged
 ************************************************************
