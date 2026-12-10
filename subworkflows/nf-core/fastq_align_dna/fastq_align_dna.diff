@@ -3,7 +3,7 @@ Changes in component 'nf-core/fastq_align_dna'
 Changes in 'fastq_align_dna/main.nf':
 --- subworkflows/nf-core/fastq_align_dna/main.nf
 +++ subworkflows/nf-core/fastq_align_dna/main.nf
-@@ -17,10 +17,7 @@
+@@ -18,10 +18,7 @@
  
  workflow FASTQ_ALIGN_DNA {
      take:
@@ -15,7 +15,7 @@ Changes in 'fastq_align_dna/main.nf':
      sort // boolean: [mandatory] true -> sort, false -> don't sort
  
      main:
-@@ -29,51 +26,60 @@
+@@ -30,51 +27,60 @@
      ch_bam = channel.empty()
      ch_reports = channel.empty()
  
@@ -65,7 +65,7 @@ Changes in 'fastq_align_dna/main.nf':
 -        ch_bam = ch_bam.mix(BWAMEM2_MEM.out.bam)
 -    }
 -    else if (aligner == 'bwamem3') {
--        BWAMEM3_MEM(ch_reads, ch_aligner_index, ch_fasta, sort)
+-        BWAMEM3_MEM(ch_reads, ch_aligner_index, ch_fasta, sort, '')
 -        // If aligner is bwa-mem3
 -        ch_bam = ch_bam.mix(BWAMEM3_MEM.out.aligned)
 -        ch_bam_index = ch_bam_index.mix(BWAMEM3_MEM.out.index)
@@ -101,7 +101,7 @@ Changes in 'fastq_align_dna/main.nf':
 +    BWAMEM2_MEM(ch_to_align.bwamem2, sort)
 +    // If aligner is bwa-mem2
 +    ch_bam = ch_bam.mix(BWAMEM2_MEM.out.bam)
-+    BWAMEM3_MEM(ch_to_align.bwamem3, sort)
++    BWAMEM3_MEM(ch_to_align.bwamem3, sort, "csi")
 +    // If aligner is bwa-mem3
 +    ch_bam = ch_bam.mix(BWAMEM3_MEM.out.aligned)
 +    ch_bam_index = ch_bam_index.mix(BWAMEM3_MEM.out.index)

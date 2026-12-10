@@ -4,7 +4,7 @@ Changes in component 'nf-core/bwamem2/mem'
 Changes in 'bwamem2/mem/main.nf':
 --- modules/nf-core/bwamem2/mem/main.nf
 +++ modules/nf-core/bwamem2/mem/main.nf
-@@ -8,10 +8,8 @@
+@@ -11,10 +11,8 @@
          : 'community.wave.seqera.io/library/bwa-mem2_htslib_samtools:db98f81f55b64113'}"
  
      input:

@@ -4,7 +4,7 @@ Changes in component 'nf-core/multiqc'
 Changes in 'multiqc/main.nf':
 --- modules/nf-core/multiqc/main.nf
 +++ modules/nf-core/multiqc/main.nf
-@@ -3,9 +3,7 @@
+@@ -6,9 +6,7 @@
      label 'process_single'
  
      conda "${moduleDir}/environment.yml"
