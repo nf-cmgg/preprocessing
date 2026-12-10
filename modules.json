@@ -58,23 +58,23 @@
                     },
                     "fgumi/filter": {
                         "branch": "master",
-                        "git_sha": "966e115099a2f57495eca984ba70c0fc91f198cd",
+                        "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/fgumi/filter/fgumi-filter.diff"
                     },
                     "fgumi/group": {
                         "branch": "master",
-                        "git_sha": "966e115099a2f57495eca984ba70c0fc91f198cd",
+                        "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
                         "installed_by": ["modules"]
                     },
                     "fgumi/merge": {
                         "branch": "master",
-                        "git_sha": "966e115099a2f57495eca984ba70c0fc91f198cd",
+                        "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
                         "installed_by": ["modules"]
                     },
                     "fgumi/simplex": {
                         "branch": "master",
-                        "git_sha": "966e115099a2f57495eca984ba70c0fc91f198cd",
+                        "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/fgumi/simplex/fgumi-simplex.diff"
                     },

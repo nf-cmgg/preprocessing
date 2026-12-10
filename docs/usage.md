@@ -68,6 +68,8 @@ Following table shows the fields that are used by the `fastq` samplesheet:
 | `fastq_1`                            | FastQ file for reads 1 must be provided, cannot contain spaces and must have extension '.fq.gz' or '.fastq.gz'                                                                                                                     | :heavy_check_mark:                              |
 | `fastq_2`                            | FastQ file for reads 2 cannot contain spaces and must have extension '.fq.gz' or '.fastq.gz'. Omit for single-end data.                                                                                                            | :x:                                             |
 
+When `call_consensus` is enabled, the `SM` tag of the consensus CRAM `@RG` header line is set to the `samplename` of the samplesheet.
+
 An [example samplesheet](../tests/inputs/test.yml) has been provided with the pipeline.
 
 ### Flowcell samplesheet

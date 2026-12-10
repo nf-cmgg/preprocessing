@@ -3,9 +3,9 @@ process FGUMI_SNAPZIPSORT {
     label 'process_high'
 
     conda "${moduleDir}/environment.yml"
-    container "${workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/d2/d2838b4a5e70636e34f5455ed3e023d61b0db76ae2949a68832b8d4928a51ea0/data'
-        : 'community.wave.seqera.io/library/fgumi_snap-aligner:f49901d9883ff89f'}"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2f/2f06817f785b22c4c0af9f68346d2683daee52d0b74450dcb7b09cbd1571dc69/data'
+        : 'community.wave.seqera.io/library/fgumi_snap-aligner:5d098b2af4cfd971'}"
 
     input:
     tuple val(meta), path(unmapped_bam), path(index, stageAs: "index/*"), path(fasta), path(fai), path(dict)
