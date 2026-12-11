@@ -182,6 +182,9 @@ workflow PREPROCESSING {
             else {
                 meta = meta + ["genome_data": [:]]
             }
+            if (meta.aligner == "") {
+                meta = meta + ["aligner": null]
+            }
             return [meta, reads]
         }
         .map { meta, reads -> [[meta.samplename, meta.library], [meta, reads]] }
