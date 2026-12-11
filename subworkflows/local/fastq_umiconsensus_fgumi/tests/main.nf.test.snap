@@ -55,31 +55,6 @@
                         "test.fgumi.consensus.simplex.stats.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
-                "family_size_histogram": [
-                    [
-                        {
-                            "groupSize": 1,
-                            "groupTarget": {
-                                "fgumi_extract_mode": "read_names",
-                                "fgumi_read_structure_r1": "+T",
-                                "fgumi_read_structure_r2": "+T",
-                                "fgumi_simplex_min_reads": 1,
-                                "genome_data": {
-                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
-                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
-                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
-                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
-                                },
-                                "id": "test",
-                                "markdup": "false",
-                                "sample_type": "DNA",
-                                "samplename": "test",
-                                "single_end": false
-                            }
-                        },
-                        "test.fgumi.consensus.family_size_histogram.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
-                    ]
-                ],
                 "filtering_metrics": [
                     [
                         {
@@ -105,6 +80,31 @@
                         "test.fgumi.consensus.filter.stats.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
+                "group_family_sizes": [
+                    [
+                        {
+                            "groupSize": 1,
+                            "groupTarget": {
+                                "fgumi_extract_mode": "read_names",
+                                "fgumi_read_structure_r1": "+T",
+                                "fgumi_read_structure_r2": "+T",
+                                "fgumi_simplex_min_reads": 1,
+                                "genome_data": {
+                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                                },
+                                "id": "test",
+                                "markdup": "false",
+                                "sample_type": "DNA",
+                                "samplename": "test",
+                                "single_end": false
+                            }
+                        },
+                        "test.fgumi.consensus.group.family_sizes.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
                 "grouping_metrics": [
                     [
                         {
@@ -127,12 +127,112 @@
                                 "single_end": false
                             }
                         },
-                        "test.fgumi.consensus.grouping_metrics.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "test.fgumi.consensus.group.grouping_metrics.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "position_group_sizes": [
+                    [
+                        {
+                            "groupSize": 1,
+                            "groupTarget": {
+                                "fgumi_extract_mode": "read_names",
+                                "fgumi_read_structure_r1": "+T",
+                                "fgumi_read_structure_r2": "+T",
+                                "fgumi_simplex_min_reads": 1,
+                                "genome_data": {
+                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                                },
+                                "id": "test",
+                                "markdup": "false",
+                                "sample_type": "DNA",
+                                "samplename": "test",
+                                "single_end": false
+                            }
+                        },
+                        "test.fgumi.consensus.group.position_group_sizes.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "simplex_family_sizes": [
+                    [
+                        {
+                            "groupSize": 1,
+                            "groupTarget": {
+                                "fgumi_extract_mode": "read_names",
+                                "fgumi_read_structure_r1": "+T",
+                                "fgumi_read_structure_r2": "+T",
+                                "fgumi_simplex_min_reads": 1,
+                                "genome_data": {
+                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                                },
+                                "id": "test",
+                                "markdup": "false",
+                                "sample_type": "DNA",
+                                "samplename": "test",
+                                "single_end": false
+                            }
+                        },
+                        "test.fgumi.consensus.simplex.family_sizes.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "simplex_umi_counts": [
+                    [
+                        {
+                            "groupSize": 1,
+                            "groupTarget": {
+                                "fgumi_extract_mode": "read_names",
+                                "fgumi_read_structure_r1": "+T",
+                                "fgumi_read_structure_r2": "+T",
+                                "fgumi_simplex_min_reads": 1,
+                                "genome_data": {
+                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                                },
+                                "id": "test",
+                                "markdup": "false",
+                                "sample_type": "DNA",
+                                "samplename": "test",
+                                "single_end": false
+                            }
+                        },
+                        "test.fgumi.consensus.simplex.umi_counts.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "simplex_yield_metrics": [
+                    [
+                        {
+                            "groupSize": 1,
+                            "groupTarget": {
+                                "fgumi_extract_mode": "read_names",
+                                "fgumi_read_structure_r1": "+T",
+                                "fgumi_read_structure_r2": "+T",
+                                "fgumi_simplex_min_reads": 1,
+                                "genome_data": {
+                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                                },
+                                "id": "test",
+                                "markdup": "false",
+                                "sample_type": "DNA",
+                                "samplename": "test",
+                                "single_end": false
+                            }
+                        },
+                        "test.fgumi.consensus.simplex.simplex_yield_metrics.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-11T07:20:17.242321",
+        "timestamp": "2026-12-11T13:48:30.579366",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
@@ -194,31 +294,6 @@
                         "test.fgumi.consensus.simplex.stats.txt:md5,bbad1d9ec5190cb5fa6c480d70148442"
                     ]
                 ],
-                "family_size_histogram": [
-                    [
-                        {
-                            "groupSize": 1,
-                            "groupTarget": {
-                                "fgumi_extract_mode": "read_structures",
-                                "fgumi_read_structure_r1": "3M3S+T",
-                                "fgumi_read_structure_r2": "+T",
-                                "fgumi_simplex_min_reads": 1,
-                                "genome_data": {
-                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
-                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
-                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
-                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
-                                },
-                                "id": "test",
-                                "markdup": "false",
-                                "sample_type": "DNA",
-                                "samplename": "test",
-                                "single_end": false
-                            }
-                        },
-                        "test.fgumi.consensus.family_size_histogram.txt:md5,ffd1299bd95e67d765184b8aa85c0b98"
-                    ]
-                ],
                 "filtering_metrics": [
                     [
                         {
@@ -244,6 +319,31 @@
                         "test.fgumi.consensus.filter.stats.txt:md5,68c5491c261ab3194096b36ed6edc54e"
                     ]
                 ],
+                "group_family_sizes": [
+                    [
+                        {
+                            "groupSize": 1,
+                            "groupTarget": {
+                                "fgumi_extract_mode": "read_structures",
+                                "fgumi_read_structure_r1": "3M3S+T",
+                                "fgumi_read_structure_r2": "+T",
+                                "fgumi_simplex_min_reads": 1,
+                                "genome_data": {
+                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                                },
+                                "id": "test",
+                                "markdup": "false",
+                                "sample_type": "DNA",
+                                "samplename": "test",
+                                "single_end": false
+                            }
+                        },
+                        "test.fgumi.consensus.group.family_sizes.txt:md5,ffd1299bd95e67d765184b8aa85c0b98"
+                    ]
+                ],
                 "grouping_metrics": [
                     [
                         {
@@ -266,12 +366,112 @@
                                 "single_end": false
                             }
                         },
-                        "test.fgumi.consensus.grouping_metrics.txt:md5,bba470c1baf45aaca62120df6a7cf225"
+                        "test.fgumi.consensus.group.grouping_metrics.txt:md5,bba470c1baf45aaca62120df6a7cf225"
+                    ]
+                ],
+                "position_group_sizes": [
+                    [
+                        {
+                            "groupSize": 1,
+                            "groupTarget": {
+                                "fgumi_extract_mode": "read_structures",
+                                "fgumi_read_structure_r1": "3M3S+T",
+                                "fgumi_read_structure_r2": "+T",
+                                "fgumi_simplex_min_reads": 1,
+                                "genome_data": {
+                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                                },
+                                "id": "test",
+                                "markdup": "false",
+                                "sample_type": "DNA",
+                                "samplename": "test",
+                                "single_end": false
+                            }
+                        },
+                        "test.fgumi.consensus.group.position_group_sizes.txt:md5,8fde21349b6441ff13d47feaeca0418e"
+                    ]
+                ],
+                "simplex_family_sizes": [
+                    [
+                        {
+                            "groupSize": 1,
+                            "groupTarget": {
+                                "fgumi_extract_mode": "read_structures",
+                                "fgumi_read_structure_r1": "3M3S+T",
+                                "fgumi_read_structure_r2": "+T",
+                                "fgumi_simplex_min_reads": 1,
+                                "genome_data": {
+                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                                },
+                                "id": "test",
+                                "markdup": "false",
+                                "sample_type": "DNA",
+                                "samplename": "test",
+                                "single_end": false
+                            }
+                        },
+                        "test.fgumi.consensus.simplex.family_sizes.txt:md5,8f70d9e00f464e139d38d58dbc683c4a"
+                    ]
+                ],
+                "simplex_umi_counts": [
+                    [
+                        {
+                            "groupSize": 1,
+                            "groupTarget": {
+                                "fgumi_extract_mode": "read_structures",
+                                "fgumi_read_structure_r1": "3M3S+T",
+                                "fgumi_read_structure_r2": "+T",
+                                "fgumi_simplex_min_reads": 1,
+                                "genome_data": {
+                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                                },
+                                "id": "test",
+                                "markdup": "false",
+                                "sample_type": "DNA",
+                                "samplename": "test",
+                                "single_end": false
+                            }
+                        },
+                        "test.fgumi.consensus.simplex.umi_counts.txt:md5,4dd30b69573f25be5ba400c32cda1403"
+                    ]
+                ],
+                "simplex_yield_metrics": [
+                    [
+                        {
+                            "groupSize": 1,
+                            "groupTarget": {
+                                "fgumi_extract_mode": "read_structures",
+                                "fgumi_read_structure_r1": "3M3S+T",
+                                "fgumi_read_structure_r2": "+T",
+                                "fgumi_simplex_min_reads": 1,
+                                "genome_data": {
+                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                                },
+                                "id": "test",
+                                "markdup": "false",
+                                "sample_type": "DNA",
+                                "samplename": "test",
+                                "single_end": false
+                            }
+                        },
+                        "test.fgumi.consensus.simplex.simplex_yield_metrics.txt:md5,b785c0352d4b272762b9ce1b83572b33"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-11T07:15:56.150811",
+        "timestamp": "2026-12-11T13:46:18.431173",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
@@ -333,31 +533,6 @@
                         "test.fgumi.consensus.simplex.stats.txt:md5,dfffd801f5b134636c12f2480e12738f"
                     ]
                 ],
-                "family_size_histogram": [
-                    [
-                        {
-                            "groupSize": 2,
-                            "groupTarget": {
-                                "fgumi_extract_mode": "read_structures",
-                                "fgumi_read_structure_r1": "3M3S+T",
-                                "fgumi_read_structure_r2": "+T",
-                                "fgumi_simplex_min_reads": 1,
-                                "genome_data": {
-                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
-                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
-                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
-                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
-                                },
-                                "id": "test",
-                                "markdup": "false",
-                                "sample_type": "DNA",
-                                "samplename": "test",
-                                "single_end": false
-                            }
-                        },
-                        "test.fgumi.consensus.family_size_histogram.txt:md5,1439cb31b95c8c1e3cd058eede3f891b"
-                    ]
-                ],
                 "filtering_metrics": [
                     [
                         {
@@ -383,6 +558,31 @@
                         "test.fgumi.consensus.filter.stats.txt:md5,fdb9d18fb0b47309f99cec974a90ecb3"
                     ]
                 ],
+                "group_family_sizes": [
+                    [
+                        {
+                            "groupSize": 2,
+                            "groupTarget": {
+                                "fgumi_extract_mode": "read_structures",
+                                "fgumi_read_structure_r1": "3M3S+T",
+                                "fgumi_read_structure_r2": "+T",
+                                "fgumi_simplex_min_reads": 1,
+                                "genome_data": {
+                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                                },
+                                "id": "test",
+                                "markdup": "false",
+                                "sample_type": "DNA",
+                                "samplename": "test",
+                                "single_end": false
+                            }
+                        },
+                        "test.fgumi.consensus.group.family_sizes.txt:md5,1439cb31b95c8c1e3cd058eede3f891b"
+                    ]
+                ],
                 "grouping_metrics": [
                     [
                         {
@@ -405,12 +605,112 @@
                                 "single_end": false
                             }
                         },
-                        "test.fgumi.consensus.grouping_metrics.txt:md5,b4e4d457434c1bd7593bd389cea2c7c3"
+                        "test.fgumi.consensus.group.grouping_metrics.txt:md5,b4e4d457434c1bd7593bd389cea2c7c3"
+                    ]
+                ],
+                "position_group_sizes": [
+                    [
+                        {
+                            "groupSize": 2,
+                            "groupTarget": {
+                                "fgumi_extract_mode": "read_structures",
+                                "fgumi_read_structure_r1": "3M3S+T",
+                                "fgumi_read_structure_r2": "+T",
+                                "fgumi_simplex_min_reads": 1,
+                                "genome_data": {
+                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                                },
+                                "id": "test",
+                                "markdup": "false",
+                                "sample_type": "DNA",
+                                "samplename": "test",
+                                "single_end": false
+                            }
+                        },
+                        "test.fgumi.consensus.group.position_group_sizes.txt:md5,b541dd73eb1144829d7aeb4c6de2832b"
+                    ]
+                ],
+                "simplex_family_sizes": [
+                    [
+                        {
+                            "groupSize": 2,
+                            "groupTarget": {
+                                "fgumi_extract_mode": "read_structures",
+                                "fgumi_read_structure_r1": "3M3S+T",
+                                "fgumi_read_structure_r2": "+T",
+                                "fgumi_simplex_min_reads": 1,
+                                "genome_data": {
+                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                                },
+                                "id": "test",
+                                "markdup": "false",
+                                "sample_type": "DNA",
+                                "samplename": "test",
+                                "single_end": false
+                            }
+                        },
+                        "test.fgumi.consensus.simplex.family_sizes.txt:md5,e245e0146fb61bea1d47a7776b8f5255"
+                    ]
+                ],
+                "simplex_umi_counts": [
+                    [
+                        {
+                            "groupSize": 2,
+                            "groupTarget": {
+                                "fgumi_extract_mode": "read_structures",
+                                "fgumi_read_structure_r1": "3M3S+T",
+                                "fgumi_read_structure_r2": "+T",
+                                "fgumi_simplex_min_reads": 1,
+                                "genome_data": {
+                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                                },
+                                "id": "test",
+                                "markdup": "false",
+                                "sample_type": "DNA",
+                                "samplename": "test",
+                                "single_end": false
+                            }
+                        },
+                        "test.fgumi.consensus.simplex.umi_counts.txt:md5,9587e3582131c1b33076ed38aeb4372a"
+                    ]
+                ],
+                "simplex_yield_metrics": [
+                    [
+                        {
+                            "groupSize": 2,
+                            "groupTarget": {
+                                "fgumi_extract_mode": "read_structures",
+                                "fgumi_read_structure_r1": "3M3S+T",
+                                "fgumi_read_structure_r2": "+T",
+                                "fgumi_simplex_min_reads": 1,
+                                "genome_data": {
+                                    "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                    "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                                },
+                                "id": "test",
+                                "markdup": "false",
+                                "sample_type": "DNA",
+                                "samplename": "test",
+                                "single_end": false
+                            }
+                        },
+                        "test.fgumi.consensus.simplex.simplex_yield_metrics.txt:md5,78fbbfd1b2c380d4048727ca85c06e6e"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-11T07:33:52.923295",
+        "timestamp": "2026-12-11T13:47:55.313362",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
