@@ -105,10 +105,10 @@
     "fastq align rna - unknown aligner": {
         "content": [
             [
-                
+                "Unsupported aligner woop for sample test"
             ]
         ],
-        "timestamp": "2026-12-11T09:06:56.817149",
+        "timestamp": "2026-12-11T13:29:19.198669",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"

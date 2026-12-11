@@ -75,7 +75,7 @@ nextflow_workflow {
 
         then {
             assert workflow.failed
-            assert snapshot(workflow.stdout.findAll { it.contains("Unsupported") }).match()
+            assert snapshot(workflow.stderr.findAll { it.contains("Unsupported") }).match()
         }
 
     }
