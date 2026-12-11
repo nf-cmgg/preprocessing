@@ -2,6 +2,20 @@
     "homo sapiens - test": {
         "content": [
             {
+                "2": [
+                    [
+                        "FGUMI_SNAPZIPSORT",
+                        "fgumi",
+                        "0.9.0"
+                    ]
+                ],
+                "3": [
+                    [
+                        "FGUMI_SNAPZIPSORT",
+                        "snap-aligner",
+                        "2.0.5"
+                    ]
+                ],
                 "bai": [
                     
                 ],
@@ -20,7 +34,7 @@
                     [
                         "FGUMI_SNAPZIPSORT",
                         "fgumi",
-                        "0.7.0"
+                        "0.9.0"
                     ],
                     [
                         "FGUMI_SNAPZIPSORT",
@@ -30,15 +44,29 @@
                 ]
             }
         ],
-        "timestamp": "2026-09-08T11:56:58.495522",
+        "timestamp": "2026-12-11T10:32:13.458822",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     },
     "homo sapiens - test - stub": {
         "content": [
             {
+                "2": [
+                    [
+                        "FGUMI_SNAPZIPSORT",
+                        "fgumi",
+                        "0.9.0"
+                    ]
+                ],
+                "3": [
+                    [
+                        "FGUMI_SNAPZIPSORT",
+                        "snap-aligner",
+                        "2.0.5"
+                    ]
+                ],
                 "bai": [
                     
                 ],
@@ -57,7 +85,7 @@
                     [
                         "FGUMI_SNAPZIPSORT",
                         "fgumi",
-                        "0.7.0"
+                        "0.9.0"
                     ],
                     [
                         "FGUMI_SNAPZIPSORT",
@@ -67,10 +95,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-09-08T12:01:16.811993",
+        "timestamp": "2026-12-11T10:35:37.290752",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     }
 }
