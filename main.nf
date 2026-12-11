@@ -212,6 +212,7 @@ workflow {
     riker_isize_histogram           = PREPROCESSING.out.riker_isize_histogram
     riker_wgs_metrics               = PREPROCESSING.out.riker_wgs_metrics
     riker_wgs_coverage              = PREPROCESSING.out.riker_wgs_coverage
+    riker_wgs_per_base_bw           = PREPROCESSING.out.riker_wgs_per_base_bw
     riker_pdf                       = PREPROCESSING.out.riker_pdf
     riker_rna_biotype               = PREPROCESSING.out.riker_rna_biotype
     riker_rna_insert_size_histogram = PREPROCESSING.out.riker_rna_insert_size_histogram
