@@ -25,12 +25,12 @@ nextflow_workflow {
                             aligner: "bwamem3",
                             markdup: "bamsormadup",
                             qc_mode: "full",
-                            roi: "https://github.com/nf-cmgg/test-datasets/raw/preprocessing/data/genomics/homo_sapiens/illumina/regions/roi_chr21.bed"
+                            roi: "s3://test-data/genomics/homo_sapiens/illumina/regions/roi_chr21.bed"
                         ],
                         //fastq_1
-                        file("https://github.com/nf-cmgg/test-datasets/raw/preprocessing/data/genomics/homo_sapiens/illumina/fastq/sample1_R1.fastq.gz", checkIfExists: true),
+                        file("s3://test-data/genomics/homo_sapiens/illumina/exome/fastq/sample1_R1.fq.gz", checkIfExists: true),
                         // fastq_2
-                        file("https://github.com/nf-cmgg/test-datasets/raw/preprocessing/data/genomics/homo_sapiens/illumina/fastq/sample1_R2.fastq.gz", checkIfExists: true),
+                        file("s3://test-data/genomics/homo_sapiens/illumina/exome/fastq/sample1_R2.fq.gz", checkIfExists: true),
                         [],                         // samplesheet
                         [],                         // sampleinfo
                         [],                         // flowcell
@@ -107,9 +107,9 @@ nextflow_workflow {
                             qc_mode: "full"
                         ],
                         //fastq_1
-                        file("https://github.com/nf-cmgg/test-datasets/raw/preprocessing/data/genomics/homo_sapiens/illumina/fastq/sample1_R1.fastq.gz", checkIfExists: true),
+                        file("s3://test-data/genomics/homo_sapiens/illumina/exome/fastq/sample1_R1.fq.gz", checkIfExists: true),
                         // fastq_2
-                        file("https://github.com/nf-cmgg/test-datasets/raw/preprocessing/data/genomics/homo_sapiens/illumina/fastq/sample1_R2.fastq.gz", checkIfExists: true),
+                        file("s3://test-data/genomics/homo_sapiens/illumina/exome/fastq/sample1_R2.fq.gz", checkIfExists: true),
                         [],                         // samplesheet
                         [],                         // sampleinfo
                         [],                         // flowcell
@@ -186,12 +186,12 @@ nextflow_workflow {
                             aligner: "bwamem3",
                             markdup: "bamsormadup",
                             qc_mode: "basic",
-                            roi: "https://github.com/nf-cmgg/test-datasets/raw/preprocessing/data/genomics/homo_sapiens/illumina/regions/roi_chr21.bed"
+                            roi: "s3://test-data/genomics/homo_sapiens/illumina/regions/roi_chr21.bed"
                         ],
                         //fastq_1
-                        file("https://github.com/nf-cmgg/test-datasets/raw/preprocessing/data/genomics/homo_sapiens/illumina/fastq/sample1_R1.fastq.gz", checkIfExists: true),
+                        file("s3://test-data/genomics/homo_sapiens/illumina/exome/fastq/sample1_R1.fq.gz", checkIfExists: true),
                         // fastq_2
-                        file("https://github.com/nf-cmgg/test-datasets/raw/preprocessing/data/genomics/homo_sapiens/illumina/fastq/sample1_R2.fastq.gz", checkIfExists: true),
+                        file("s3://test-data/genomics/homo_sapiens/illumina/exome/fastq/sample1_R2.fq.gz", checkIfExists: true),
                         [],                         // samplesheet
                         [],                         // sampleinfo
                         [],                         // flowcell
