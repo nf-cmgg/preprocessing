@@ -59,6 +59,6 @@ The metro map is a high-level overview rather than a 1:1 Nextflow process DAG. T
 
 - **DNA aligners**: `bowtie2`, `bwamem`, `bwamem2`, `bwamem3`, `dragmap`, `snap`, and `strobealign` are grouped into a single `DNA aligners` station.
 - **Duplicate marking**: `bamsormadup`, `samtools markdup`, and coordinate sorting are grouped under `Markdup`.
-- **UMI consensus (`fgumi`)**: The 6-step `fgumi` + SNAP chain (`extract`/`sort`, raw `SNAP` + `zipper`/`sort`, `merge`, `group`, `simplex`, `filter`, and consensus `SNAP` + `zipper`/`sort`) is condensed into `fgumi extract & SNAP` and `fgumi consensus & SNAP`.
+- **UMI consensus (`fgumi`)**: The 2-phase `fgumi runall` + `bwa-mem3` hybrid (`extract..sort` per lane/chunk, conditional `fgumi merge`, and `group..filter --realign` per sample) is condensed into `fgumi extract` and `fgumi consensus`.
 - **Checksums and optional inputs**: `MD5SUM` outputs are summarized on the `CRAM + CRAI/MD5` terminus (and unaligned FASTQ checksums are omitted); optional `--genelists` BED files feeding `panelcoverage` are omitted to avoid extra off-track crossings.
 - **MultiQC edges**: Upstream metrics from `fastp`, `Markdup`, and `fgumi group` also feed `MultiQC`, but only the terminal stage edges are drawn to keep routing crossing-free.

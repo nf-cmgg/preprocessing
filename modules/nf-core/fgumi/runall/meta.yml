@@ -40,11 +40,6 @@ input:
     - library:
         type: string
         description: Library name for the read group. Only used with `start_from` set to `extract`
-  - - meta2:
-        type: map
-        description: |
-          Groovy Map containing reference information
-          e.g. `[ id:'genome' ]`
     - fasta:
         type: file
         description: Reference genome FASTA file. Needed when the run aligns, or with a methylation mode
@@ -62,11 +57,6 @@ input:
         description: Reference sequence dictionary (.dict)
         pattern: "*.dict"
         ontologies: []
-  - - meta3:
-        type: map
-        description: |
-          Groovy Map containing index information
-          e.g. `[ id:'genome' ]`
     - index:
         type: directory
         description: |
@@ -110,6 +100,50 @@ output:
           pattern: "*.bam"
           ontologies:
             - edam: "http://edamontology.org/format_2572"
+  histogram:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1', single_end:false ]`
+      - "${prefix}.family_size_histogram.txt":
+          type: file
+          description: Optional UMI family size histogram emitted by the group stage
+          pattern: "*.family_size_histogram.txt"
+          ontologies: []
+  grouping_metrics:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1', single_end:false ]`
+      - "${prefix}.grouping_metrics.txt":
+          type: file
+          description: Optional UMI grouping metrics emitted by the group stage
+          pattern: "*.grouping_metrics.txt"
+          ontologies: []
+  consensus_metrics:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1', single_end:false ]`
+      - "${prefix}.simplex.stats.txt":
+          type: file
+          description: Optional consensus calling statistics emitted by the consensus stage
+          pattern: "*.simplex.stats.txt"
+          ontologies: []
+  filtering_metrics:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1', single_end:false ]`
+      - "${prefix}.filter.stats.txt":
+          type: file
+          description: Optional consensus filtering statistics emitted by the filter stage
+          pattern: "*.filter.stats.txt"
+          ontologies: []
   versions_fgumi:
     - - ${task.process}:
           type: string

@@ -57,6 +57,7 @@ workflow FASTQ_UMICONSENSUS_FGUMI {
             return [meta, files.flatten()]
         }
 
+    // Skip FGUMI_MERGE when a sample produces a single Phase 1 BAM (single lane / unsplit FASTQ).
     ch_merge_input
         .branch { meta, bams ->
             multi: bams.size() > 1

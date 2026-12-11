@@ -1,6 +1,84 @@
 Changes in component 'nf-core/fgumi/runall'
 'modules/nf-core/fgumi/runall/environment.yml' is unchanged
-'modules/nf-core/fgumi/runall/meta.yml' is unchanged
+Changes in 'fgumi/runall/meta.yml':
+--- modules/nf-core/fgumi/runall/meta.yml
++++ modules/nf-core/fgumi/runall/meta.yml
+@@ -40,11 +40,6 @@
+     - library:
+         type: string
+         description: Library name for the read group. Only used with `start_from` set to `extract`
+-  - - meta2:
+-        type: map
+-        description: |
+-          Groovy Map containing reference information
+-          e.g. `[ id:'genome' ]`
+     - fasta:
+         type: file
+         description: Reference genome FASTA file. Needed when the run aligns, or with a methylation mode
+@@ -62,11 +57,6 @@
+         description: Reference sequence dictionary (.dict)
+         pattern: "*.dict"
+         ontologies: []
+-  - - meta3:
+-        type: map
+-        description: |
+-          Groovy Map containing index information
+-          e.g. `[ id:'genome' ]`
+     - index:
+         type: directory
+         description: |
+@@ -110,6 +100,50 @@
+           pattern: "*.bam"
+           ontologies:
+             - edam: "http://edamontology.org/format_2572"
++  histogram:
++    - - meta:
++          type: map
++          description: |
++            Groovy Map containing sample information
++            e.g. `[ id:'sample1', single_end:false ]`
++      - "${prefix}.family_size_histogram.txt":
++          type: file
++          description: Optional UMI family size histogram emitted by the group stage
++          pattern: "*.family_size_histogram.txt"
++          ontologies: []
++  grouping_metrics:
++    - - meta:
++          type: map
++          description: |
++            Groovy Map containing sample information
++            e.g. `[ id:'sample1', single_end:false ]`
++      - "${prefix}.grouping_metrics.txt":
++          type: file
++          description: Optional UMI grouping metrics emitted by the group stage
++          pattern: "*.grouping_metrics.txt"
++          ontologies: []
++  consensus_metrics:
++    - - meta:
++          type: map
++          description: |
++            Groovy Map containing sample information
++            e.g. `[ id:'sample1', single_end:false ]`
++      - "${prefix}.simplex.stats.txt":
++          type: file
++          description: Optional consensus calling statistics emitted by the consensus stage
++          pattern: "*.simplex.stats.txt"
++          ontologies: []
++  filtering_metrics:
++    - - meta:
++          type: map
++          description: |
++            Groovy Map containing sample information
++            e.g. `[ id:'sample1', single_end:false ]`
++      - "${prefix}.filter.stats.txt":
++          type: file
++          description: Optional consensus filtering statistics emitted by the filter stage
++          pattern: "*.filter.stats.txt"
++          ontologies: []
+   versions_fgumi:
+     - - ${task.process}:
+           type: string
+
 Changes in 'fgumi/runall/main.nf':
 --- modules/nf-core/fgumi/runall/main.nf
 +++ modules/nf-core/fgumi/runall/main.nf
@@ -53,9 +131,263 @@ Changes in 'fgumi/runall/main.nf':
      """
  }
 
+'modules/nf-core/fgumi/runall/tests/main.nf.test.snap' is unchanged
+'modules/nf-core/fgumi/runall/tests/nextflow.config' is unchanged
+Changes in 'fgumi/runall/tests/main.nf.test':
+--- modules/nf-core/fgumi/runall/tests/main.nf.test
++++ modules/nf-core/fgumi/runall/tests/main.nf.test
+@@ -41,90 +41,87 @@
+         when {
+             process {
+                 """
+-                input[0] = [
+-                    [ id:'test', single_end:false ],
+-                    [
++                input[0] = BWAMEM3_INDEX.out.index.map { _meta, index ->
++                    [
++                        [ id:'test', single_end:false ],
++                        [
++                            file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
++                            file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', checkIfExists: true)
++                        ],
++                        'test_library',
++                        file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta', checkIfExists: true),
++                        file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta.fai', checkIfExists: true),
++                        file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.dict', checkIfExists: true),
++                        index
++                    ]
++                }
++                input[1] = 'extract'
++                input[2] = 'sort'
++                """
++            }
++        }
++
++        then {
++            assertAll(
++                { assert process.success },
++                { assert snapshot(sanitizeOutput(process.out, readsMD5Keys: ["bam"])).match() }
++            )
++        }
++
++    }
++
++    test("sarscov2 - fastq - extract to sort - index as files") {
++
++        when {
++            process {
++                """
++                input[0] = BWAMEM3_INDEX.out.index.map { _meta, index ->
++                    [
++                        [ id:'test', single_end:false ],
++                        [
++                            file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
++                            file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', checkIfExists: true)
++                        ],
++                        'test_library',
++                        file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta', checkIfExists: true),
++                        file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta.fai', checkIfExists: true),
++                        file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.dict', checkIfExists: true),
++                        index.listFiles().toList()
++                    ]
++                }
++                input[1] = 'extract'
++                input[2] = 'sort'
++                """
++            }
++        }
++
++        then {
++            assertAll(
++                { assert process.success },
++                { assert snapshot(sanitizeOutput(process.out, readsMD5Keys: ["bam"])).match() }
++            )
++        }
++
++    }
++
++    test("sarscov2 - fastq single-end - extract to sort") {
++
++        when {
++            process {
++                """
++                input[0] = BWAMEM3_INDEX.out.index.map { _meta, index ->
++                    [
++                        [ id:'test', single_end:true ],
+                         file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
+-                        file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', checkIfExists: true)
+-                    ],
+-                    'test_library'
+-                ]
+-                input[1] = [
+-                    [ id:'genome' ],
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta', checkIfExists: true),
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta.fai', checkIfExists: true),
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.dict', checkIfExists: true)
+-                ]
+-                input[2] = BWAMEM3_INDEX.out.index
+-                input[3] = 'extract'
+-                input[4] = 'sort'
+-                """
+-            }
+-        }
+-
+-        then {
+-            assertAll(
+-                { assert process.success },
+-                { assert snapshot(sanitizeOutput(process.out, readsMD5Keys: ["bam"])).match() }
+-            )
+-        }
+-
+-    }
+-
+-    test("sarscov2 - fastq - extract to sort - index as files") {
+-
+-        when {
+-            process {
+-                """
+-                input[0] = [
+-                    [ id:'test', single_end:false ],
+-                    [
+-                        file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
+-                        file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', checkIfExists: true)
+-                    ],
+-                    'test_library'
+-                ]
+-                input[1] = [
+-                    [ id:'genome' ],
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta', checkIfExists: true),
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta.fai', checkIfExists: true),
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.dict', checkIfExists: true)
+-                ]
+-                input[2] = BWAMEM3_INDEX.out.index.map { meta, index -> [ meta, index.listFiles().toList() ] }
+-                input[3] = 'extract'
+-                input[4] = 'sort'
+-                """
+-            }
+-        }
+-
+-        then {
+-            assertAll(
+-                { assert process.success },
+-                { assert snapshot(sanitizeOutput(process.out, readsMD5Keys: ["bam"])).match() }
+-            )
+-        }
+-
+-    }
+-
+-    test("sarscov2 - fastq single-end - extract to sort") {
+-
+-        when {
+-            process {
+-                """
+-                input[0] = [
+-                    [ id:'test', single_end:true ],
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
+-                    'test_library'
+-                ]
+-                input[1] = [
+-                    [ id:'genome' ],
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta', checkIfExists: true),
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta.fai', checkIfExists: true),
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.dict', checkIfExists: true)
+-                ]
+-                input[2] = BWAMEM3_INDEX.out.index
+-                input[3] = 'extract'
+-                input[4] = 'sort'
++                        'test_library',
++                        file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta', checkIfExists: true),
++                        file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta.fai', checkIfExists: true),
++                        file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.dict', checkIfExists: true),
++                        index
++                    ]
++                }
++                input[1] = 'extract'
++                input[2] = 'sort'
+                 """
+             }
+         }
+@@ -143,23 +140,22 @@
+         when {
+             process {
+                 """
+-                input[0] = [
+-                    [ id:'test', single_end:false, meth:true ],
+-                    [
+-                        file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
+-                        file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', checkIfExists: true)
+-                    ],
+-                    'test_library'
+-                ]
+-                input[1] = [
+-                    [ id:'genome' ],
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta', checkIfExists: true),
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta.fai', checkIfExists: true),
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.dict', checkIfExists: true)
+-                ]
+-                input[2] = BWAMEM3_INDEX_METH.out.index
+-                input[3] = 'extract'
+-                input[4] = 'sort'
++                input[0] = BWAMEM3_INDEX_METH.out.index.map { _meta, index ->
++                    [
++                        [ id:'test', single_end:false, meth:true ],
++                        [
++                            file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
++                            file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', checkIfExists: true)
++                        ],
++                        'test_library',
++                        file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta', checkIfExists: true),
++                        file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta.fai', checkIfExists: true),
++                        file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.dict', checkIfExists: true),
++                        index
++                    ]
++                }
++                input[1] = 'extract'
++                input[2] = 'sort'
+                 """
+             }
+         }
+@@ -180,23 +176,22 @@
+         when {
+             process {
+                 """
+-                input[0] = [
+-                    [ id:'test', single_end:false ],
+-                    [
+-                        file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
+-                        file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', checkIfExists: true)
+-                    ],
+-                    'test_library'
+-                ]
+-                input[1] = [
+-                    [ id:'genome' ],
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta', checkIfExists: true),
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta.fai', checkIfExists: true),
+-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.dict', checkIfExists: true)
+-                ]
+-                input[2] = BWAMEM3_INDEX.out.index
+-                input[3] = 'extract'
+-                input[4] = 'sort'
++                input[0] = BWAMEM3_INDEX.out.index.map { _meta, index ->
++                    [
++                        [ id:'test', single_end:false ],
++                        [
++                            file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true),
++                            file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_2.fastq.gz', checkIfExists: true)
++                        ],
++                        'test_library',
++                        file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta', checkIfExists: true),
++                        file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta.fai', checkIfExists: true),
++                        file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.dict', checkIfExists: true),
++                        index
++                    ]
++                }
++                input[1] = 'extract'
++                input[2] = 'sort'
+                 """
+             }
+         }
+
 'modules/nf-core/fgumi/runall/.conda-lock/linux_amd64-bd-586e53443c420260_1.txt' is unchanged
 'modules/nf-core/fgumi/runall/.conda-lock/linux_arm64-bd-71ad13ee1b34247b_1.txt' is unchanged
-'modules/nf-core/fgumi/runall/tests/main.nf.test' is unchanged
-'modules/nf-core/fgumi/runall/tests/nextflow.config' is unchanged
-'modules/nf-core/fgumi/runall/tests/main.nf.test.snap' is unchanged
 ************************************************************

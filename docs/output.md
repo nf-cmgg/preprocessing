@@ -26,7 +26,7 @@ Each sample's files are published under `SAMPLENAME`, or `LIBRARY/SAMPLENAME` wh
 
 </details>
 
-For samples with `call_consensus` enabled, the CRAM contains a single `@RG` line (`ID:A`) with `SM` set to the sample name and one `@PG` line per `fgumi` command. The consensus header line `@CO Read group A contains consensus reads generated from 1 input read groups.` may appear twice; this is a known `fgumi zipper` behaviour and is harmless.
+For samples with `call_consensus` enabled, the CRAM contains a single `@RG` line (`ID:A`) with `SM` set to the sample name and one `@PG` line per `fgumi` command.
 
 ### Extra outputs for flowcell inputs
 
