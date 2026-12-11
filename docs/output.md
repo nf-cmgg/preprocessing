@@ -18,6 +18,7 @@ Each sample's files are published under `SAMPLENAME`, or `LIBRARY/SAMPLENAME` wh
 - `SAMPLENAME/` or `LIBRARY/SAMPLENAME/`
   - `SAMPLENAME.cram`, `.cram.crai`, `.cram.md5` for aligned samples
   - `SAMPLENAME.duplicate_metrics.txt` from `bamsormadup` or `samtools markdup`
+  - `fgumi` UMI consensus metrics (`*.group.*.txt`, `*.simplex.*.txt`, `*.filter.stats.txt`) when `call_consensus` is enabled
   - fastp HTML/JSON for aligned samples
   - Falco reports, untrimmed FASTQ, and `.md5` checksums when alignment is skipped (empty `aligner` or unsupported genome)
   - STAR splice junction files for RNA samples
@@ -26,7 +27,7 @@ Each sample's files are published under `SAMPLENAME`, or `LIBRARY/SAMPLENAME` wh
 
 </details>
 
-For samples with `call_consensus` enabled, the CRAM contains a single `@RG` line (`ID:A`) with `SM` set to the sample name and one `@PG` line per `fgumi` command. The consensus header line `@CO Read group A contains consensus reads generated from 1 input read groups.` may appear twice; this is a known `fgumi zipper` behaviour and is harmless.
+For samples with `call_consensus` enabled, the CRAM contains a single `@RG` line (`ID:A`) with `SM` set to the sample name and one `@PG` line per `fgumi` command.
 
 ### Extra outputs for flowcell inputs
 

@@ -2,7 +2,7 @@
 %%metro logo: ../docs/images/nf-cmgg-preprocessing_logo_light.png | ../docs/images/nf-cmgg-preprocessing_logo_dark.png
 %%metro line: dna | DNA alignment | #0570b0
 %%metro line: rna | RNA alignment (STAR) | #f59e0b
-%%metro line: umi | DNA UMI consensus (fgumi) | #7c3aed
+%%metro line: umi | UMI consensus (fgumi + bwa-mem3) | #7c3aed
 %%metro line: unaligned | Unaligned / unsupported | #64748b
 %%metro line: run_qc | Flowcell run QC | #e63946
 %%metro legend: bl
@@ -48,8 +48,8 @@ graph LR
         dna_align[DNA aligners]
         star[STAR]
         markdup[Markdup]
-        fgumi_extract[fgumi extract & SNAP]
-        fgumi_consensus[fgumi consensus & SNAP]
+        fgumi_extract[fgumi extract]
+        fgumi_consensus[fgumi consensus]
         samtools_convert[SAMtools convert]
         cram_out[ ]
 

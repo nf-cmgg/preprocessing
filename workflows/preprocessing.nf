@@ -275,7 +275,14 @@ workflow PREPROCESSING {
     )
     ch_multiqc_files = ch_multiqc_files.mix(
         FASTQ_TO_CRAM.out.sormadup_metrics,
-        FASTQ_TO_CRAM.out.family_size_histogram,
+        FASTQ_TO_CRAM.out.fgumi_group_family_sizes,
+        FASTQ_TO_CRAM.out.fgumi_grouping_metrics,
+        FASTQ_TO_CRAM.out.fgumi_position_group_sizes,
+        FASTQ_TO_CRAM.out.fgumi_simplex_family_sizes,
+        FASTQ_TO_CRAM.out.fgumi_simplex_umi_counts,
+        FASTQ_TO_CRAM.out.fgumi_simplex_yield_metrics,
+        FASTQ_TO_CRAM.out.fgumi_consensus_metrics,
+        FASTQ_TO_CRAM.out.fgumi_filtering_metrics,
     )
 
     /*
@@ -424,6 +431,14 @@ workflow PREPROCESSING {
     rna_junctions                   = FASTQ_TO_CRAM.out.rna_junctions
     align_reports                   = FASTQ_TO_CRAM.out.align_reports
     sormadup_metrics                = FASTQ_TO_CRAM.out.sormadup_metrics
+    fgumi_group_family_sizes        = FASTQ_TO_CRAM.out.fgumi_group_family_sizes
+    fgumi_grouping_metrics          = FASTQ_TO_CRAM.out.fgumi_grouping_metrics
+    fgumi_position_group_sizes      = FASTQ_TO_CRAM.out.fgumi_position_group_sizes
+    fgumi_simplex_family_sizes      = FASTQ_TO_CRAM.out.fgumi_simplex_family_sizes
+    fgumi_simplex_umi_counts        = FASTQ_TO_CRAM.out.fgumi_simplex_umi_counts
+    fgumi_simplex_yield_metrics     = FASTQ_TO_CRAM.out.fgumi_simplex_yield_metrics
+    fgumi_consensus_metrics         = FASTQ_TO_CRAM.out.fgumi_consensus_metrics
+    fgumi_filtering_metrics         = FASTQ_TO_CRAM.out.fgumi_filtering_metrics
     mosdepth_global                 = BAM_QC.out.mosdepth_global
     mosdepth_summary                = BAM_QC.out.mosdepth_summary
     mosdepth_regions                = BAM_QC.out.mosdepth_regions

@@ -121,6 +121,30 @@
                 "fastq": [
                     
                 ],
+                "fgumi_consensus_metrics": [
+                    
+                ],
+                "fgumi_filtering_metrics": [
+                    
+                ],
+                "fgumi_group_family_sizes": [
+                    
+                ],
+                "fgumi_grouping_metrics": [
+                    
+                ],
+                "fgumi_position_group_sizes": [
+                    
+                ],
+                "fgumi_simplex_family_sizes": [
+                    
+                ],
+                "fgumi_simplex_umi_counts": [
+                    
+                ],
+                "fgumi_simplex_yield_metrics": [
+                    
+                ],
                 "md5sums": [
                     [
                         {
@@ -1015,7 +1039,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-11T11:48:22.732916",
+        "timestamp": "2026-12-11T14:43:18.090962",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
@@ -1141,6 +1165,30 @@
                     ]
                 ],
                 "fastq": [
+                    
+                ],
+                "fgumi_consensus_metrics": [
+                    
+                ],
+                "fgumi_filtering_metrics": [
+                    
+                ],
+                "fgumi_group_family_sizes": [
+                    
+                ],
+                "fgumi_grouping_metrics": [
+                    
+                ],
+                "fgumi_position_group_sizes": [
+                    
+                ],
+                "fgumi_simplex_family_sizes": [
+                    
+                ],
+                "fgumi_simplex_umi_counts": [
+                    
+                ],
+                "fgumi_simplex_yield_metrics": [
                     
                 ],
                 "md5sums": [
@@ -1684,7 +1732,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-11T11:54:37.540305",
+        "timestamp": "2026-12-11T13:56:06.858545",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
@@ -1807,6 +1855,30 @@
                     ]
                 ],
                 "fastq": [
+                    
+                ],
+                "fgumi_consensus_metrics": [
+                    
+                ],
+                "fgumi_filtering_metrics": [
+                    
+                ],
+                "fgumi_group_family_sizes": [
+                    
+                ],
+                "fgumi_grouping_metrics": [
+                    
+                ],
+                "fgumi_position_group_sizes": [
+                    
+                ],
+                "fgumi_simplex_family_sizes": [
+                    
+                ],
+                "fgumi_simplex_umi_counts": [
+                    
+                ],
+                "fgumi_simplex_yield_metrics": [
                     
                 ],
                 "md5sums": [
@@ -2655,7 +2727,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-11T11:51:35.576617",
+        "timestamp": "2026-12-11T13:53:57.921935",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
@@ -2683,7 +2755,6 @@
                                 "fgumi_read_structure_r1": "+T",
                                 "fgumi_read_structure_r2": "+T",
                                 "fgumi_simplex_min_reads": 1,
-                                "fgumi_snap_ignore_mismatched_pairs": true,
                                 "genome": "GRCh38",
                                 "genome_data": {
                                     "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
@@ -2765,7 +2836,6 @@
                             "fgumi_read_structure_r1": "+T",
                             "fgumi_read_structure_r2": "+T",
                             "fgumi_simplex_min_reads": 1,
-                            "fgumi_snap_ignore_mismatched_pairs": true,
                             "genome": null,
                             "genome_data": {
                                 
@@ -2822,7 +2892,6 @@
                             "fgumi_read_structure_r1": "+T",
                             "fgumi_read_structure_r2": "+T",
                             "fgumi_simplex_min_reads": 1,
-                            "fgumi_snap_ignore_mismatched_pairs": true,
                             "genome": null,
                             "genome_data": {
                                 
@@ -2882,7 +2951,6 @@
                             "fgumi_read_structure_r1": "+T",
                             "fgumi_read_structure_r2": "+T",
                             "fgumi_simplex_min_reads": 1,
-                            "fgumi_snap_ignore_mismatched_pairs": true,
                             "genome": "GRCh38",
                             "genome_data": {
                                 "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
@@ -2943,7 +3011,6 @@
                             "fgumi_read_structure_r1": "+T",
                             "fgumi_read_structure_r2": "+T",
                             "fgumi_simplex_min_reads": 1,
-                            "fgumi_snap_ignore_mismatched_pairs": true,
                             "genome": "GRCh38",
                             "genome_data": {
                                 "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
@@ -3004,7 +3071,6 @@
                             "fgumi_read_structure_r1": "+T",
                             "fgumi_read_structure_r2": "+T",
                             "fgumi_simplex_min_reads": 1,
-                            "fgumi_snap_ignore_mismatched_pairs": true,
                             "genome": null,
                             "genome_data": {
                                 
@@ -3048,6 +3114,30 @@
                         ]
                     ]
                 ],
+                "fgumi_consensus_metrics": [
+                    
+                ],
+                "fgumi_filtering_metrics": [
+                    
+                ],
+                "fgumi_group_family_sizes": [
+                    
+                ],
+                "fgumi_grouping_metrics": [
+                    
+                ],
+                "fgumi_position_group_sizes": [
+                    
+                ],
+                "fgumi_simplex_family_sizes": [
+                    
+                ],
+                "fgumi_simplex_umi_counts": [
+                    
+                ],
+                "fgumi_simplex_yield_metrics": [
+                    
+                ],
                 "md5sums": [
                     [
                         {
@@ -3064,7 +3154,6 @@
                                 "fgumi_read_structure_r1": "+T",
                                 "fgumi_read_structure_r2": "+T",
                                 "fgumi_simplex_min_reads": 1,
-                                "fgumi_snap_ignore_mismatched_pairs": true,
                                 "genome": "GRCh38",
                                 "genome_data": {
                                     "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
@@ -3117,7 +3206,6 @@
                             "fgumi_read_structure_r1": "+T",
                             "fgumi_read_structure_r2": "+T",
                             "fgumi_simplex_min_reads": 1,
-                            "fgumi_snap_ignore_mismatched_pairs": true,
                             "genome": null,
                             "genome_data": {
                                 
@@ -3175,7 +3263,6 @@
                                 "fgumi_read_structure_r1": "+T",
                                 "fgumi_read_structure_r2": "+T",
                                 "fgumi_simplex_min_reads": 1,
-                                "fgumi_snap_ignore_mismatched_pairs": true,
                                 "genome": "GRCh38",
                                 "genome_data": {
                                     "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
@@ -3231,7 +3318,6 @@
                                 "fgumi_read_structure_r1": "+T",
                                 "fgumi_read_structure_r2": "+T",
                                 "fgumi_simplex_min_reads": 1,
-                                "fgumi_snap_ignore_mismatched_pairs": true,
                                 "genome": "GRCh38",
                                 "genome_data": {
                                     "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
@@ -3287,7 +3373,6 @@
                                 "fgumi_read_structure_r1": "+T",
                                 "fgumi_read_structure_r2": "+T",
                                 "fgumi_simplex_min_reads": 1,
-                                "fgumi_snap_ignore_mismatched_pairs": true,
                                 "genome": "GRCh38",
                                 "genome_data": {
                                     "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
@@ -3346,7 +3431,6 @@
                                 "fgumi_read_structure_r1": "+T",
                                 "fgumi_read_structure_r2": "+T",
                                 "fgumi_simplex_min_reads": 1,
-                                "fgumi_snap_ignore_mismatched_pairs": true,
                                 "genome": "GRCh38",
                                 "genome_data": {
                                     "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
@@ -3402,7 +3486,6 @@
                                 "fgumi_read_structure_r1": "+T",
                                 "fgumi_read_structure_r2": "+T",
                                 "fgumi_simplex_min_reads": 1,
-                                "fgumi_snap_ignore_mismatched_pairs": true,
                                 "genome": "GRCh38",
                                 "genome_data": {
                                     "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
@@ -3467,7 +3550,6 @@
                                 "fgumi_read_structure_r1": "+T",
                                 "fgumi_read_structure_r2": "+T",
                                 "fgumi_simplex_min_reads": 1,
-                                "fgumi_snap_ignore_mismatched_pairs": true,
                                 "genome": "GRCh38",
                                 "genome_data": {
                                     "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
@@ -3719,7 +3801,6 @@
                                 "fgumi_read_structure_r1": "+T",
                                 "fgumi_read_structure_r2": "+T",
                                 "fgumi_simplex_min_reads": 1,
-                                "fgumi_snap_ignore_mismatched_pairs": true,
                                 "genome": "GRCh38",
                                 "genome_data": {
                                     "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
@@ -3775,7 +3856,6 @@
                                 "fgumi_read_structure_r1": "+T",
                                 "fgumi_read_structure_r2": "+T",
                                 "fgumi_simplex_min_reads": 1,
-                                "fgumi_snap_ignore_mismatched_pairs": true,
                                 "genome": "GRCh38",
                                 "genome_data": {
                                     "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
@@ -3834,7 +3914,6 @@
                                 "fgumi_read_structure_r1": "+T",
                                 "fgumi_read_structure_r2": "+T",
                                 "fgumi_simplex_min_reads": 1,
-                                "fgumi_snap_ignore_mismatched_pairs": true,
                                 "genome": "GRCh38",
                                 "genome_data": {
                                     "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
@@ -3876,7 +3955,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-11T11:58:21.207338",
+        "timestamp": "2026-12-11T13:58:56.097594",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"

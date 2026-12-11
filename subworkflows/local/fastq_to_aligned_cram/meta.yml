@@ -41,9 +41,30 @@ output:
   - align_reports:
       type: file
       description: Aligner's report files
-  - family_size_histogram:
+  - fgumi_group_family_sizes:
       type: file
-      description: UMI family size histogram from fgumi
+      description: UMI family size histogram from fgumi group
+  - fgumi_grouping_metrics:
+      type: file
+      description: UMI grouping metrics from fgumi group
+  - fgumi_position_group_sizes:
+      type: file
+      description: Position-level UMI group size distribution from fgumi group
+  - fgumi_simplex_family_sizes:
+      type: file
+      description: Inline consensus family size distribution from fgumi simplex
+  - fgumi_simplex_umi_counts:
+      type: file
+      description: Inline UMI observation counts from fgumi simplex
+  - fgumi_simplex_yield_metrics:
+      type: file
+      description: Inline simplex consensus yield metrics from fgumi simplex
+  - fgumi_consensus_metrics:
+      type: file
+      description: Consensus calling stats from fgumi simplex
+  - fgumi_filtering_metrics:
+      type: file
+      description: Consensus filtering stats from fgumi filter
 authors:
   - "@matthdsm"
 maintainers:

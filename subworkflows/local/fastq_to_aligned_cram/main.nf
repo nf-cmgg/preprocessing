@@ -155,10 +155,17 @@ workflow FASTQ_TO_CRAM {
     ch_cram_crai.dump(tag: "FASTQ_TO_CRAM: cram and crai", pretty: true)
 
     emit:
-    cram_crai             = ch_cram_crai
-    rna_splice_junctions  = FASTQ_ALIGN_RNA.out.splice_junctions
-    rna_junctions         = FASTQ_ALIGN_RNA.out.junctions
-    sormadup_metrics      = ch_sormadup_metrics
-    align_reports         = FASTQ_ALIGN_DNA.out.reports
-    family_size_histogram = FASTQ_UMICONSENSUS_FGUMI.out.family_size_histogram
+    cram_crai                   = ch_cram_crai
+    rna_splice_junctions        = FASTQ_ALIGN_RNA.out.splice_junctions
+    rna_junctions               = FASTQ_ALIGN_RNA.out.junctions
+    sormadup_metrics            = ch_sormadup_metrics
+    align_reports               = FASTQ_ALIGN_DNA.out.reports
+    fgumi_group_family_sizes    = FASTQ_UMICONSENSUS_FGUMI.out.group_family_sizes
+    fgumi_grouping_metrics      = FASTQ_UMICONSENSUS_FGUMI.out.grouping_metrics
+    fgumi_position_group_sizes  = FASTQ_UMICONSENSUS_FGUMI.out.position_group_sizes
+    fgumi_simplex_family_sizes  = FASTQ_UMICONSENSUS_FGUMI.out.simplex_family_sizes
+    fgumi_simplex_umi_counts    = FASTQ_UMICONSENSUS_FGUMI.out.simplex_umi_counts
+    fgumi_simplex_yield_metrics = FASTQ_UMICONSENSUS_FGUMI.out.simplex_yield_metrics
+    fgumi_consensus_metrics     = FASTQ_UMICONSENSUS_FGUMI.out.consensus_metrics
+    fgumi_filtering_metrics     = FASTQ_UMICONSENSUS_FGUMI.out.filtering_metrics
 }

@@ -171,6 +171,14 @@ workflow {
     rna_junctions                   = PREPROCESSING.out.rna_junctions
     align_reports                   = PREPROCESSING.out.align_reports
     sormadup_metrics                = PREPROCESSING.out.sormadup_metrics
+    fgumi_group_family_sizes        = PREPROCESSING.out.fgumi_group_family_sizes
+    fgumi_grouping_metrics          = PREPROCESSING.out.fgumi_grouping_metrics
+    fgumi_position_group_sizes      = PREPROCESSING.out.fgumi_position_group_sizes
+    fgumi_simplex_family_sizes      = PREPROCESSING.out.fgumi_simplex_family_sizes
+    fgumi_simplex_umi_counts        = PREPROCESSING.out.fgumi_simplex_umi_counts
+    fgumi_simplex_yield_metrics     = PREPROCESSING.out.fgumi_simplex_yield_metrics
+    fgumi_consensus_metrics         = PREPROCESSING.out.fgumi_consensus_metrics
+    fgumi_filtering_metrics         = PREPROCESSING.out.fgumi_filtering_metrics
     mosdepth_global                 = PREPROCESSING.out.mosdepth_global
     mosdepth_summary                = PREPROCESSING.out.mosdepth_summary
     mosdepth_regions                = PREPROCESSING.out.mosdepth_regions
@@ -204,6 +212,7 @@ workflow {
     riker_isize_histogram           = PREPROCESSING.out.riker_isize_histogram
     riker_wgs_metrics               = PREPROCESSING.out.riker_wgs_metrics
     riker_wgs_coverage              = PREPROCESSING.out.riker_wgs_coverage
+    riker_wgs_per_base_bw           = PREPROCESSING.out.riker_wgs_per_base_bw
     riker_pdf                       = PREPROCESSING.out.riker_pdf
     riker_rna_biotype               = PREPROCESSING.out.riker_rna_biotype
     riker_rna_insert_size_histogram = PREPROCESSING.out.riker_rna_insert_size_histogram
@@ -283,6 +292,46 @@ output {
     sormadup_metrics {
         path { meta, metrics ->
             metrics >> "${samplePublishDir(meta)}/${meta.samplename}.duplicate_metrics.txt"
+        }
+    }
+    fgumi_group_family_sizes {
+        path { meta, _file ->
+            return "${samplePublishDir(meta)}/"
+        }
+    }
+    fgumi_grouping_metrics {
+        path { meta, _file ->
+            return "${samplePublishDir(meta)}/"
+        }
+    }
+    fgumi_position_group_sizes {
+        path { meta, _file ->
+            return "${samplePublishDir(meta)}/"
+        }
+    }
+    fgumi_simplex_family_sizes {
+        path { meta, _file ->
+            return "${samplePublishDir(meta)}/"
+        }
+    }
+    fgumi_simplex_umi_counts {
+        path { meta, _file ->
+            return "${samplePublishDir(meta)}/"
+        }
+    }
+    fgumi_simplex_yield_metrics {
+        path { meta, _file ->
+            return "${samplePublishDir(meta)}/"
+        }
+    }
+    fgumi_consensus_metrics {
+        path { meta, _file ->
+            return "${samplePublishDir(meta)}/"
+        }
+    }
+    fgumi_filtering_metrics {
+        path { meta, _file ->
+            return "${samplePublishDir(meta)}/"
         }
     }
     mosdepth_global {
