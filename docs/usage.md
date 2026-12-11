@@ -67,7 +67,7 @@ Following table shows the fields that are used by the `fastq` samplesheet:
 | `fastq_1`                 | FastQ file for reads 1 must be provided, cannot contain spaces and must have extension '.fq.gz' or '.fastq.gz'                                                                                                                     | :heavy_check_mark:                              |
 | `fastq_2`                 | FastQ file for reads 2 cannot contain spaces and must have extension '.fq.gz' or '.fastq.gz'. Omit for single-end data.                                                                                                            | :x:                                             |
 
-When `call_consensus` is enabled, the `SM` tag of the consensus CRAM `@RG` header line is set to the `samplename` of the samplesheet.
+When `call_consensus` is enabled, the `SM` tag of the consensus CRAM `@RG` header line is set to the `samplename` of the samplesheet. When `fgumi_extract_mode` is `read_names`, `fgumi runall` uses `--extract::extract-umis-from-read-names` with template-only read structures (`+T` for single-end, `+T +T` for paired-end); `fgumi_read_structure_r1` and `fgumi_read_structure_r2` are ignored, so combining read-name UMIs with per-read skip or inline UMI segments (such as `2S+T`) is not supported.
 
 An [example samplesheet](../tests/inputs/test.yml) has been provided with the pipeline.
 
