@@ -1,0 +1,1373 @@
+{
+    "bam QC - basic - no roi": {
+        "content": [
+            {
+                "mosdepth_global": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.mosdepth.global.dist.txt:md5,3ef2dba175094fecec5da95a3408185d"
+                    ]
+                ],
+                "mosdepth_per_base_bed": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.per-base.bed.gz:md5,eca6fbfba40ae5a4e24198d6b55ab4cf"
+                    ]
+                ],
+                "mosdepth_per_base_csi": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.per-base.bed.gz.csi:md5,6bbb9e70985c52f606b54856065cd22d"
+                    ]
+                ],
+                "mosdepth_per_base_d4": [
+                    
+                ],
+                "mosdepth_quantized_bed": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.quantized.bed.gz:md5,f2a5e720851a0a332cf473386c78bc9b"
+                    ]
+                ],
+                "mosdepth_quantized_csi": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.quantized.bed.gz.csi:md5,98fb14926cb9aa0e529f746a67be9ed3"
+                    ]
+                ],
+                "mosdepth_regions": [
+                    
+                ],
+                "mosdepth_regions_bed": [
+                    
+                ],
+                "mosdepth_regions_csi": [
+                    
+                ],
+                "mosdepth_summary": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.mosdepth.summary.txt:md5,e18ee5a3ee6e48a63fef1c8e1fd80146"
+                    ]
+                ],
+                "mosdepth_thresholds_bed": [
+                    
+                ],
+                "mosdepth_thresholds_csi": [
+                    
+                ],
+                "panelcoverage": [
+                    
+                ],
+                "riker_alignment_metrics": [
+                    
+                ],
+                "riker_base_dist": [
+                    
+                ],
+                "riker_error_indel": [
+                    
+                ],
+                "riker_error_mismatch": [
+                    
+                ],
+                "riker_error_overlap": [
+                    
+                ],
+                "riker_gcbias_detail": [
+                    
+                ],
+                "riker_gcbias_summary": [
+                    
+                ],
+                "riker_hybcap_metrics": [
+                    
+                ],
+                "riker_hybcap_per_base": [
+                    
+                ],
+                "riker_hybcap_per_target": [
+                    
+                ],
+                "riker_isize_histogram": [
+                    
+                ],
+                "riker_isize_metrics": [
+                    
+                ],
+                "riker_mean_qual": [
+                    
+                ],
+                "riker_pdf": [
+                    
+                ],
+                "riker_qual_dist": [
+                    
+                ],
+                "riker_rna_biotype": [
+                    
+                ],
+                "riker_rna_insert_size": [
+                    
+                ],
+                "riker_rna_insert_size_histogram": [
+                    
+                ],
+                "riker_rna_metrics": [
+                    
+                ],
+                "riker_wgs_coverage": [
+                    
+                ],
+                "riker_wgs_metrics": [
+                    
+                ],
+                "riker_wgs_per_base_bw": [
+                    
+                ],
+                "samtools_coverage": [
+                    
+                ],
+                "samtools_flagstat": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.flagstat:md5,5536ddc2bad02196ad32f7aaad48f681"
+                    ]
+                ],
+                "samtools_idxstats": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.idxstats:md5,cefaf59d333c3d2985d8da4da7e37b1a"
+                    ]
+                ],
+                "samtools_stats": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-12-11T09:00:31.759859",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    },
+    "bam QC - full - roi - WES": {
+        "content": [
+            {
+                "mosdepth_global": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.mosdepth.global.dist.txt:md5,3ef2dba175094fecec5da95a3408185d"
+                    ]
+                ],
+                "mosdepth_per_base_bed": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.per-base.bed.gz:md5,eca6fbfba40ae5a4e24198d6b55ab4cf"
+                    ]
+                ],
+                "mosdepth_per_base_csi": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.per-base.bed.gz.csi:md5,6bbb9e70985c52f606b54856065cd22d"
+                    ]
+                ],
+                "mosdepth_per_base_d4": [
+                    
+                ],
+                "mosdepth_quantized_bed": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.quantized.bed.gz:md5,f2a5e720851a0a332cf473386c78bc9b"
+                    ]
+                ],
+                "mosdepth_quantized_csi": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.quantized.bed.gz.csi:md5,98fb14926cb9aa0e529f746a67be9ed3"
+                    ]
+                ],
+                "mosdepth_regions": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.mosdepth.region.dist.txt:md5,c013f320766a83b7e222e01c221c475c"
+                    ]
+                ],
+                "mosdepth_regions_bed": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.regions.bed.gz:md5,a470afacac15e9ce6cae6269666751da"
+                    ]
+                ],
+                "mosdepth_regions_csi": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.regions.bed.gz.csi:md5,b9b53ede1ceda43ad24a9db4de287f9e"
+                    ]
+                ],
+                "mosdepth_summary": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.mosdepth.summary.txt:md5,92b507865bb6e52698a84aa424018156"
+                    ]
+                ],
+                "mosdepth_thresholds_bed": [
+                    
+                ],
+                "mosdepth_thresholds_csi": [
+                    
+                ],
+                "panelcoverage": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test_chr21test_per_exon.mosdepth.region.dist.txt:md5,413784d0fdc8558d81eb54eaf51f47c0"
+                    ]
+                ],
+                "riker_alignment_metrics": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.alignment-metrics.txt:md5,6a6d2eddff2a9a1a0650efdb17691d36"
+                    ]
+                ],
+                "riker_base_dist": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.base-distribution-by-cycle.txt:md5,e94be9df5579b492399670051409d005"
+                    ]
+                ],
+                "riker_error_indel": [
+                    
+                ],
+                "riker_error_mismatch": [
+                    
+                ],
+                "riker_error_overlap": [
+                    
+                ],
+                "riker_gcbias_detail": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.gcbias-detail.txt:md5,61e86e90653720e68035b56f2772fba9"
+                    ]
+                ],
+                "riker_gcbias_summary": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.gcbias-summary.txt:md5,d599c65261d7a68a498ed48af9f9c2db"
+                    ]
+                ],
+                "riker_hybcap_metrics": [
+                    
+                ],
+                "riker_hybcap_per_base": [
+                    
+                ],
+                "riker_hybcap_per_target": [
+                    
+                ],
+                "riker_isize_histogram": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.isize-histogram.txt:md5,c49f707f93464acec70050cf67db9668"
+                    ]
+                ],
+                "riker_isize_metrics": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.isize-metrics.txt:md5,36987d708f40a08dbce4cf6204196f82"
+                    ]
+                ],
+                "riker_mean_qual": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.mean-quality-by-cycle.txt:md5,fa0fdd3d3dd58bc9c78fe822a55a7bb1"
+                    ]
+                ],
+                "riker_pdf": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        [
+                            "test.base-distribution-by-cycle.pdf",
+                            "test.gcbias-chart.pdf",
+                            "test.isize-histogram.pdf",
+                            "test.mean-quality-by-cycle.pdf",
+                            "test.quality-score-distribution.pdf",
+                            "test.wgs-coverage.pdf"
+                        ]
+                    ]
+                ],
+                "riker_qual_dist": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.quality-score-distribution.txt:md5,bedb76307415a4fb47d0a1a328f45b67"
+                    ]
+                ],
+                "riker_rna_biotype": [
+                    
+                ],
+                "riker_rna_insert_size": [
+                    
+                ],
+                "riker_rna_insert_size_histogram": [
+                    
+                ],
+                "riker_rna_metrics": [
+                    
+                ],
+                "riker_wgs_coverage": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.wgs-coverage.txt:md5,a71ad305e10e5ad12e788cd2c43ac2c4"
+                    ]
+                ],
+                "riker_wgs_metrics": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.wgs-metrics.txt:md5,3e36382c91fb0219f289e2a126c45e99"
+                    ]
+                ],
+                "riker_wgs_per_base_bw": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.wgs-per-base.bw:md5,c5190e05404f4d572f04bdba6873c84c"
+                    ]
+                ],
+                "samtools_coverage": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.coverage.txt:md5,c454e2a6282275c1dabef4837d90c292"
+                    ]
+                ],
+                "samtools_flagstat": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.flagstat:md5,5536ddc2bad02196ad32f7aaad48f681"
+                    ]
+                ],
+                "samtools_idxstats": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.idxstats:md5,cefaf59d333c3d2985d8da4da7e37b1a"
+                    ]
+                ],
+                "samtools_stats": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "test.stats:md5,6728c085f09c85b0320704167a31322d"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-11T09:02:44.906888",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    },
+    "bam QC - full - roi - seqcap": {
+        "content": [
+            {
+                "mosdepth_global": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.mosdepth.global.dist.txt:md5,3ef2dba175094fecec5da95a3408185d"
+                    ]
+                ],
+                "mosdepth_per_base_bed": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.per-base.bed.gz:md5,eca6fbfba40ae5a4e24198d6b55ab4cf"
+                    ]
+                ],
+                "mosdepth_per_base_csi": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.per-base.bed.gz.csi:md5,6bbb9e70985c52f606b54856065cd22d"
+                    ]
+                ],
+                "mosdepth_per_base_d4": [
+                    
+                ],
+                "mosdepth_quantized_bed": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.quantized.bed.gz:md5,f2a5e720851a0a332cf473386c78bc9b"
+                    ]
+                ],
+                "mosdepth_quantized_csi": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.quantized.bed.gz.csi:md5,98fb14926cb9aa0e529f746a67be9ed3"
+                    ]
+                ],
+                "mosdepth_regions": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.mosdepth.region.dist.txt:md5,c013f320766a83b7e222e01c221c475c"
+                    ]
+                ],
+                "mosdepth_regions_bed": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.regions.bed.gz:md5,a470afacac15e9ce6cae6269666751da"
+                    ]
+                ],
+                "mosdepth_regions_csi": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.regions.bed.gz.csi:md5,b9b53ede1ceda43ad24a9db4de287f9e"
+                    ]
+                ],
+                "mosdepth_summary": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.mosdepth.summary.txt:md5,92b507865bb6e52698a84aa424018156"
+                    ]
+                ],
+                "mosdepth_thresholds_bed": [
+                    
+                ],
+                "mosdepth_thresholds_csi": [
+                    
+                ],
+                "panelcoverage": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test_seqcap_chr21test_per_exon.mosdepth.region.dist.txt:md5,413784d0fdc8558d81eb54eaf51f47c0"
+                    ]
+                ],
+                "riker_alignment_metrics": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.alignment-metrics.txt:md5,6a6d2eddff2a9a1a0650efdb17691d36"
+                    ]
+                ],
+                "riker_base_dist": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.base-distribution-by-cycle.txt:md5,e94be9df5579b492399670051409d005"
+                    ]
+                ],
+                "riker_error_indel": [
+                    
+                ],
+                "riker_error_mismatch": [
+                    
+                ],
+                "riker_error_overlap": [
+                    
+                ],
+                "riker_gcbias_detail": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.gcbias-detail.txt:md5,61e86e90653720e68035b56f2772fba9"
+                    ]
+                ],
+                "riker_gcbias_summary": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.gcbias-summary.txt:md5,d599c65261d7a68a498ed48af9f9c2db"
+                    ]
+                ],
+                "riker_hybcap_metrics": [
+                    
+                ],
+                "riker_hybcap_per_base": [
+                    
+                ],
+                "riker_hybcap_per_target": [
+                    
+                ],
+                "riker_isize_histogram": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.isize-histogram.txt:md5,c49f707f93464acec70050cf67db9668"
+                    ]
+                ],
+                "riker_isize_metrics": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.isize-metrics.txt:md5,36987d708f40a08dbce4cf6204196f82"
+                    ]
+                ],
+                "riker_mean_qual": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.mean-quality-by-cycle.txt:md5,fa0fdd3d3dd58bc9c78fe822a55a7bb1"
+                    ]
+                ],
+                "riker_pdf": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        [
+                            "test.base-distribution-by-cycle.pdf",
+                            "test.gcbias-chart.pdf",
+                            "test.isize-histogram.pdf",
+                            "test.mean-quality-by-cycle.pdf",
+                            "test.quality-score-distribution.pdf",
+                            "test.wgs-coverage.pdf"
+                        ]
+                    ]
+                ],
+                "riker_qual_dist": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.quality-score-distribution.txt:md5,bedb76307415a4fb47d0a1a328f45b67"
+                    ]
+                ],
+                "riker_rna_biotype": [
+                    
+                ],
+                "riker_rna_insert_size": [
+                    
+                ],
+                "riker_rna_insert_size_histogram": [
+                    
+                ],
+                "riker_rna_metrics": [
+                    
+                ],
+                "riker_wgs_coverage": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.wgs-coverage.txt:md5,a71ad305e10e5ad12e788cd2c43ac2c4"
+                    ]
+                ],
+                "riker_wgs_metrics": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.wgs-metrics.txt:md5,3e36382c91fb0219f289e2a126c45e99"
+                    ]
+                ],
+                "riker_wgs_per_base_bw": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.wgs-per-base.bw:md5,c5190e05404f4d572f04bdba6873c84c"
+                    ]
+                ],
+                "samtools_coverage": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.coverage.txt:md5,c454e2a6282275c1dabef4837d90c292"
+                    ]
+                ],
+                "samtools_flagstat": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.flagstat:md5,5536ddc2bad02196ad32f7aaad48f681"
+                    ]
+                ],
+                "samtools_idxstats": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.idxstats:md5,cefaf59d333c3d2985d8da4da7e37b1a"
+                    ]
+                ],
+                "samtools_stats": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false,
+                            "tag": "seqcap"
+                        },
+                        "test.stats:md5,6728c085f09c85b0320704167a31322d"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-11T09:03:18.923671",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    },
+    "bam QC - full - no roi": {
+        "content": [
+            {
+                "mosdepth_global": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.mosdepth.global.dist.txt:md5,3ef2dba175094fecec5da95a3408185d"
+                    ]
+                ],
+                "mosdepth_per_base_bed": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.per-base.bed.gz:md5,eca6fbfba40ae5a4e24198d6b55ab4cf"
+                    ]
+                ],
+                "mosdepth_per_base_csi": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.per-base.bed.gz.csi:md5,6bbb9e70985c52f606b54856065cd22d"
+                    ]
+                ],
+                "mosdepth_per_base_d4": [
+                    
+                ],
+                "mosdepth_quantized_bed": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.quantized.bed.gz:md5,f2a5e720851a0a332cf473386c78bc9b"
+                    ]
+                ],
+                "mosdepth_quantized_csi": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.quantized.bed.gz.csi:md5,98fb14926cb9aa0e529f746a67be9ed3"
+                    ]
+                ],
+                "mosdepth_regions": [
+                    
+                ],
+                "mosdepth_regions_bed": [
+                    
+                ],
+                "mosdepth_regions_csi": [
+                    
+                ],
+                "mosdepth_summary": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.mosdepth.summary.txt:md5,e18ee5a3ee6e48a63fef1c8e1fd80146"
+                    ]
+                ],
+                "mosdepth_thresholds_bed": [
+                    
+                ],
+                "mosdepth_thresholds_csi": [
+                    
+                ],
+                "panelcoverage": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test_chr21test_per_exon.mosdepth.region.dist.txt:md5,413784d0fdc8558d81eb54eaf51f47c0"
+                    ]
+                ],
+                "riker_alignment_metrics": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.alignment-metrics.txt:md5,6a6d2eddff2a9a1a0650efdb17691d36"
+                    ]
+                ],
+                "riker_base_dist": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.base-distribution-by-cycle.txt:md5,e94be9df5579b492399670051409d005"
+                    ]
+                ],
+                "riker_error_indel": [
+                    
+                ],
+                "riker_error_mismatch": [
+                    
+                ],
+                "riker_error_overlap": [
+                    
+                ],
+                "riker_gcbias_detail": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.gcbias-detail.txt:md5,61e86e90653720e68035b56f2772fba9"
+                    ]
+                ],
+                "riker_gcbias_summary": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.gcbias-summary.txt:md5,d599c65261d7a68a498ed48af9f9c2db"
+                    ]
+                ],
+                "riker_hybcap_metrics": [
+                    
+                ],
+                "riker_hybcap_per_base": [
+                    
+                ],
+                "riker_hybcap_per_target": [
+                    
+                ],
+                "riker_isize_histogram": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.isize-histogram.txt:md5,c49f707f93464acec70050cf67db9668"
+                    ]
+                ],
+                "riker_isize_metrics": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.isize-metrics.txt:md5,36987d708f40a08dbce4cf6204196f82"
+                    ]
+                ],
+                "riker_mean_qual": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.mean-quality-by-cycle.txt:md5,fa0fdd3d3dd58bc9c78fe822a55a7bb1"
+                    ]
+                ],
+                "riker_pdf": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        [
+                            "test.base-distribution-by-cycle.pdf",
+                            "test.gcbias-chart.pdf",
+                            "test.isize-histogram.pdf",
+                            "test.mean-quality-by-cycle.pdf",
+                            "test.quality-score-distribution.pdf",
+                            "test.wgs-coverage.pdf"
+                        ]
+                    ]
+                ],
+                "riker_qual_dist": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.quality-score-distribution.txt:md5,bedb76307415a4fb47d0a1a328f45b67"
+                    ]
+                ],
+                "riker_rna_biotype": [
+                    
+                ],
+                "riker_rna_insert_size": [
+                    
+                ],
+                "riker_rna_insert_size_histogram": [
+                    
+                ],
+                "riker_rna_metrics": [
+                    
+                ],
+                "riker_wgs_coverage": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.wgs-coverage.txt:md5,a71ad305e10e5ad12e788cd2c43ac2c4"
+                    ]
+                ],
+                "riker_wgs_metrics": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.wgs-metrics.txt:md5,3e36382c91fb0219f289e2a126c45e99"
+                    ]
+                ],
+                "riker_wgs_per_base_bw": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.wgs-per-base.bw:md5,c5190e05404f4d572f04bdba6873c84c"
+                    ]
+                ],
+                "samtools_coverage": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.coverage.txt:md5,c454e2a6282275c1dabef4837d90c292"
+                    ]
+                ],
+                "samtools_flagstat": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.flagstat:md5,5536ddc2bad02196ad32f7aaad48f681"
+                    ]
+                ],
+                "samtools_idxstats": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.idxstats:md5,cefaf59d333c3d2985d8da4da7e37b1a"
+                    ]
+                ],
+                "samtools_stats": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "full",
+                            "single_end": false
+                        },
+                        "test.stats:md5,6728c085f09c85b0320704167a31322d"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-11T09:01:14.181654",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    },
+    "bam QC - basic - roi": {
+        "content": [
+            {
+                "mosdepth_global": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.mosdepth.global.dist.txt:md5,3ef2dba175094fecec5da95a3408185d"
+                    ]
+                ],
+                "mosdepth_per_base_bed": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.per-base.bed.gz:md5,eca6fbfba40ae5a4e24198d6b55ab4cf"
+                    ]
+                ],
+                "mosdepth_per_base_csi": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.per-base.bed.gz.csi:md5,6bbb9e70985c52f606b54856065cd22d"
+                    ]
+                ],
+                "mosdepth_per_base_d4": [
+                    
+                ],
+                "mosdepth_quantized_bed": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.quantized.bed.gz:md5,f2a5e720851a0a332cf473386c78bc9b"
+                    ]
+                ],
+                "mosdepth_quantized_csi": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.quantized.bed.gz.csi:md5,98fb14926cb9aa0e529f746a67be9ed3"
+                    ]
+                ],
+                "mosdepth_regions": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.mosdepth.region.dist.txt:md5,c013f320766a83b7e222e01c221c475c"
+                    ]
+                ],
+                "mosdepth_regions_bed": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.regions.bed.gz:md5,a470afacac15e9ce6cae6269666751da"
+                    ]
+                ],
+                "mosdepth_regions_csi": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.regions.bed.gz.csi:md5,b9b53ede1ceda43ad24a9db4de287f9e"
+                    ]
+                ],
+                "mosdepth_summary": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.mosdepth.summary.txt:md5,92b507865bb6e52698a84aa424018156"
+                    ]
+                ],
+                "mosdepth_thresholds_bed": [
+                    
+                ],
+                "mosdepth_thresholds_csi": [
+                    
+                ],
+                "panelcoverage": [
+                    
+                ],
+                "riker_alignment_metrics": [
+                    
+                ],
+                "riker_base_dist": [
+                    
+                ],
+                "riker_error_indel": [
+                    
+                ],
+                "riker_error_mismatch": [
+                    
+                ],
+                "riker_error_overlap": [
+                    
+                ],
+                "riker_gcbias_detail": [
+                    
+                ],
+                "riker_gcbias_summary": [
+                    
+                ],
+                "riker_hybcap_metrics": [
+                    
+                ],
+                "riker_hybcap_per_base": [
+                    
+                ],
+                "riker_hybcap_per_target": [
+                    
+                ],
+                "riker_isize_histogram": [
+                    
+                ],
+                "riker_isize_metrics": [
+                    
+                ],
+                "riker_mean_qual": [
+                    
+                ],
+                "riker_pdf": [
+                    
+                ],
+                "riker_qual_dist": [
+                    
+                ],
+                "riker_rna_biotype": [
+                    
+                ],
+                "riker_rna_insert_size": [
+                    
+                ],
+                "riker_rna_insert_size_histogram": [
+                    
+                ],
+                "riker_rna_metrics": [
+                    
+                ],
+                "riker_wgs_coverage": [
+                    
+                ],
+                "riker_wgs_metrics": [
+                    
+                ],
+                "riker_wgs_per_base_bw": [
+                    
+                ],
+                "samtools_coverage": [
+                    
+                ],
+                "samtools_flagstat": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.flagstat:md5,5536ddc2bad02196ad32f7aaad48f681"
+                    ]
+                ],
+                "samtools_idxstats": [
+                    [
+                        {
+                            "id": "test",
+                            "qc_mode": "basic",
+                            "single_end": false
+                        },
+                        "test.idxstats:md5,cefaf59d333c3d2985d8da4da7e37b1a"
+                    ]
+                ],
+                "samtools_stats": [
+                    
+                ]
+            }
+        ],
+        "timestamp": "2026-12-11T09:02:04.297139",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.7"
+        }
+    }
+}

@@ -31,7 +31,7 @@ workflow FASTQ_ALIGN_RNA {
     }
 
     // Align fastq files to reference genome
-    STAR_ALIGN(ch_to_align.star, "Illumina", "CMGG")
+    STAR_ALIGN(ch_to_align.star, false)
     // if aligner is STAR
     ch_bam = ch_bam.mix(STAR_ALIGN.out.bam)
     ch_reports = ch_reports.mix(
@@ -41,9 +41,9 @@ workflow FASTQ_ALIGN_RNA {
     )
 
     // Concatenate splice junction files
-    SORT_MERGE_SPLICE_JUNCTIONS(group_junctions(STAR_ALIGN.out.spl_junc_tab).map { meta, files -> [meta, files, "tab"]})
+    SORT_MERGE_SPLICE_JUNCTIONS(group_junctions(STAR_ALIGN.out.spl_junc_tab).map { meta, files -> [meta, files, "tab"] })
     // Concatenate junction files
-    SORT_MERGE_JUNCTIONS(group_junctions(STAR_ALIGN.out.junction).map { meta, files -> [meta, files, "junction"]})
+    SORT_MERGE_JUNCTIONS(group_junctions(STAR_ALIGN.out.junction).map { meta, files -> [meta, files, "junction"] })
 
     emit:
     bam              = ch_bam // channel: [ [meta], bam       ]
