@@ -18,6 +18,7 @@ Each sample's files are published under `SAMPLENAME`, or `LIBRARY/SAMPLENAME` wh
 - `SAMPLENAME/` or `LIBRARY/SAMPLENAME/`
   - `SAMPLENAME.cram`, `.cram.crai`, `.cram.md5` for aligned samples
   - `SAMPLENAME.duplicate_metrics.txt` from `bamsormadup` or `samtools markdup`
+  - `fgumi` UMI consensus metrics (`*.group.*.txt`, `*.simplex.*.txt`, `*.filter.stats.txt`) when `call_consensus` is enabled
   - fastp HTML/JSON for aligned samples
   - Falco reports, untrimmed FASTQ, and `.md5` checksums when alignment is skipped (empty `aligner` or unsupported genome)
   - STAR splice junction files for RNA samples

@@ -24,12 +24,24 @@ output:
         Coordinate-sorted BAM with empty index placeholder (indexed during CRAM conversion).
 
         Structure: [ val(meta), path(bam), val([]) ]
+  - group_family_sizes:
+      type: file
+      description: UMI family size histogram from fgumi group
   - grouping_metrics:
       type: file
       description: fgumi group metrics
-  - family_size_histogram:
+  - position_group_sizes:
       type: file
-      description: UMI family size histogram
+      description: Position-level UMI group size distribution from fgumi group
+  - simplex_family_sizes:
+      type: file
+      description: Inline consensus family size distribution from fgumi simplex
+  - simplex_umi_counts:
+      type: file
+      description: Inline UMI observation counts from fgumi simplex
+  - simplex_yield_metrics:
+      type: file
+      description: Inline simplex consensus yield metrics from fgumi simplex
   - consensus_metrics:
       type: file
       description: fgumi simplex stats

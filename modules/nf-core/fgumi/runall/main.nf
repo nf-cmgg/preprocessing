@@ -17,8 +17,12 @@ process FGUMI_RUNALL {
 
     output:
     tuple val(meta), path("${prefix}.bam"), emit: bam
-    tuple val(meta), path("${prefix}.family_size_histogram.txt"), emit: histogram, optional: true
-    tuple val(meta), path("${prefix}.grouping_metrics.txt"), emit: grouping_metrics, optional: true
+    tuple val(meta), path("${prefix}.group.family_sizes.txt"), emit: group_family_sizes, optional: true
+    tuple val(meta), path("${prefix}.group.grouping_metrics.txt"), emit: grouping_metrics, optional: true
+    tuple val(meta), path("${prefix}.group.position_group_sizes.txt"), emit: position_group_sizes, optional: true
+    tuple val(meta), path("${prefix}.simplex.family_sizes.txt"), emit: simplex_family_sizes, optional: true
+    tuple val(meta), path("${prefix}.simplex.umi_counts.txt"), emit: simplex_umi_counts, optional: true
+    tuple val(meta), path("${prefix}.simplex.simplex_yield_metrics.txt"), emit: simplex_yield_metrics, optional: true
     tuple val(meta), path("${prefix}.simplex.stats.txt"), emit: consensus_metrics, optional: true
     tuple val(meta), path("${prefix}.filter.stats.txt"), emit: filtering_metrics, optional: true
     tuple val("${task.process}"), val('fgumi'), eval('fgumi --version | sed "s/^fgumi //"'), topic: versions, emit: versions_fgumi
@@ -68,8 +72,12 @@ process FGUMI_RUNALL {
     prefix = task.ext.prefix ?: "${meta.id}"
     def touch_metrics = start_from == 'group'
         ? """
-        touch ${prefix}.family_size_histogram.txt
-        touch ${prefix}.grouping_metrics.txt
+        touch ${prefix}.group.family_sizes.txt
+        touch ${prefix}.group.grouping_metrics.txt
+        touch ${prefix}.group.position_group_sizes.txt
+        touch ${prefix}.simplex.family_sizes.txt
+        touch ${prefix}.simplex.umi_counts.txt
+        touch ${prefix}.simplex.simplex_yield_metrics.txt
         touch ${prefix}.simplex.stats.txt
         touch ${prefix}.filter.stats.txt
         """.stripIndent()

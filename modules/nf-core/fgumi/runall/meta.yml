@@ -100,16 +100,16 @@ output:
           pattern: "*.bam"
           ontologies:
             - edam: "http://edamontology.org/format_2572"
-  histogram:
+  group_family_sizes:
     - - meta:
           type: map
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1', single_end:false ]`
-      - "${prefix}.family_size_histogram.txt":
+      - "${prefix}.group.family_sizes.txt":
           type: file
           description: Optional UMI family size histogram emitted by the group stage
-          pattern: "*.family_size_histogram.txt"
+          pattern: "*.group.family_sizes.txt"
           ontologies: []
   grouping_metrics:
     - - meta:
@@ -117,10 +117,54 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1', single_end:false ]`
-      - "${prefix}.grouping_metrics.txt":
+      - "${prefix}.group.grouping_metrics.txt":
           type: file
           description: Optional UMI grouping metrics emitted by the group stage
-          pattern: "*.grouping_metrics.txt"
+          pattern: "*.group.grouping_metrics.txt"
+          ontologies: []
+  position_group_sizes:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1', single_end:false ]`
+      - "${prefix}.group.position_group_sizes.txt":
+          type: file
+          description: Optional position-level UMI group size distribution emitted by the group stage
+          pattern: "*.group.position_group_sizes.txt"
+          ontologies: []
+  simplex_family_sizes:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1', single_end:false ]`
+      - "${prefix}.simplex.family_sizes.txt":
+          type: file
+          description: Optional inline consensus family size distribution emitted by the simplex stage
+          pattern: "*.simplex.family_sizes.txt"
+          ontologies: []
+  simplex_umi_counts:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1', single_end:false ]`
+      - "${prefix}.simplex.umi_counts.txt":
+          type: file
+          description: Optional inline UMI observation counts emitted by the simplex stage
+          pattern: "*.simplex.umi_counts.txt"
+          ontologies: []
+  simplex_yield_metrics:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1', single_end:false ]`
+      - "${prefix}.simplex.simplex_yield_metrics.txt":
+          type: file
+          description: Optional inline simplex consensus yield metrics emitted by the simplex stage
+          pattern: "*.simplex.simplex_yield_metrics.txt"
           ontologies: []
   consensus_metrics:
     - - meta:

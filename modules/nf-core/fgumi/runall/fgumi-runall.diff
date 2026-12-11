@@ -27,20 +27,20 @@ Changes in 'fgumi/runall/meta.yml':
      - index:
          type: directory
          description: |
-@@ -110,6 +100,50 @@
+@@ -110,6 +100,94 @@
            pattern: "*.bam"
            ontologies:
              - edam: "http://edamontology.org/format_2572"
-+  histogram:
++  group_family_sizes:
 +    - - meta:
 +          type: map
 +          description: |
 +            Groovy Map containing sample information
 +            e.g. `[ id:'sample1', single_end:false ]`
-+      - "${prefix}.family_size_histogram.txt":
++      - "${prefix}.group.family_sizes.txt":
 +          type: file
 +          description: Optional UMI family size histogram emitted by the group stage
-+          pattern: "*.family_size_histogram.txt"
++          pattern: "*.group.family_sizes.txt"
 +          ontologies: []
 +  grouping_metrics:
 +    - - meta:
@@ -48,10 +48,54 @@ Changes in 'fgumi/runall/meta.yml':
 +          description: |
 +            Groovy Map containing sample information
 +            e.g. `[ id:'sample1', single_end:false ]`
-+      - "${prefix}.grouping_metrics.txt":
++      - "${prefix}.group.grouping_metrics.txt":
 +          type: file
 +          description: Optional UMI grouping metrics emitted by the group stage
-+          pattern: "*.grouping_metrics.txt"
++          pattern: "*.group.grouping_metrics.txt"
++          ontologies: []
++  position_group_sizes:
++    - - meta:
++          type: map
++          description: |
++            Groovy Map containing sample information
++            e.g. `[ id:'sample1', single_end:false ]`
++      - "${prefix}.group.position_group_sizes.txt":
++          type: file
++          description: Optional position-level UMI group size distribution emitted by the group stage
++          pattern: "*.group.position_group_sizes.txt"
++          ontologies: []
++  simplex_family_sizes:
++    - - meta:
++          type: map
++          description: |
++            Groovy Map containing sample information
++            e.g. `[ id:'sample1', single_end:false ]`
++      - "${prefix}.simplex.family_sizes.txt":
++          type: file
++          description: Optional inline consensus family size distribution emitted by the simplex stage
++          pattern: "*.simplex.family_sizes.txt"
++          ontologies: []
++  simplex_umi_counts:
++    - - meta:
++          type: map
++          description: |
++            Groovy Map containing sample information
++            e.g. `[ id:'sample1', single_end:false ]`
++      - "${prefix}.simplex.umi_counts.txt":
++          type: file
++          description: Optional inline UMI observation counts emitted by the simplex stage
++          pattern: "*.simplex.umi_counts.txt"
++          ontologies: []
++  simplex_yield_metrics:
++    - - meta:
++          type: map
++          description: |
++            Groovy Map containing sample information
++            e.g. `[ id:'sample1', single_end:false ]`
++      - "${prefix}.simplex.simplex_yield_metrics.txt":
++          type: file
++          description: Optional inline simplex consensus yield metrics emitted by the simplex stage
++          pattern: "*.simplex.simplex_yield_metrics.txt"
 +          ontologies: []
 +  consensus_metrics:
 +    - - meta:
@@ -82,7 +126,7 @@ Changes in 'fgumi/runall/meta.yml':
 Changes in 'fgumi/runall/main.nf':
 --- modules/nf-core/fgumi/runall/main.nf
 +++ modules/nf-core/fgumi/runall/main.nf
-@@ -11,14 +11,16 @@
+@@ -11,14 +11,20 @@
          : 'community.wave.seqera.io/library/bwa-mem3_fgumi_coreutils_findutils:586e53443c420260'}"
  
      input:
@@ -95,14 +139,18 @@ Changes in 'fgumi/runall/main.nf':
  
      output:
      tuple val(meta), path("${prefix}.bam"), emit: bam
-+    tuple val(meta), path("${prefix}.family_size_histogram.txt"), emit: histogram, optional: true
-+    tuple val(meta), path("${prefix}.grouping_metrics.txt"), emit: grouping_metrics, optional: true
++    tuple val(meta), path("${prefix}.group.family_sizes.txt"), emit: group_family_sizes, optional: true
++    tuple val(meta), path("${prefix}.group.grouping_metrics.txt"), emit: grouping_metrics, optional: true
++    tuple val(meta), path("${prefix}.group.position_group_sizes.txt"), emit: position_group_sizes, optional: true
++    tuple val(meta), path("${prefix}.simplex.family_sizes.txt"), emit: simplex_family_sizes, optional: true
++    tuple val(meta), path("${prefix}.simplex.umi_counts.txt"), emit: simplex_umi_counts, optional: true
++    tuple val(meta), path("${prefix}.simplex.simplex_yield_metrics.txt"), emit: simplex_yield_metrics, optional: true
 +    tuple val(meta), path("${prefix}.simplex.stats.txt"), emit: consensus_metrics, optional: true
 +    tuple val(meta), path("${prefix}.filter.stats.txt"), emit: filtering_metrics, optional: true
      tuple val("${task.process}"), val('fgumi'), eval('fgumi --version | sed "s/^fgumi //"'), topic: versions, emit: versions_fgumi
      tuple val("${task.process}"), val('bwamem3'), eval("bwa-mem3 version | sed -nE '1 s/^([0-9]+(\\.[0-9]+)+).*/\\1/p'"), topic: versions, emit: versions_bwamem3
  
-@@ -28,8 +30,9 @@
+@@ -28,8 +34,9 @@
      script:
      def args = task.ext.args ?: ''
      prefix = task.ext.prefix ?: "${meta.id}"
@@ -113,14 +161,18 @@ Changes in 'fgumi/runall/main.nf':
          : "--input ${reads}"
      if ("${reads}" == "${prefix}.bam") {
          error("Input and output names are the same, use \"task.ext.prefix\" to disambiguate!")
-@@ -63,7 +66,16 @@
+@@ -63,7 +70,20 @@
  
      stub:
      prefix = task.ext.prefix ?: "${meta.id}"
 +    def touch_metrics = start_from == 'group'
 +        ? """
-+        touch ${prefix}.family_size_histogram.txt
-+        touch ${prefix}.grouping_metrics.txt
++        touch ${prefix}.group.family_sizes.txt
++        touch ${prefix}.group.grouping_metrics.txt
++        touch ${prefix}.group.position_group_sizes.txt
++        touch ${prefix}.simplex.family_sizes.txt
++        touch ${prefix}.simplex.umi_counts.txt
++        touch ${prefix}.simplex.simplex_yield_metrics.txt
 +        touch ${prefix}.simplex.stats.txt
 +        touch ${prefix}.filter.stats.txt
 +        """.stripIndent()

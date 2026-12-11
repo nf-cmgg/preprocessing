@@ -90,8 +90,12 @@ workflow FASTQ_UMICONSENSUS_FGUMI {
 
     emit:
     bam                   = CONSENSUS_FGUMI_RUNALL.out.bam.map { meta, bam -> [meta, bam, []] }
+    group_family_sizes    = CONSENSUS_FGUMI_RUNALL.out.group_family_sizes
     grouping_metrics      = CONSENSUS_FGUMI_RUNALL.out.grouping_metrics
-    family_size_histogram = CONSENSUS_FGUMI_RUNALL.out.histogram
+    position_group_sizes  = CONSENSUS_FGUMI_RUNALL.out.position_group_sizes
+    simplex_family_sizes  = CONSENSUS_FGUMI_RUNALL.out.simplex_family_sizes
+    simplex_umi_counts    = CONSENSUS_FGUMI_RUNALL.out.simplex_umi_counts
+    simplex_yield_metrics = CONSENSUS_FGUMI_RUNALL.out.simplex_yield_metrics
     consensus_metrics     = CONSENSUS_FGUMI_RUNALL.out.consensus_metrics
     filtering_metrics     = CONSENSUS_FGUMI_RUNALL.out.filtering_metrics
 }
