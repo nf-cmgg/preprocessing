@@ -115,7 +115,7 @@ nextflow_function {
 
         then {
             assert !function.success
-            assert function.stdout.any { it.contains("Multiplexed sample 'Sample1'") }
+            assert (function.stdout + function.stderr).any { it.contains("Multiplexed sample 'Sample1'") }
         }
     }
 
@@ -137,7 +137,7 @@ nextflow_function {
 
         then {
             assert !function.success
-            assert function.stdout.any { it.contains("library 'libC'") }
+            assert (function.stdout + function.stderr).any { it.contains("library 'libC'") }
         }
     }
 
