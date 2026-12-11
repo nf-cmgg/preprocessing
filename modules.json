@@ -36,7 +36,7 @@
                     },
                     "bwamem3/mem": {
                         "branch": "master",
-                        "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
+                        "git_sha": "30bab2371cec2d310a100082e69d002ab6f91108",
                         "installed_by": ["fastq_align_dna"],
                         "patch": "modules/nf-core/bwamem3/mem/bwamem3-mem.diff"
                     },

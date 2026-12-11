@@ -21,7 +21,7 @@ Steps include:
 
 - Demultiplexing using [`BCL Convert`](https://emea.support.illumina.com/sequencing/sequencing_software/bcl-convert.html)
 - Run QC using [`MultiQC SAV`](https://github.com/MultiQC/MultiQC_SAV)
-- Read QC and adapter trimming using [`fastp`](https://github.com/OpenGene/fastp). Samples without a supported genome or with `aligner` set to `false` skip alignment and are QC'd with [`falco`](https://github.com/smithlabcode/falco) instead
+- Read QC and adapter trimming using [`fastp`](https://github.com/OpenGene/fastp). Samples without a supported genome or with `aligner` left empty skip alignment and are QC'd with [`falco`](https://github.com/smithlabcode/falco) instead
 - Alignment using [`bwa`](https://github.com/lh3/bwa), [`bwa-mem2`](https://github.com/bwa-mem2/bwa-mem2), [`bwa-mem3`](https://github.com/fg-labs/bwa-mem3), [`bowtie2`](https://github.com/BenLangmead/bowtie2), [`dragmap`](https://github.com/Illumina/DRAGMAP), [`snap`](https://github.com/amplab/snap) or [`strobealign`](https://github.com/ksahlin/strobealign) for DNA-seq and [`STAR`](https://github.com/alexdobin/STAR) for RNA-seq
 - UMI consensus (`call_consensus`) using [`fgumi`](https://github.com/fulcrumgenomics/fgumi) with [`bwa-mem3`](https://github.com/fg-labs/bwa-mem3)
 - Duplicate marking using [`bamsormadup`](https://gitlab.com/german.tischler/biobambam2) or [`samtools markdup`](http://www.htslib.org/doc/samtools-markdup.html)
@@ -29,12 +29,7 @@ Steps include:
 - Alignment QC using [`samtools flagstat`](http://www.htslib.org/doc/samtools-flagstat.html), [`samtools idxstats`](http://www.htslib.org/doc/samtools-idxstats.html) and, in `qc_mode: full`, [`samtools stats`](http://www.htslib.org/doc/samtools-stats.html) and [`riker multi`](https://github.com/fulcrumgenomics/riker)
 - QC aggregation using [`MultiQC`](https://multiqc.info/)
 
-<picture>
-
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/metro_map_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/images/metro_map_light.svg">
-  <img alt="nf-cmgg/preprocessing workflow overview" src="docs/images/metro_map_light.svg">
-</picture>
+<img src="docs/images/nf-cmgg-preprocessing_metro_map_animated.svg" alt="nf-cmgg/preprocessing workflow overview" width="100%">
 
 ## Usage
 

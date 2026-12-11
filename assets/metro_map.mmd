@@ -1,0 +1,104 @@
+%%metro title: nf-cmgg/preprocessing
+%%metro logo: ../docs/images/nf-cmgg-preprocessing_logo_light.png | ../docs/images/nf-cmgg-preprocessing_logo_dark.png
+%%metro line: dna | DNA alignment | #0570b0
+%%metro line: rna | RNA alignment (STAR) | #f59e0b
+%%metro line: umi | DNA UMI consensus (fgumi) | #7c3aed
+%%metro line: unaligned | Unaligned / unsupported | #64748b
+%%metro line: run_qc | Flowcell run QC | #e63946
+%%metro legend: bl
+%%metro dir: bcl_in | BCL | Flowcell
+%%metro files: fastq_in | FASTQ | Reads
+%%metro file: sav_out | HTML | MultiQC SAV
+%%metro file: cram_out | CRAM | CRAM + CRAI/MD5
+%%metro file: panel_out | TSV | Panel coverage
+%%metro file: multiqc_out | HTML | MultiQC
+
+graph LR
+    subgraph demux [Demultiplexing & Run QC]
+        %%metro grid: demux | 0,0
+        %%metro exit: right | dna, rna, umi, unaligned
+        bcl_in[ ]
+        bclconvert[BCL Convert]
+        multiqc_sav[MultiQC SAV]
+        sav_out[ ]
+
+        bcl_in -->|dna,rna,umi,unaligned,run_qc| bclconvert
+        bcl_in -->|run_qc| multiqc_sav
+        bclconvert -->|run_qc| multiqc_sav
+        multiqc_sav -->|run_qc| sav_out
+    end
+
+    subgraph read_qc [Read QC & Trimming]
+        %%metro grid: read_qc | 1,0
+        %%metro entry: left | dna, rna, umi, unaligned
+        %%metro exit: right | dna, rna, umi
+        %%metro exit: bottom | unaligned
+        fastq_in[ ]
+        fastp[fastp]
+        falco[Falco]
+
+        fastq_in -->|dna,rna,umi| fastp
+        fastq_in -->|unaligned| falco
+    end
+
+    subgraph align [Alignment, Consensus & CRAM]
+        %%metro grid: align | 2,0
+        %%metro entry: left | dna, rna, umi
+        %%metro exit: right | dna, rna, umi
+        dna_align[DNA aligners]
+        star[STAR]
+        markdup[Markdup]
+        fgumi_extract[fgumi extract & SNAP]
+        fgumi_consensus[fgumi consensus & SNAP]
+        samtools_convert[SAMtools convert]
+        cram_out[ ]
+
+        dna_align -->|dna| markdup
+        star -->|rna| markdup
+        fgumi_extract -->|umi| fgumi_consensus
+        markdup -->|dna,rna| samtools_convert
+        fgumi_consensus -->|umi| samtools_convert
+        samtools_convert -->|dna,rna,umi| cram_out
+    end
+
+    subgraph bam_qc [Alignment & Coverage QC]
+        %%metro grid: bam_qc | 3,0
+        %%metro entry: left | dna, rna, umi
+        %%metro exit: right | dna, rna, umi
+        flagstat[flagstat & idxstats]
+        samtools_full[stats & coverage (full)]
+        riker[riker multi (full)]
+        mosdepth[mosdepth]
+        panelcov[panelcoverage (full)]
+        panel_out[ ]
+
+        mosdepth -->|dna,rna,umi| panelcov
+        panelcov -->|dna,rna,umi| panel_out
+    end
+
+    subgraph reporting [Reporting]
+        %%metro grid: reporting | 4,0
+        %%metro entry: left | dna, rna, umi, unaligned
+        multiqc[MultiQC]
+        multiqc_out[ ]
+
+        multiqc -->|dna,rna,umi,unaligned| multiqc_out
+    end
+
+    bclconvert -->|dna,rna,umi| fastp
+    bclconvert -->|unaligned| falco
+
+    fastp -->|dna| dna_align
+    fastp -->|rna| star
+    fastp -->|umi| fgumi_extract
+
+    cram_out -->|dna,rna,umi| flagstat
+    cram_out -->|dna,rna,umi| samtools_full
+    cram_out -->|dna,rna,umi| riker
+    cram_out -->|dna,rna,umi| mosdepth
+
+    flagstat -->|dna,rna,umi| multiqc
+    samtools_full -->|dna,rna,umi| multiqc
+    riker -->|dna,rna,umi| multiqc
+    mosdepth -->|dna,rna,umi| multiqc
+    falco -->|unaligned| multiqc
