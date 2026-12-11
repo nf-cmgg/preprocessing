@@ -115,7 +115,7 @@
                             "single_end": false,
                             "tag": "WES"
                         },
-                        "sample1.fastp.json:md5,0d5b220fd4e2981355729afe2b1ac6e0"
+                        "sample1.fastp.json:md5,e7a116ad0fcebb08429458598cbdbe81"
                     ]
                 ],
                 "fastq": [
@@ -1039,7 +1039,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-11T13:51:59.473154",
+        "timestamp": "2026-12-11T14:43:18.090962",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
