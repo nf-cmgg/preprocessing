@@ -64,7 +64,7 @@ workflow BAM_QC {
                 [],
                 roi,
                 roi,
-                gtf,
+                meta.sample_type == "RNA" ? gtf : [],
                 [],
                 [],
                 fasta,

@@ -49,7 +49,7 @@ params {
     custom_config_version: String = 'master'
 
     // Base directory for Institutional configs.
-    custom_config_base: String = 'https://raw.githubusercontent.com/nf-core/configs/master'
+    custom_config_base: String
 
     // Institutional config name.
     config_profile_name: String?
@@ -141,7 +141,7 @@ workflow {
             ? [file("${projectDir}/assets/multiqc_config.yml", checkIfExists: true), params.multiqc_config]
             : [file("${projectDir}/assets/multiqc_config.yml", checkIfExists: true)],
         params.multiqc_logo ? params.multiqc_logo : [],
-        params.multiqc_methods_description,
+        params.multiqc_methods_description ?: file("${projectDir}/assets/methods_description_template.yml", checkIfExists: true),
         params.outdir,
     )
 
