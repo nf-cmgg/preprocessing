@@ -121,6 +121,7 @@ nextflow_workflow {
                         single_end: false,
                         sample_type: "DNA",
                         markdup: "samtools",
+                        readgroup: [ID: 'test.1', SM: 'test', LB: 'lib1', PL: 'ILLUMINA', CN: 'CMGG'],
                         genome_data: [
                             fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
                             fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai"
@@ -169,6 +170,7 @@ nextflow_workflow {
                         single_end: false,
                         sample_type: "DNA",
                         markdup: "false",
+                        readgroup: [ID: 'test.1', SM: 'test', LB: 'lib1', PL: 'ILLUMINA', CN: 'CMGG'],
                         genome_data: [
                             fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
                             fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai"

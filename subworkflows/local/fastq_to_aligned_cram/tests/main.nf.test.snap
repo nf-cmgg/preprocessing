@@ -155,18 +155,15 @@
                 "cram_crai": [
                     [
                         {
-                            "groupSize": 1,
-                            "groupTarget": {
-                                "genome_data": {
-                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
-                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
-                                },
-                                "id": "test",
-                                "markdup": "samtools",
-                                "sample_type": "DNA",
-                                "samplename": "test",
-                                "single_end": false
-                            }
+                            "genome_data": {
+                                "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                            },
+                            "id": "test",
+                            "markdup": "samtools",
+                            "sample_type": "DNA",
+                            "samplename": "test",
+                            "single_end": false
                         },
                         "test.merged.cram",
                         "test.merged.cram.crai"
@@ -196,6 +193,9 @@
                 "fgumi_simplex_yield_metrics": [
                     
                 ],
+                "rna_align_reports": [
+                    
+                ],
                 "rna_junctions": [
                     
                 ],
@@ -205,18 +205,15 @@
                 "sormadup_metrics": [
                     [
                         {
-                            "groupSize": 1,
-                            "groupTarget": {
-                                "genome_data": {
-                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
-                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
-                                },
-                                "id": "test",
-                                "markdup": "samtools",
-                                "sample_type": "DNA",
-                                "samplename": "test",
-                                "single_end": false
-                            }
+                            "genome_data": {
+                                "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                            },
+                            "id": "test",
+                            "markdup": "samtools",
+                            "sample_type": "DNA",
+                            "samplename": "test",
+                            "single_end": false
                         },
                         "test.merged.metrics:md5,c4de8e394bb7110b952b2f42af335484"
                     ]
@@ -434,18 +431,15 @@
                 "cram_crai": [
                     [
                         {
-                            "groupSize": 1,
-                            "groupTarget": {
-                                "genome_data": {
-                                    "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
-                                    "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
-                                },
-                                "id": "test",
-                                "markdup": "false",
-                                "sample_type": "DNA",
-                                "samplename": "test",
-                                "single_end": false
-                            }
+                            "genome_data": {
+                                "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"
+                            },
+                            "id": "test",
+                            "markdup": "false",
+                            "sample_type": "DNA",
+                            "samplename": "test",
+                            "single_end": false
                         },
                         "test.merged.cram",
                         "test.merged.cram.crai"
@@ -473,6 +467,9 @@
                     
                 ],
                 "fgumi_simplex_yield_metrics": [
+                    
+                ],
+                "rna_align_reports": [
                     
                 ],
                 "rna_junctions": [
