@@ -41,6 +41,9 @@ output:
   - align_reports:
       type: file
       description: Aligner's report files
+  - rna_align_reports:
+      type: file
+      description: STAR final alignment summary logs (*Log.final.out) for MultiQC
   - fgumi_group_family_sizes:
       type: file
       description: UMI family size histogram from fgumi group

@@ -35,7 +35,9 @@ def getReadgroupFromFastq(fastq, SM, LB, CN) {
         def buffered = new BufferedReader(decoder)
         line = buffered.readLine()
     }
-    assert line.startsWith('@')
+    if (!line || !line.startsWith('@')) {
+        error("Invalid or empty FASTQ header in '${fastq.name}'")
+    }
     line = line.substring(1)
     def fields = line.split(':')
     def rg = [:]
@@ -63,6 +65,9 @@ def getReadgroupFromFastq(fastq, SM, LB, CN) {
         def lane = fields[1]
         rg.ID = [fcid, lane].join('.')
         rg.PU = [fcid, lane].join('.')
+    }
+    if (!rg.ID) {
+        rg.ID = fastq.name.toString() - ~/_R[0-9]_001.*$/
     }
     return rg
 }
@@ -149,4 +154,58 @@ def associateSampleinfo(ch_fastq, ch_sampleinfo) {
 def samplePublishDir(meta) {
     def samplename = meta.samplename ?: meta.id
     return meta.library ? "${meta.library}/${samplename}" : "${samplename}"
+}
+
+//
+// Validate that sample-level settings match across all lanes/chunks of a sample.
+//
+def validateSampleLaneConsistency(metas) {
+    def sample_keys = [
+        'aligner',
+        'sample_type',
+        'genome',
+        'markdup',
+        'umi_aware',
+        'call_consensus',
+        'qc_mode',
+        'roi',
+        'fgumi_extract_mode',
+        'fgumi_read_structure_r1',
+        'fgumi_read_structure_r2',
+        'fgumi_simplex_min_reads',
+    ]
+    def conflicts = sample_keys.findAll { key ->
+        metas.collect { meta -> meta[key] }.unique().size() > 1
+    }
+    if (conflicts) {
+        def name = metas[0].samplename ?: metas[0].id
+        error("Sample '${name}' has conflicting settings across lanes/chunks for: ${conflicts.join(', ')}")
+    }
+}
+
+//
+// Regroup FASTP chunks per lane and then lanes per (samplename, library).
+//
+def groupBySample(ch) {
+    return ch
+        .map { meta, files ->
+            def gk = (meta.chunks as Integer ?: 1)
+            def lane_key = [meta.samplename ?: meta.id, meta.library, meta.lane_id ?: meta.id]
+            return [groupKey(lane_key, gk), meta, files]
+        }
+        .groupTuple()
+        .map { _lane_key, metas, files ->
+            validateSampleLaneConsistency(metas)
+            def meta = metas[0]
+            def gk = (meta.count as Integer ?: 1)
+            def sample_key = [meta.samplename ?: meta.id, meta.library]
+            return [groupKey(sample_key, gk), meta, files.flatten()]
+        }
+        .groupTuple()
+        .map { _sample_key, metas, files ->
+            validateSampleLaneConsistency(metas)
+            def first = metas[0]
+            def merged_meta = first - first.subMap('readgroup', 'chunks', 'count', 'lane_id') + [id: first.samplename ?: first.id]
+            return [merged_meta, files.flatten()]
+        }
 }

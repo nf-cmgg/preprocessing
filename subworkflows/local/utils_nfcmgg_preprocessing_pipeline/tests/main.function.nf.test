@@ -176,4 +176,148 @@ nextflow_function {
             assert function.result == 'Sample1'
         }
     }
+
+    test("Test Function getReadgroupFromFastq - 7-field Illumina header") {
+
+        function "getReadgroupFromFastq"
+
+        when {
+            function {
+                """
+                def fq = file("\${workDir}/Sample1_R1_001.fastq")
+                fq.text = "@A00834:12:BHMTFYDRXX:1:1101:1000:2000 1:N:0:ATCACG+TTAGGC\\nACGT\\n+\\nIIII\\n"
+                input[0] = fq
+                input[1] = 'Sample1'
+                input[2] = 'lib1'
+                input[3] = 'CMGG'
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result.PL == 'ILLUMINA'
+            assert function.result.SM == 'Sample1'
+            assert function.result.LB == 'lib1'
+            assert function.result.CN == 'CMGG'
+            assert function.result.ID == 'ATCACG+TTAGGC.1'
+            assert function.result.PU == 'BHMTFYDRXX.1'
+        }
+    }
+
+    test("Test Function getReadgroupFromFastq - 5-field header") {
+
+        function "getReadgroupFromFastq"
+
+        when {
+            function {
+                """
+                def fq = file("\${workDir}/Sample1_R1_001.fastq")
+                fq.text = "@FLOWCELL1:2:1101:1000:2000\\nACGT\\n+\\nIIII\\n"
+                input[0] = fq
+                input[1] = 'Sample1'
+                input[2] = null
+                input[3] = null
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result.ID == 'FLOWCELL1.2'
+            assert function.result.PU == 'FLOWCELL1.2'
+            assert !function.result.containsKey('LB')
+            assert !function.result.containsKey('CN')
+        }
+    }
+
+    test("Test Function getReadgroupFromFastq - non-Illumina header fallback") {
+
+        function "getReadgroupFromFastq"
+
+        when {
+            function {
+                """
+                def fq = file("\${workDir}/Sample1_R1_001.fastq")
+                fq.text = "@SRR123456.1 length=150\\nACGT\\n+\\nIIII\\n"
+                input[0] = fq
+                input[1] = 'Sample1'
+                input[2] = 'lib1'
+                input[3] = 'CMGG'
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result.ID == 'Sample1'
+            assert function.result.SM == 'Sample1'
+            assert function.result.LB == 'lib1'
+            assert function.result.CN == 'CMGG'
+        }
+    }
+
+    test("Test Function getReadgroupFromFastq - empty FASTQ") {
+
+        function "getReadgroupFromFastq"
+
+        when {
+            function {
+                """
+                def fq = file("\${workDir}/empty_R1_001.fastq")
+                fq.text = ""
+                input[0] = fq
+                input[1] = 'Sample1'
+                input[2] = null
+                input[3] = null
+                """
+            }
+        }
+
+        then {
+            assert !function.success
+            assert (function.stdout + function.stderr).any { it.contains("Invalid or empty FASTQ header") }
+        }
+    }
+
+    test("Test Function validateSampleLaneConsistency - matching lanes with lane-only diffs") {
+
+        function "validateSampleLaneConsistency"
+
+        when {
+            function {
+                """
+                input[0] = [
+                    [id: '2026.sample1_L001', samplename: '2026.sample1', aligner: 'bwamem3', sample_type: 'DNA', genome: 'GRCh38', markdup: 'bamsormadup', qc_mode: 'basic', trim_front: 0],
+                    [id: '2026.sample1_L002', samplename: '2026.sample1', aligner: 'bwamem3', sample_type: 'DNA', genome: 'GRCh38', markdup: 'bamsormadup', qc_mode: 'basic', trim_front: 5]
+                ]
+                """
+            }
+        }
+
+        then {
+            assert function.success
+        }
+    }
+
+    test("Test Function validateSampleLaneConsistency - conflicting sample-level meta") {
+
+        function "validateSampleLaneConsistency"
+
+        when {
+            function {
+                """
+                input[0] = [
+                    [id: 'sample1_L001', samplename: 'sample1', aligner: 'bwamem3', markdup: 'bamsormadup', qc_mode: 'basic'],
+                    [id: 'sample1_L002', samplename: 'sample1', aligner: 'bwamem3', markdup: 'samtools', qc_mode: 'full']
+                ]
+                """
+            }
+        }
+
+        then {
+            assert !function.success
+            assert (function.stdout + function.stderr).any { it.contains("conflicting settings") && it.contains("markdup") && it.contains("qc_mode") }
+        }
+    }
 }

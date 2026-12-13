@@ -128,10 +128,6 @@ workflow PREPROCESSING {
             def new_meta = meta + sampleinfo + ['readgroup': new_rg]
             return [new_meta, fastq]
         }
-        .groupTuple(by: [0])
-        .map { meta, fq ->
-            return [meta, fq.flatten().unique()]
-        }
         .set { ch_demultiplexed_fastq_with_sampleinfo }
 
     /*
@@ -187,6 +183,14 @@ workflow PREPROCESSING {
             if (meta.aligner == "") {
                 meta = meta + ["aligner": null]
             }
+            if (meta.call_consensus == true) {
+                if (meta.sample_type == "RNA") {
+                    error("Sample '${meta.samplename}': call_consensus is only supported for DNA samples, got sample_type '${meta.sample_type}'.")
+                }
+                if (meta.aligner != "bwamem3") {
+                    error("Sample '${meta.samplename}': call_consensus requires aligner 'bwamem3', got '${meta.aligner ?: ''}'.")
+                }
+            }
             return [meta, reads]
         }
         .map { meta, reads -> [[meta.samplename, meta.library], [meta, reads]] }
@@ -237,7 +241,7 @@ workflow PREPROCESSING {
         .map { meta, reads ->
             def read_files = meta.single_end.toBoolean() ? reads : reads.sort { fq -> fq.name }.collate(2)
             return [
-                meta + [chunks: read_files instanceof List ? read_files.size() : [read_files].size()],
+                meta + [lane_id: meta.id, chunks: read_files instanceof List ? read_files.size() : 1],
                 read_files,
             ]
         }
@@ -277,6 +281,7 @@ workflow PREPROCESSING {
     )
     ch_multiqc_files = ch_multiqc_files.mix(
         FASTQ_TO_CRAM.out.sormadup_metrics,
+        FASTQ_TO_CRAM.out.rna_align_reports,
         FASTQ_TO_CRAM.out.fgumi_group_family_sizes,
         FASTQ_TO_CRAM.out.fgumi_grouping_metrics,
         FASTQ_TO_CRAM.out.fgumi_position_group_sizes,

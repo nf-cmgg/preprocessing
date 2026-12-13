@@ -32,6 +32,9 @@ output:
   - reports:
       type: file
       description: STAR log files
+  - log_final:
+      type: file
+      description: STAR final alignment summary logs (*Log.final.out)
 authors:
   - "@matthdsm"
 maintainers:
