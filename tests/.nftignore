@@ -14,3 +14,5 @@ pipeline_info/*.{html,json,txt,yml}
 **/*.mosdepth.summary.txt
 **/*.per-base.bed.gz
 **/*.csi
+**/*.star.Log*.out
+**/*.fastp.json

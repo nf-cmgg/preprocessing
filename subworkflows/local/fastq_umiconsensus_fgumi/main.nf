@@ -7,6 +7,7 @@ include { FGUMI_RUNALL as RAW_FGUMI_RUNALL       } from "../../../modules/nf-cor
 
 // FUNCTIONS
 include { getGenomeAttribute                     } from '../../local/utils_nfcore_preprocessing_pipeline'
+include { groupBySample                          } from '../utils_nfcmgg_preprocessing_pipeline'
 
 workflow FASTQ_UMICONSENSUS_FGUMI {
     take:
@@ -30,32 +31,7 @@ workflow FASTQ_UMICONSENSUS_FGUMI {
         'sort',
     )
 
-    def ch_merge_input = RAW_FGUMI_RUNALL.out.bam
-        .map { meta, files ->
-            def gk = (meta.chunks as Integer ?: 1)
-            return [
-                groupKey(
-                    meta - meta.subMap('readgroup', 'chunks') + [id: meta.id ==~ /^\d{4}\..*$/ ? meta.id[5..-1] : meta.id],
-                    gk,
-                ),
-                files,
-            ]
-        }
-        .groupTuple()
-        .map { meta, files ->
-            def gk = (meta.count as Integer ?: 1)
-            return [
-                groupKey(
-                    meta - meta.subMap('count') + [id: meta.samplename ?: meta.id],
-                    gk,
-                ),
-                files,
-            ]
-        }
-        .groupTuple()
-        .map { meta, files ->
-            return [meta, files.flatten()]
-        }
+    def ch_merge_input = groupBySample(RAW_FGUMI_RUNALL.out.bam)
 
     // Skip FGUMI_MERGE when a sample produces a single Phase 1 BAM (single lane / unsplit FASTQ).
     ch_merge_input

@@ -138,8 +138,14 @@
                 "test_library/RNA_paired1",
                 "test_library/RNA_paired1/RNA1_L001.fastp.html",
                 "test_library/RNA_paired1/RNA1_L001.fastp.json",
+                "test_library/RNA_paired1/RNA1_L001.star.Log.final.out",
+                "test_library/RNA_paired1/RNA1_L001.star.Log.out",
+                "test_library/RNA_paired1/RNA1_L001.star.Log.progress.out",
                 "test_library/RNA_paired1/RNA1_L002.fastp.html",
                 "test_library/RNA_paired1/RNA1_L002.fastp.json",
+                "test_library/RNA_paired1/RNA1_L002.star.Log.final.out",
+                "test_library/RNA_paired1/RNA1_L002.star.Log.out",
+                "test_library/RNA_paired1/RNA1_L002.star.Log.progress.out",
                 "test_library/RNA_paired1/RNA_paired1.Chimeric.out.junction",
                 "test_library/RNA_paired1/RNA_paired1.SJ.out.tab",
                 "test_library/RNA_paired1/RNA_paired1.cram",
@@ -214,26 +220,20 @@
                 "Sample1.idxstats:md5,43734d1c83501801147ca2ea3379a6bc",
                 "Sample1.mosdepth.global.dist.txt:md5,b7b78608d80cdaa15042675c3cf8888d",
                 "Sample1.quantized.bed.gz:md5,ab465148e21e2bacff7a49fa652807cb",
-                "Sample1_S1_L001.fastp.json:md5,b7bd027a9885bf62d010f0ee508f1ddb",
                 "Sample2_S2_L001_R1_001.fastq.gz:md5,c16c7de1b7bffb5e4503f4d94c40f881",
                 "Sample2_S2_L001_fastqc_data.txt:md5,c13571aa49b796e89b7479fc82947c08",
                 "Sample2_S2_L001_summary.txt:md5,073f0fa018f15effd822156fd4c1706a",
-                "DNA1_L001.fastp.json:md5,2ca079cf4db55e1b20ec5bfcfbaa2048",
-                "DNA1_L002.fastp.json:md5,6a9226330cf0d0d955b39e435dec7b01",
                 "DNA_paired1.duplicate_metrics.txt:md5,978ac164a4348cd178fd98dcd19aa800",
                 "DNA_paired1.flagstat:md5,11341a8af5465833f16fed6a86cbe4a3",
                 "DNA_paired1.idxstats:md5,06d0c22768e2da06803b1cfecb05b019",
                 "DNA_paired1.mosdepth.global.dist.txt:md5,a133b6266cf5f13cc822fb0967bc30f8",
                 "DNA_paired1.quantized.bed.gz:md5,d5302b7866e8dbd02eeaf79d61b1818a",
-                "RNA1_L001.fastp.json:md5,a4f13dc5d034e1c550c5072e41f7940a",
-                "RNA1_L002.fastp.json:md5,81f97b7231e86038b975b4c8665e6470",
                 "RNA_paired1.SJ.out.tab:md5,17a5145972a5cd8b8041bdf081e052f1",
                 "RNA_paired1.duplicate_metrics.txt:md5,4e902286642f7af62ac68713d8107a0b",
                 "RNA_paired1.flagstat:md5,0991cfbc4ce4cf67695443bbbb0a57a9",
                 "RNA_paired1.idxstats:md5,00ed7135c09459ad68e1975b9b290612",
                 "RNA_paired1.mosdepth.global.dist.txt:md5,1aeac8ce45621e4a4dcee69cb806f1cd",
                 "RNA_paired1.quantized.bed.gz:md5,d68b94e89cf9c49719a1fc3051aeb9c2",
-                "umi_sample.fastp.json:md5,17a120b3a8699a8441f1b1488f4c1e00",
                 "umi_sample.fgumi.consensus.filter.stats.txt:md5,68c5491c261ab3194096b36ed6edc54e",
                 "umi_sample.fgumi.consensus.group.family_sizes.txt:md5,ffd1299bd95e67d765184b8aa85c0b98",
                 "umi_sample.fgumi.consensus.group.grouping_metrics.txt:md5,bba470c1baf45aaca62120df6a7cf225",
@@ -248,10 +248,10 @@
                 "umi_sample.quantized.bed.gz:md5,dd64c21e46c1041d8b501366fb9e8d3d"
             ]
         ],
-        "timestamp": "2026-12-13T15:27:57.096288",
+        "timestamp": "2026-12-13T16:53:51.32723",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.10.8"
         }
     }
 }

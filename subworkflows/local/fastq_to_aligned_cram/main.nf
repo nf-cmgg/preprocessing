@@ -17,6 +17,7 @@ include { FASTQ_UMICONSENSUS_FGUMI } from '../fastq_umiconsensus_fgumi/main.nf'
 
 // FUNCTIONS
 include { getGenomeAttribute       } from '../../local/utils_nfcore_preprocessing_pipeline'
+include { groupBySample            } from '../utils_nfcmgg_preprocessing_pipeline'
 
 workflow FASTQ_TO_CRAM {
     take:
@@ -64,32 +65,11 @@ workflow FASTQ_TO_CRAM {
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     */
 
-    FASTQ_ALIGN_DNA.out.bam
-        .mix(FASTQ_ALIGN_RNA.out.bam)
+    groupBySample(
+        FASTQ_ALIGN_DNA.out.bam.mix(FASTQ_ALIGN_RNA.out.bam)
+    )
         .map { meta, files ->
-            def gk = (meta.chunks as Integer ?: 1)
-            return [
-                groupKey(
-                    meta - meta.subMap('readgroup', 'chunks') + [id: meta.id ==~ /^\d{4}\..*$/ ? meta.id[5..-1] : meta.id],
-                    gk,
-                ),
-                files,
-            ]
-        }
-        .groupTuple()
-        .map { meta, files ->
-            def gk = (meta.count as Integer ?: 1)
-            return [
-                groupKey(
-                    meta - meta.subMap('count') + [id: meta.samplename ?: meta.id],
-                    gk,
-                ),
-                files,
-            ]
-        }
-        .groupTuple()
-        .map { meta, files ->
-            return [meta, files.flatten(), getGenomeAttribute(meta.genome_data, 'fasta'), getGenomeAttribute(meta.genome_data, 'fai')]
+            return [meta, files, getGenomeAttribute(meta.genome_data, 'fasta'), getGenomeAttribute(meta.genome_data, 'fai')]
         }
         .dump(tag: "FASTQ_TO_CRAM: aligned bam per sample", pretty: true)
         .branch { meta, files, fasta, fai ->
@@ -159,7 +139,8 @@ workflow FASTQ_TO_CRAM {
     rna_splice_junctions        = FASTQ_ALIGN_RNA.out.splice_junctions
     rna_junctions               = FASTQ_ALIGN_RNA.out.junctions
     sormadup_metrics            = ch_sormadup_metrics
-    align_reports               = FASTQ_ALIGN_DNA.out.reports
+    align_reports               = FASTQ_ALIGN_DNA.out.reports.mix(FASTQ_ALIGN_RNA.out.reports)
+    rna_align_reports           = FASTQ_ALIGN_RNA.out.log_final
     fgumi_group_family_sizes    = FASTQ_UMICONSENSUS_FGUMI.out.group_family_sizes
     fgumi_grouping_metrics      = FASTQ_UMICONSENSUS_FGUMI.out.grouping_metrics
     fgumi_position_group_sizes  = FASTQ_UMICONSENSUS_FGUMI.out.position_group_sizes
