@@ -152,35 +152,11 @@ def validateInputParameters() {
 }
 
 //
-// Validate channels from input samplesheet
-//
-def validateInputSamplesheet(input) {
-    def (metas, fastqs) = input[1..2]
-
-    // Check that multiple runs of the same sample are of the same datatype i.e. single-end / paired-end
-    def endedness_ok = metas.collect { meta -> meta.single_end }.unique().size == 1
-    if (!endedness_ok) {
-        error("Please check input samplesheet -> Multiple runs of a sample must be of the same datatype i.e. single-end or paired-end: ${metas[0].id}")
-    }
-
-    return [metas[0], fastqs]
-}
-//
 // Get attribute from genome config file e.g. fasta
 //
 def getGenomeAttribute(genomes, attribute) {
     if (genomes && genomes.containsKey(attribute)) {
         return genomes[attribute]
-    }
-}
-
-//
-// Exit pipeline if incorrect --genome key provided
-//
-def genomeExistsError() {
-    if (params.genomes && params.genome && !params.genomes.containsKey(params.genome)) {
-        def error_string = "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n" + "  Genome '${params.genome}' not found in any config files provided to the pipeline.\n" + "  Currently, the available genome keys are:\n" + "  ${params.genomes.keySet().join(", ")}\n" + "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
-        error(error_string)
     }
 }
 //
@@ -194,7 +170,7 @@ def toolCitationText() {
         "Falco (de Sena Brandine and Smith 2021),",
         "BWA-MEM (Li 2013),",
         "BWA-MEM2 (Vasimuddin et al. 2019),",
-        "BWA-MEM3 (Vasimuddin et al. 2019),",
+        "BWA-MEM3,",
         "Bowtie 2 (Langmead and Salzberg 2012),",
         "DRAGMAP,",
         "SNAP (Zaharia et al. 2011),",

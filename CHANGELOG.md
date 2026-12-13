@@ -13,8 +13,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bump fgumi to 0.9.0, which writes a single `@PG` record per command and no longer produces compound `@PG` IDs in consensus CRAM headers.
 - Add `bwamem3` aligner support
 - Set default `split_fastq` parameter to 0, disabling FastQ splitting by default.
-- Migrate `fgumi/extract` to a local process and add sorting.
-- Improve and fix `fgumi/snapzipsort` process by piping data, optimizing sorting (`queryname::natural` and `template-coordinate`) and compression steps.
 - Add configurable `fgumi extract` parameters for read structures and UMI extraction mode.
 - Publish flowcell InterOp binaries under `InterOp/`.
 - Add optional `sequencing_center` samplesheet field for BAM `@RG CN`.
@@ -26,7 +24,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pair split FASTP R1/R2 chunks by filename so mates stay together.
 - Align paired FASTQs with BWA as separate mates instead of interleaved input.
 - Fail DNA alignment when the requested aligner is not supported instead of dropping the sample.
-- Keep UMI consensus filter/SNAP steps on the merged sample meta so they still run after fastp splitting.
 - Omit empty FASTQ `CN`/`LB` read-group fields so they are not written as empty strings.
 - Add support for Equus caballus genome (EquCab2) when the organism is specified in the sample metadata.
 - Associate demultiplexed FASTQs with multiplexed `sampleinfo` rows using `readgroup.LB` when the same `samplename` appears in more than one library ([#169](https://github.com/nf-cmgg/preprocessing/issues/169)). Those libraries are published under `LIBRARY/SAMPLENAME`.
