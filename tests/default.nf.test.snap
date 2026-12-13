@@ -214,7 +214,7 @@
                 "Sample1.idxstats:md5,43734d1c83501801147ca2ea3379a6bc",
                 "Sample1.mosdepth.global.dist.txt:md5,b7b78608d80cdaa15042675c3cf8888d",
                 "Sample1.quantized.bed.gz:md5,ab465148e21e2bacff7a49fa652807cb",
-                "Sample1_S1_L001.fastp.json:md5,f45e95c4e5c0390eea7f2b94966e080f",
+                "Sample1_S1_L001.fastp.json:md5,b7bd027a9885bf62d010f0ee508f1ddb",
                 "Sample2_S2_L001_R1_001.fastq.gz:md5,c16c7de1b7bffb5e4503f4d94c40f881",
                 "Sample2_S2_L001_fastqc_data.txt:md5,c13571aa49b796e89b7479fc82947c08",
                 "Sample2_S2_L001_summary.txt:md5,073f0fa018f15effd822156fd4c1706a",
@@ -228,11 +228,11 @@
                 "RNA1_L001.fastp.json:md5,a4f13dc5d034e1c550c5072e41f7940a",
                 "RNA1_L002.fastp.json:md5,81f97b7231e86038b975b4c8665e6470",
                 "RNA_paired1.SJ.out.tab:md5,17a5145972a5cd8b8041bdf081e052f1",
-                "RNA_paired1.duplicate_metrics.txt:md5,59b98ff91c274925c936c26dd9e334ef",
-                "RNA_paired1.flagstat:md5,8f4e5c509a991de54d92b0c1a2c0c5f1",
+                "RNA_paired1.duplicate_metrics.txt:md5,4e902286642f7af62ac68713d8107a0b",
+                "RNA_paired1.flagstat:md5,0991cfbc4ce4cf67695443bbbb0a57a9",
                 "RNA_paired1.idxstats:md5,00ed7135c09459ad68e1975b9b290612",
-                "RNA_paired1.mosdepth.global.dist.txt:md5,b36b9a92160aae204a7ff73759d97ab5",
-                "RNA_paired1.quantized.bed.gz:md5,d8b05ddef1e96f67e4cda6ca7ace91ca",
+                "RNA_paired1.mosdepth.global.dist.txt:md5,1aeac8ce45621e4a4dcee69cb806f1cd",
+                "RNA_paired1.quantized.bed.gz:md5,d68b94e89cf9c49719a1fc3051aeb9c2",
                 "umi_sample.fastp.json:md5,17a120b3a8699a8441f1b1488f4c1e00",
                 "umi_sample.fgumi.consensus.filter.stats.txt:md5,68c5491c261ab3194096b36ed6edc54e",
                 "umi_sample.fgumi.consensus.group.family_sizes.txt:md5,ffd1299bd95e67d765184b8aa85c0b98",
@@ -248,7 +248,7 @@
                 "umi_sample.quantized.bed.gz:md5,dd64c21e46c1041d8b501366fb9e8d3d"
             ]
         ],
-        "timestamp": "2026-12-11T16:13:06.628011",
+        "timestamp": "2026-12-13T15:27:57.096288",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
