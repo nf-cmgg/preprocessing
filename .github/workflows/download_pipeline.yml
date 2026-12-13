@@ -34,7 +34,7 @@ jobs:
         run: |
           echo "REPO_LOWERCASE=${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
           echo "REPOTITLE_LOWERCASE=$(basename ${GITHUB_REPOSITORY,,})" >> "$GITHUB_OUTPUT"
-          echo "REPO_BRANCH=${{ github.event.inputs.testbranch || 'dev' }}" >> "$GITHUB_OUTPUT"
+          echo "REPO_BRANCH=${{ github.event.inputs.testbranch || github.head_ref || 'dev' }}" >> "$GITHUB_OUTPUT"
 
   download:
     runs-on: ubuntu-latest
@@ -128,7 +128,7 @@ jobs:
             initial_count=${{ steps.count_initial.outputs.IMAGE_COUNT_INITIAL }}
             final_count=${{ steps.count_afterwards.outputs.IMAGE_COUNT_AFTER }}
             difference=$((final_count - initial_count))
-            echo "$difference additional container images were \n downloaded at runtime . The pipeline has no support for offline runs!"
+            printf '%s additional container images were downloaded at runtime. The pipeline has no support for offline runs!\n' "$difference"
             tree ./singularity_container_images > ./container_afterwards
             diff ./container_initial ./container_afterwards
             exit 1
