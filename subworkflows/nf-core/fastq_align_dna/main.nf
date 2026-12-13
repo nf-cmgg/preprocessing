@@ -76,7 +76,7 @@ workflow FASTQ_ALIGN_DNA {
     SNAP_ALIGN(ch_to_align.snap)
     // If aligner is snap
     ch_bam = ch_bam.mix(SNAP_ALIGN.out.bam)
-    ch_bam_index.mix(SNAP_ALIGN.out.bai)
+    ch_bam_index = ch_bam_index.mix(SNAP_ALIGN.out.bai)
     STROBEALIGN(ch_to_align.strobe, sort)
     // If aligner is strobealign
     ch_bam = ch_bam.mix(STROBEALIGN.out.bam)

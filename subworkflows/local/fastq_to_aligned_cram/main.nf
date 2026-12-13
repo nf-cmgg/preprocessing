@@ -141,7 +141,7 @@ workflow FASTQ_TO_CRAM {
 
     ch_markdup_index.bam
         .map { meta, bam, bai ->
-            bam_bai: [meta, bam, bai, getGenomeAttribute(meta.genome_data, 'fasta'), getGenomeAttribute(meta.genome_data, 'fai')]
+            [meta, bam, bai, getGenomeAttribute(meta.genome_data, 'fasta'), getGenomeAttribute(meta.genome_data, 'fai')]
         }
         .set { ch_bam_bai_fasta_fai }
 

@@ -13,7 +13,6 @@ include { FASTP                       } from '../modules/nf-core/fastp'
 include { MD5SUM                      } from '../modules/nf-core/md5sum'
 include { MULTIQC                     } from '../modules/nf-core/multiqc'
 include { MULTIQCSAV                  } from '../modules/nf-core/multiqcsav'
-include { SAMTOOLS_COVERAGE           } from '../modules/nf-core/samtools/coverage'
 
 // Subworkflows
 include { BAM_QC                      } from '../subworkflows/local/bam_qc'
@@ -118,6 +117,9 @@ workflow PREPROCESSING {
             }
             else {
                 new_rg = meta.readgroup
+            }
+            if (sampleinfo.sequencing_center) {
+                new_rg = new_rg + ['CN': sampleinfo.sequencing_center]
             }
             // if the sample name starts with "snp_", remove it in the RG so the sampletracking works later on.
             if (sampleinfo.samplename.startsWith("snp_")) {
@@ -262,7 +264,7 @@ workflow PREPROCESSING {
                 meta,
                 reads,
                 meta.aligner,
-                getGenomeAttribute(meta.genome_data, meta.aligner),
+                getGenomeAttribute(meta.genome_data, meta.aligner) ?: [],
                 getGenomeAttribute(meta.genome_data, "fasta"),
                 getGenomeAttribute(meta.genome_data, "fai"),
                 getGenomeAttribute(meta.genome_data, "gtf"),
@@ -329,6 +331,10 @@ workflow PREPROCESSING {
         BAM_QC.out.riker_isize_histogram,
         BAM_QC.out.riker_wgs_metrics,
         BAM_QC.out.riker_wgs_coverage,
+        BAM_QC.out.riker_rna_biotype,
+        BAM_QC.out.riker_rna_insert_size,
+        BAM_QC.out.riker_rna_insert_size_histogram,
+        BAM_QC.out.riker_rna_metrics,
     )
 
     /*
