@@ -20,6 +20,7 @@ nextflow_workflow {
                         single_end:false,
                         sample_type:'DNA',
                         markdup: "bamsormadup",
+                        readgroup: [ID: 'test.1', SM: 'test', LB: 'lib1', PL: 'ILLUMINA', CN: 'CMGG'],
                         genome_data: [
                             fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
                             fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai"
@@ -43,6 +44,8 @@ nextflow_workflow {
             assertAll(
                 {
                     assert workflow.success
+                    def header = cram(workflow.out.cram_crai[0][1]).getHeader()
+                    assert header.any { it.startsWith("@RG\t") && it.contains("ID:test.1") && it.contains("SM:test") && it.contains("LB:lib1") && it.contains("CN:CMGG") }
                     assert snapshot(
                         sanitizeOutput(
                             workflow.out,
@@ -66,6 +69,7 @@ nextflow_workflow {
                         single_end:false,
                         sample_type:'RNA',
                         markdup: "bamsormadup",
+                        readgroup: [ID: 'test.1', SM: 'test', LB: 'lib1', PL: 'ILLUMINA', CN: 'CMGG'],
                         genome_data: [
                             fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
                             fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
@@ -90,10 +94,14 @@ nextflow_workflow {
             assertAll(
                 {
                     assert workflow.success
+                    def header = cram(workflow.out.cram_crai[0][1]).getHeader()
+                    assert header.any { it.startsWith("@RG\tID:test.1\t") && it.contains("\tSM:test") && it.contains("\tLB:lib1") && it.contains("\tCN:CMGG") }
+                    assert workflow.out.align_reports.size() == 3
+                    assert workflow.out.rna_align_reports.size() == 1
                     assert snapshot(
                         sanitizeOutput(
                             workflow.out,
-                            unstableKeys:["cram_crai", "rna_junctions"]
+                            unstableKeys:["cram_crai", "rna_junctions", "align_reports", "rna_align_reports"]
                         )
                     ).match()
                 }
@@ -136,6 +144,8 @@ nextflow_workflow {
             assertAll(
                 {
                     assert workflow.success
+                    def header = cram(workflow.out.cram_crai[0][1]).getHeader()
+                    assert header.any { it.startsWith("@RG\t") && it.contains("SM:test") && it.contains("LB:lib1") && it.contains("CN:CMGG") }
                     assert snapshot(
                         sanitizeOutput(
                             workflow.out,
@@ -182,6 +192,8 @@ nextflow_workflow {
             assertAll(
                 {
                     assert workflow.success
+                    def header = cram(workflow.out.cram_crai[0][1]).getHeader()
+                    assert header.any { it.startsWith("@RG\t") && it.contains("ID:test.1") && it.contains("SM:test") && it.contains("LB:lib1") && it.contains("CN:CMGG") }
                     assert snapshot(
                         sanitizeOutput(
                             workflow.out,
@@ -206,6 +218,7 @@ nextflow_workflow {
                         sample_type: "DNA",
                         markdup: "false",
                         call_consensus: true,
+                        readgroup: [ID: 'test.1', SM: 'test', LB: 'lib1', PL: 'ILLUMINA', CN: 'CMGG'],
                         fgumi_extract_mode: "read_structures",
                         fgumi_read_structure_r1: "3M3S+T",
                         fgumi_read_structure_r2: "+T",
@@ -235,6 +248,8 @@ nextflow_workflow {
             assertAll(
                 {
                     assert workflow.success
+                    def header = cram(workflow.out.cram_crai[0][1]).getHeader()
+                    assert header.any { it.startsWith("@RG\t") && it.contains("SM:test") && it.contains("LB:lib1") && it.contains("CN:CMGG") }
                     assert snapshot(
                         sanitizeOutput(
                             workflow.out,

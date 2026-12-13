@@ -153,4 +153,34 @@ nextflow_workflow {
         }
 
     }
+
+    test("bam QC - full - RNA - no roi") {
+
+        when {
+            workflow {
+                """
+                // [meta, bam, bai, roi, fasta, fai, gtf]
+                input[0] = Channel.of([
+                    [ id:'test', single_end:false, sample_type:'RNA', qc_mode:'full' ],
+                    file("s3://test-data/genomics/homo_sapiens/illumina/exome/cram/sample1.sorted.cram", checkIfExists: true),
+                    file("s3://test-data/genomics/homo_sapiens/illumina/exome/cram/sample1.sorted.cram.crai", checkIfExists: true),
+                    [],
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna", checkIfExists: true),
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai", checkIfExists: true),
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.gtf", checkIfExists: true)
+                ])
+                input[1] = channel.empty()
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assert workflow.out.riker_rna_metrics.size() == 1
+            assert workflow.out.riker_wgs_metrics.size() == 0
+            assert workflow.out.riker_wgs_per_base_bw.size() == 0
+            assert snapshot(sanitizeOutput(workflow.out, unstableKeys:["riker_pdf"])).match()
+        }
+
+    }
 }

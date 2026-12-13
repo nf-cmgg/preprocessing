@@ -320,4 +320,308 @@ nextflow_workflow {
             ).match()
         }
     }
+
+    test("preprocessing - fastq - split_fastq - trimming - sequencing_center - numeric prefix id") {
+        when {
+            params {
+                split_fastq = 250000
+            }
+            workflow {
+                """
+                input[0] = Channel.of(
+                    [
+                        [
+                            id: "2026.sample1",
+                            samplename: "2026.sample1",
+                            library: "test",
+                            sequencing_center: "CMGG",
+                            organism: "Homo sapiens",
+                            tag: "WES",
+                            sample_type: "DNA",
+                            aligner: "bwamem3",
+                            markdup: "bamsormadup",
+                            trim_front: 2,
+                            trim_tail: 2,
+                            qc_mode: "basic"
+                        ],
+                        file("s3://test-data/genomics/homo_sapiens/illumina/exome/fastq/sample1_R1.fq.gz", checkIfExists: true),
+                        file("s3://test-data/genomics/homo_sapiens/illumina/exome/fastq/sample1_R2.fq.gz", checkIfExists: true),
+                        [],
+                        [],
+                        [],
+                    ]
+                )
+                input[1] = [
+                    GRCh38: [
+                        fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
+                        fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                        dict: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                        bwamem3: "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                        gtf: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.gtf"
+                    ]
+                ]
+                input[2] = null
+                input[3] = [file("${projectDir}/assets/multiqc_config.yml", checkIfExists: true)]
+                input[4] = []
+                input[5] = file("${projectDir}/assets/methods_description_template.yml", checkIfExists: true)
+                input[6] = file("${outputDir}")
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            def header = cram(workflow.out.crams[0][1]).getHeader()
+            assert header.any { it.startsWith("@RG\t") && it.contains("SM:2026.sample1") && it.contains("LB:test") && it.contains("CN:CMGG") }
+            assert workflow.out.crams[0][0].id == "2026.sample1"
+            assert snapshot(
+                sanitizeOutput(
+                    workflow.out,
+                    unstableKeys:[
+                        "crams",
+                        "fastp_html",
+                        "md5sums",
+                        "mosdepth_per_base_csi",
+                        "mosdepth_quantized_csi",
+                        "mosdepth_regions_csi",
+                        "multiqc_data",
+                        "multiqc_plots",
+                        "multiqc_report",
+                        "multiqcsav_data",
+                        "multiqcsav_plots",
+                        "multiqcsav_report",
+                    ]
+                )
+            ).match()
+        }
+    }
+
+    test("preprocessing - fastq - RNA - full qc") {
+        when {
+            workflow {
+                """
+                input[0] = Channel.of(
+                    [
+                        [
+                            id: "rna_sample1",
+                            samplename: "rna_sample1",
+                            library: "test",
+                            sequencing_center: "CMGG",
+                            organism: "Homo sapiens",
+                            tag: "RNA",
+                            sample_type: "RNA",
+                            aligner: "star",
+                            markdup: "bamsormadup",
+                            qc_mode: "full"
+                        ],
+                        file("s3://test-data/genomics/homo_sapiens/illumina/exome/fastq/sample1_R1.fq.gz", checkIfExists: true),
+                        file("s3://test-data/genomics/homo_sapiens/illumina/exome/fastq/sample1_R2.fq.gz", checkIfExists: true),
+                        [],
+                        [],
+                        [],
+                    ]
+                )
+                input[1] = [
+                    GRCh38: [
+                        fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
+                        fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                        dict: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                        star: "s3://test-data/genomics/homo_sapiens/genome/star/",
+                        gtf: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.gtf"
+                    ]
+                ]
+                input[2] = null
+                input[3] = [file("${projectDir}/assets/multiqc_config.yml", checkIfExists: true)]
+                input[4] = []
+                input[5] = file("${projectDir}/assets/methods_description_template.yml", checkIfExists: true)
+                input[6] = file("${outputDir}")
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            def header = cram(workflow.out.crams[0][1]).getHeader()
+            assert header.any { it.startsWith("@RG\t") && it.contains("\tSM:rna_sample1") && it.contains("\tLB:test") && it.contains("\tCN:CMGG") }
+            assert workflow.out.align_reports.size() == 3
+            assert workflow.out.riker_rna_metrics.size() == 1
+            assert workflow.out.riker_wgs_metrics.size() == 0
+            assert workflow.out.riker_wgs_per_base_bw.size() == 0
+            assert snapshot(
+                sanitizeOutput(
+                    workflow.out,
+                    unstableKeys:[
+                        "align_reports",
+                        "crams",
+                        "fastp_html",
+                        "md5sums",
+                        "mosdepth_per_base_csi",
+                        "mosdepth_quantized_csi",
+                        "mosdepth_regions_csi",
+                        "multiqc_data",
+                        "multiqc_plots",
+                        "multiqc_report",
+                        "multiqcsav_data",
+                        "multiqcsav_plots",
+                        "multiqcsav_report",
+                        "riker_isize_histogram",
+                        "riker_pdf",
+                        "rna_junctions",
+                    ]
+                )
+            ).match()
+        }
+    }
+
+    test("preprocessing - flowcell - sequencing_center header") {
+        when {
+            workflow {
+                """
+                def sample_info_file = file("\${workDir}/sample_info_cn.json")
+                sample_info_file.text = '''[
+                    {
+                        "samplename": "Sample1",
+                        "library": "test",
+                        "sequencing_center": "CMGG",
+                        "organism": "Homo sapiens",
+                        "tag": "WES",
+                        "aligner": "bwamem3",
+                        "markdup": "bamsormadup",
+                        "qc_mode": "basic"
+                    },
+                    {
+                        "samplename": "Sample2",
+                        "library": "test",
+                        "sequencing_center": "CMGG",
+                        "organism": "Homo sapiens",
+                        "tag": "WES",
+                        "aligner": "",
+                        "qc_mode": "basic"
+                    }
+                ]'''
+                input[0] = Channel.of(
+                    [
+                        [
+                            id: "200624_A00834_0183_BHMTFYDRXX",
+                            lane: 1,
+                        ],
+                        [],
+                        [],
+                        file("https://github.com/nf-cmgg/test-datasets/raw/refs/heads/preprocessing/data/genomics/homo_sapiens/illumina/flowcell/SampleSheet_2.csv", checkIfExists: true),
+                        sample_info_file,
+                        file("s3://test-data/genomics/homo_sapiens/illumina/bcl", checkIfExists: true)
+                    ]
+                )
+                input[1] = [
+                    GRCh38: [
+                        fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
+                        fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                        dict: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                        bwamem3: "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                        gtf: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.gtf"
+                    ]
+                ]
+                input[2] = null
+                input[3] = [file("${projectDir}/assets/multiqc_config.yml", checkIfExists: true)]
+                input[4] = []
+                input[5] = null
+                input[6] = file("${outputDir}")
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            def header = cram(workflow.out.crams[0][1]).getHeader()
+            assert header.any { it.startsWith("@RG\t") && it.contains("SM:Sample1") && it.contains("LB:test") && it.contains("CN:CMGG") }
+        }
+    }
+
+    test("preprocessing - invalid call_consensus on RNA fails fast") {
+        when {
+            workflow {
+                """
+                def r1 = file("\${workDir}/rna_R1_001.fastq")
+                def r2 = file("\${workDir}/rna_R2_001.fastq")
+                r1.text = "@A00834:1:FCID:1:1101:1:1 1:N:0:ACGT\\nACGT\\n+\\nIIII\\n"
+                r2.text = "@A00834:1:FCID:1:1101:1:1 2:N:0:ACGT\\nACGT\\n+\\nIIII\\n"
+                input[0] = Channel.of(
+                    [
+                        [
+                            id: "rna_umi_invalid",
+                            samplename: "rna_umi_invalid",
+                            library: "test",
+                            organism: "Homo sapiens",
+                            tag: "RNA",
+                            sample_type: "RNA",
+                            aligner: "star",
+                            call_consensus: true,
+                            qc_mode: "basic"
+                        ],
+                        r1,
+                        r2,
+                        [],
+                        [],
+                        [],
+                    ]
+                )
+                input[1] = [:]
+                input[2] = null
+                input[3] = [file("${projectDir}/assets/multiqc_config.yml", checkIfExists: true)]
+                input[4] = []
+                input[5] = null
+                input[6] = file("${outputDir}")
+                """
+            }
+        }
+
+        then {
+            assert workflow.failed
+            assert (workflow.stdout + workflow.stderr).any { it.contains("call_consensus is only supported for DNA samples") }
+        }
+    }
+
+    test("preprocessing - invalid call_consensus aligner fails fast") {
+        when {
+            workflow {
+                """
+                def r1 = file("\${workDir}/dna_R1_001.fastq")
+                def r2 = file("\${workDir}/dna_R2_001.fastq")
+                r1.text = "@A00834:1:FCID:1:1101:1:1 1:N:0:ACGT\\nACGT\\n+\\nIIII\\n"
+                r2.text = "@A00834:1:FCID:1:1101:1:1 2:N:0:ACGT\\nACGT\\n+\\nIIII\\n"
+                input[0] = Channel.of(
+                    [
+                        [
+                            id: "dna_umi_invalid",
+                            samplename: "dna_umi_invalid",
+                            library: "test",
+                            organism: "Homo sapiens",
+                            tag: "WES",
+                            sample_type: "DNA",
+                            aligner: "bowtie2",
+                            call_consensus: true,
+                            qc_mode: "basic"
+                        ],
+                        r1,
+                        r2,
+                        [],
+                        [],
+                        [],
+                    ]
+                )
+                input[1] = [:]
+                input[2] = null
+                input[3] = [file("${projectDir}/assets/multiqc_config.yml", checkIfExists: true)]
+                input[4] = []
+                input[5] = null
+                input[6] = file("${outputDir}")
+                """
+            }
+        }
+
+        then {
+            assert workflow.failed
+            assert (workflow.stdout + workflow.stderr).any { it.contains("call_consensus requires aligner 'bwamem3'") }
+        }
+    }
 }
