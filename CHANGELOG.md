@@ -35,6 +35,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bump pipeline to nf-core template v4.1.0
 - Bump modules to latest versions
 
+### Software updates
+
+| Tool                         | Previous version | New version |
+| ---------------------------- | ---------------- | ----------- |
+| `bcl-convert`                | 4.4.6            | 4.6.2       |
+| `bowtie2`                    | 2.5.4            | 2.5.5       |
+| `bwa-mem3`                   | -                | 0.18.0      |
+| `fastp`                      | 1.1.0            | 1.4.0       |
+| `fgumi`                      | -                | 0.9.0       |
+| `htslib` (`bowtie2/align`)   | 1.21             | 1.24        |
+| `htslib` (`samtools/*`)      | 1.23.1           | 1.25        |
+| `htslib` (`strobealign`)     | 1.22.1           | 1.24        |
+| `multiqc`                    | 1.34             | 1.35        |
+| `picard`                     | 3.4.0            | Removed     |
+| `riker`                      | -                | 0.5.0       |
+| `samtools` (`bowtie2/align`) | 1.21             | 1.24        |
+| `samtools` (`samtools/*`)    | 1.23.1           | 1.25        |
+| `samtools` (`strobealign`)   | 1.22.1           | 1.24        |
+| `strobealign`                | 0.16.1           | 0.19.1      |
+| `nf-schema` (plugin)         | 2.7.2            | 3.1.0       |
+
 ## 3.0.3
 
 - set `outdir` type to `String` to prevent the exists check at pipeline start.

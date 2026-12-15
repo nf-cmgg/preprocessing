@@ -85,7 +85,7 @@
                     },
                     "multiqc": {
                         "branch": "master",
-                        "git_sha": "868791e991feaaeff234b79f7910b6b442627529",
+                        "git_sha": "772fed86c946e28a6cbf34c5c97967f01250a6d1",
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/multiqc/multiqc.diff"
                     },
