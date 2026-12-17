@@ -391,6 +391,7 @@ nextflow_workflow {
                         "multiqcsav_data",
                         "multiqcsav_plots",
                         "multiqcsav_report",
+                        "sormadup_metrics"
                     ]
                 )
             ).match()
