@@ -23,7 +23,7 @@ Each sample's files are published under `SAMPLENAME`, or `LIBRARY/SAMPLENAME` wh
   - Falco reports, untrimmed FASTQ, and `.md5` checksums when alignment is skipped (empty `aligner` or unsupported genome)
   - STAR splice junction files for RNA samples
   - `SAMPLENAME.flagstat`, `SAMPLENAME.idxstats`, and mosdepth files (region files only with an ROI BED)
-  - `qc_mode: full` also writes `samtools coverage`, `samtools stats`, `riker multi` metrics (including WGS per-base BigWig `*.bw`), and `panelcoverage` when gene lists are provided
+  - `qc_mode: full` also writes `samtools coverage`, `samtools stats`, `riker multi` metrics (including WGS/HybCap per-base BigWig `*.bw`), and `panelcoverage` when gene lists are provided
 
 </details>
 

@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Omit empty FASTQ `CN`/`LB` read-group fields so they are not written as empty strings.
 - Add support for Equus caballus genome (EquCab2) when the organism is specified in the sample metadata.
 - Associate demultiplexed FASTQs with multiplexed `sampleinfo` rows using `readgroup.LB` when the same `samplename` appears in more than one library ([#169](https://github.com/nf-cmgg/preprocessing/issues/169)). Those libraries are published under `LIBRARY/SAMPLENAME`.
-- Drop `Picard` modules and associated parameters in favor of `riker multi`, which is much more efficient and now run by default.
+- Drop `Picard` modules and associated parameters in favor of `riker multi`, which is much more efficient and now runs by default.
 - Add `apple` profile to enable the use of Apple containers.
 - Drop `hook_url` parameter. Notifications are now handled by the `nf-teams` plugin, which is enabled in `nextflow.config` and configured through a custom config.
 - Drop `run_coverage` and add `qc_mode` parameter. Thorough coverage analysis is now included in the `qc_mode` parameter, which can be set to `basic` or `full`. Basic QC includes samtools flagstat, idxstats and mosdepth. Full QC includes samtools stats, samtools coverage, riker metrics and panel coverage in addition to basic QC.
@@ -49,7 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | `htslib` (`strobealign`)     | 1.22.1           | 1.24        |
 | `multiqc`                    | 1.34             | 1.35        |
 | `picard`                     | 3.4.0            | Removed     |
-| `riker`                      | -                | 0.5.0       |
+| `riker`                      | -                | 0.5.1       |
 | `samtools` (`bowtie2/align`) | 1.21             | 1.24        |
 | `samtools` (`samtools/*`)    | 1.23.1           | 1.25        |
 | `samtools` (`strobealign`)   | 1.22.1           | 1.24        |
