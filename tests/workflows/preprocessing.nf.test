@@ -68,6 +68,7 @@ nextflow_workflow {
                     unstableKeys:[
                         "crams",
                         "fastp_html",
+                        "fastp_json",
                         "md5sums",
                         "mosdepth_per_base_csi",
                         "mosdepth_quantized_csi",
@@ -80,7 +81,6 @@ nextflow_workflow {
                         "multiqcsav_report",
                         "riker_hybcap_metrics",
                         "riker_isize_histogram",
-                        "riker_pdf"
                     ]
                 )
             ).match()
@@ -148,6 +148,7 @@ nextflow_workflow {
                     unstableKeys:[
                         "crams",
                         "fastp_html",
+                        "fastp_json",
                         "md5sums",
                         "mosdepth_per_base_csi",
                         "mosdepth_quantized_csi",
@@ -160,7 +161,6 @@ nextflow_workflow {
                         "multiqcsav_report",
                         "riker_hybcap_metrics",
                         "riker_isize_histogram",
-                        "riker_pdf"
                     ]
                 )
             ).match()
@@ -230,6 +230,7 @@ nextflow_workflow {
                     unstableKeys:[
                         "crams",
                         "fastp_html",
+                        "fastp_json",
                         "md5sums",
                         "mosdepth_per_base_csi",
                         "mosdepth_quantized_csi",
@@ -242,7 +243,6 @@ nextflow_workflow {
                         "multiqcsav_report",
                         "riker_hybcap_metrics",
                         "riker_isize_histogram",
-                        "riker_pdf"
                     ]
                 )
             ).match()
@@ -301,6 +301,7 @@ nextflow_workflow {
                         "crams",
                         "falco_html",
                         "fastp_html",
+                        "fastp_json",
                         "md5sums",
                         "mosdepth_per_base_csi",
                         "mosdepth_quantized_csi",
@@ -313,7 +314,6 @@ nextflow_workflow {
                         "multiqcsav_report",
                         "riker_hybcap_metrics",
                         "riker_isize_histogram",
-                        "riker_pdf",
                     ],
                     ignoreKeys: ["demultiplex_logs", "demultiplex_reports"]
                 )
@@ -380,6 +380,7 @@ nextflow_workflow {
                     unstableKeys:[
                         "crams",
                         "fastp_html",
+                        "fastp_json",
                         "md5sums",
                         "mosdepth_per_base_csi",
                         "mosdepth_quantized_csi",
@@ -446,7 +447,7 @@ nextflow_workflow {
             assert workflow.out.align_reports.size() == 3
             assert workflow.out.riker_rna_metrics.size() == 1
             assert workflow.out.riker_wgs_metrics.size() == 0
-            assert workflow.out.riker_wgs_per_base_bw.size() == 0
+            assert workflow.out.riker_wgs_per_base.size() == 0
             assert snapshot(
                 sanitizeOutput(
                     workflow.out,
@@ -454,6 +455,7 @@ nextflow_workflow {
                         "align_reports",
                         "crams",
                         "fastp_html",
+                        "fastp_json",
                         "md5sums",
                         "mosdepth_per_base_csi",
                         "mosdepth_quantized_csi",
@@ -465,7 +467,6 @@ nextflow_workflow {
                         "multiqcsav_plots",
                         "multiqcsav_report",
                         "riker_isize_histogram",
-                        "riker_pdf",
                         "rna_junctions",
                     ]
                 )

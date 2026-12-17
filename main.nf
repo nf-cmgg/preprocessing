@@ -499,7 +499,7 @@ output {
             return "${samplePublishDir(meta)}/"
         }
     }
-    riker_wgs_per_base_bw {
+    riker_wgs_per_base {
         path { meta, _file ->
             return "${samplePublishDir(meta)}/"
         }
