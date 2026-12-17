@@ -96,7 +96,7 @@
                     },
                     "riker/multi": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "4e482bef2b2a2c9d3c7b26ba96b6f76880be3c89",
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/riker/multi/riker-multi.diff"
                     },

@@ -120,7 +120,7 @@
                             "trim_front": 2,
                             "trim_tail": 2
                         },
-                        "2026.sample1.fastp.json:md5,0e046c31dab27efcdf631b00d29f4d6b"
+                        "2026.sample1.fastp.json"
                     ]
                 ],
                 "fastq": [
@@ -502,7 +502,7 @@
                 "riker_wgs_metrics": [
                     
                 ],
-                "riker_wgs_per_base_bw": [
+                "riker_wgs_per_base": [
                     
                 ],
                 "rna_junctions": [
@@ -598,15 +598,15 @@
                             "trim_front": 2,
                             "trim_tail": 2
                         },
-                        "2026.sample1.merged.metrics.txt:md5,a58cb2d0a207320a730b71ffa078bd61"
+                        "2026.sample1.merged.metrics.txt"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-12-13T17:27:28.697944",
+        "timestamp": "2026-12-17T09:58:02.505652",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.7"
         }
     },
     "preprocessing - fastq - bwamem3 - bamsormadup - roi - full qc": {
@@ -722,7 +722,7 @@
                             "single_end": false,
                             "tag": "WES"
                         },
-                        "sample1.fastp.json:md5,faa83262745a788f576b6614e60cb743"
+                        "sample1.fastp.json"
                     ]
                 ],
                 "fastq": [
@@ -1271,7 +1271,30 @@
                     ]
                 ],
                 "riker_hybcap_per_base": [
-                    
+                    [
+                        {
+                            "aligner": "bwamem3",
+                            "genome": "GRCh38",
+                            "genome_data": {
+                                "bwamem3": "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                                "dict": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict",
+                                "fai": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                                "fasta": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
+                                "gtf": "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.gtf"
+                            },
+                            "id": "sample1",
+                            "library": "test",
+                            "markdup": "bamsormadup",
+                            "organism": "Homo sapiens",
+                            "qc_mode": "full",
+                            "roi": "s3://test-data/genomics/homo_sapiens/illumina/regions/roi_chr21.bed",
+                            "sample_type": "DNA",
+                            "samplename": "sample1",
+                            "single_end": false,
+                            "tag": "WES"
+                        },
+                        "sample1.hybcap-per-base.bw:md5,c9f4e12716df35366846385dfddec717"
+                    ]
                 ],
                 "riker_hybcap_per_target": [
                     
@@ -1378,11 +1401,11 @@
                             "tag": "WES"
                         },
                         [
-                            "sample1.base-distribution-by-cycle.pdf",
-                            "sample1.gcbias-chart.pdf",
-                            "sample1.isize-histogram.pdf",
-                            "sample1.mean-quality-by-cycle.pdf",
-                            "sample1.quality-score-distribution.pdf"
+                            "sample1.base-distribution-by-cycle.pdf:md5,66719447b76191501145fe776c8e9795",
+                            "sample1.gcbias-chart.pdf:md5,efca099bdd5fa9ad5c9228696b03394c",
+                            "sample1.isize-histogram.pdf:md5,0c45f38572bb718b904a96934a7d6fb3",
+                            "sample1.mean-quality-by-cycle.pdf:md5,f1ad860588b2211bc9ed5a87ddfdb44f",
+                            "sample1.quality-score-distribution.pdf:md5,7de162bc647779f9a8d546eb0c244551"
                         ]
                     ]
                 ],
@@ -1430,7 +1453,7 @@
                 "riker_wgs_metrics": [
                     
                 ],
-                "riker_wgs_per_base_bw": [
+                "riker_wgs_per_base": [
                     
                 ],
                 "rna_junctions": [
@@ -1571,10 +1594,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-13T16:56:13.043326",
+        "timestamp": "2026-12-17T09:49:50.075305",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.7"
         }
     },
     "preprocessing - fastq - bwamem3 - bamsormadup - roi - basic qc": {
@@ -1690,7 +1713,7 @@
                             "single_end": false,
                             "tag": "WES"
                         },
-                        "sample1.fastp.json:md5,faa83262745a788f576b6614e60cb743"
+                        "sample1.fastp.json"
                     ]
                 ],
                 "fastq": [
@@ -2127,7 +2150,7 @@
                 "riker_wgs_metrics": [
                     
                 ],
-                "riker_wgs_per_base_bw": [
+                "riker_wgs_per_base": [
                     
                 ],
                 "rna_junctions": [
@@ -2222,10 +2245,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-13T17:01:04.813765",
+        "timestamp": "2026-12-17T09:54:14.680161",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.7"
         }
     },
     "preprocessing - fastq - RNA - full qc": {
@@ -2447,7 +2470,7 @@
                             "single_end": false,
                             "tag": "RNA"
                         },
-                        "rna_sample1.fastp.json:md5,29a7b2805c762c49835d9da4fa2af278"
+                        "rna_sample1.fastp.json"
                     ]
                 ],
                 "fastq": [
@@ -3009,15 +3032,15 @@
                             "tag": "RNA"
                         },
                         [
-                            "rna_sample1.base-distribution-by-cycle.pdf",
-                            "rna_sample1.gcbias-chart.pdf",
-                            "rna_sample1.isize-histogram.pdf",
-                            "rna_sample1.mean-quality-by-cycle.pdf",
-                            "rna_sample1.quality-score-distribution.pdf",
-                            "rna_sample1.rna-biotype.pdf",
-                            "rna_sample1.rna-coverage.pdf",
-                            "rna_sample1.rna-gene-expression.pdf",
-                            "rna_sample1.rna-insert-size-histogram.pdf"
+                            "rna_sample1.base-distribution-by-cycle.pdf:md5,e235b5b5b050518b6a4dae1cb4920535",
+                            "rna_sample1.gcbias-chart.pdf:md5,9b8d988f68a1dff037edfbbfd35d644f",
+                            "rna_sample1.isize-histogram.pdf:md5,9a09c80745209c4cb424247e0233c248",
+                            "rna_sample1.mean-quality-by-cycle.pdf:md5,14b7b5c139b901b2d023effc40c2876f",
+                            "rna_sample1.quality-score-distribution.pdf:md5,555126a7fae73c000718034739c42f95",
+                            "rna_sample1.rna-biotype.pdf:md5,973a6e4ec358eec7130bb7abf685b25a",
+                            "rna_sample1.rna-coverage.pdf:md5,7c5b81c48fc794957947c618e6621c2c",
+                            "rna_sample1.rna-gene-expression.pdf:md5,243e3d8bf44c9b6e697860ec5eeed238",
+                            "rna_sample1.rna-insert-size-histogram.pdf:md5,a0c688b3d78a0f374a5beb5035a4d690"
                         ]
                     ]
                 ],
@@ -3157,7 +3180,7 @@
                 "riker_wgs_metrics": [
                     
                 ],
-                "riker_wgs_per_base_bw": [
+                "riker_wgs_per_base": [
                     
                 ],
                 "rna_junctions": [
@@ -3344,10 +3367,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-13T17:19:41.975855",
+        "timestamp": "2026-12-17T10:04:02.56236",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.7"
         }
     },
     "preprocessing - fastq - bwamem3 - bamsormadup - no roi - full qc": {
@@ -3460,7 +3483,7 @@
                             "single_end": false,
                             "tag": "WGS"
                         },
-                        "sample1.fastp.json:md5,faa83262745a788f576b6614e60cb743"
+                        "sample1.fastp.json"
                     ]
                 ],
                 "fastq": [
@@ -4010,12 +4033,12 @@
                             "tag": "WGS"
                         },
                         [
-                            "sample1.base-distribution-by-cycle.pdf",
-                            "sample1.gcbias-chart.pdf",
-                            "sample1.isize-histogram.pdf",
-                            "sample1.mean-quality-by-cycle.pdf",
-                            "sample1.quality-score-distribution.pdf",
-                            "sample1.wgs-coverage.pdf"
+                            "sample1.base-distribution-by-cycle.pdf:md5,66719447b76191501145fe776c8e9795",
+                            "sample1.gcbias-chart.pdf:md5,efca099bdd5fa9ad5c9228696b03394c",
+                            "sample1.isize-histogram.pdf:md5,0c45f38572bb718b904a96934a7d6fb3",
+                            "sample1.mean-quality-by-cycle.pdf:md5,f1ad860588b2211bc9ed5a87ddfdb44f",
+                            "sample1.quality-score-distribution.pdf:md5,7de162bc647779f9a8d546eb0c244551",
+                            "sample1.wgs-coverage.pdf:md5,14b343b3c6b25f5bbef131c959a5d2ca"
                         ]
                     ]
                 ],
@@ -4106,7 +4129,7 @@
                         "sample1.wgs-metrics.txt:md5,f328270f1e125bd412c254de877e96bf"
                     ]
                 ],
-                "riker_wgs_per_base_bw": [
+                "riker_wgs_per_base": [
                     [
                         {
                             "aligner": "bwamem3",
@@ -4264,10 +4287,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-13T16:58:41.998178",
+        "timestamp": "2026-12-17T09:52:05.91638",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.7"
         }
     },
     "preprocessing - flowcell - bwamem3 - bamsormadup - roi - basic qc": {
@@ -4587,7 +4610,7 @@
                                 
                             ]
                         },
-                        "Sample1_S1_L001.fastp.json:md5,f45e95c4e5c0390eea7f2b94966e080f"
+                        "Sample1_S1_L001.fastp.json"
                     ]
                 ],
                 "fastq": [
@@ -5286,7 +5309,7 @@
                 "riker_wgs_metrics": [
                     
                 ],
-                "riker_wgs_per_base_bw": [
+                "riker_wgs_per_base": [
                     
                 ],
                 "rna_junctions": [
@@ -5459,10 +5482,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-13T17:04:23.383353",
+        "timestamp": "2026-12-17T09:56:03.846301",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.7"
         }
     }
 }

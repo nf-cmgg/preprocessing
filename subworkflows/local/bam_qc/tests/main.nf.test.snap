@@ -146,7 +146,7 @@
                 "riker_wgs_metrics": [
                     
                 ],
-                "riker_wgs_per_base_bw": [
+                "riker_wgs_per_base": [
                     
                 ],
                 "samtools_coverage": [
@@ -177,7 +177,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-11T09:00:31.759859",
+        "timestamp": "2026-12-17T08:17:02.077912",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
@@ -377,15 +377,15 @@
                             "single_end": false
                         },
                         [
-                            "test.base-distribution-by-cycle.pdf",
-                            "test.gcbias-chart.pdf",
-                            "test.isize-histogram.pdf",
-                            "test.mean-quality-by-cycle.pdf",
-                            "test.quality-score-distribution.pdf",
-                            "test.rna-biotype.pdf",
-                            "test.rna-coverage.pdf",
-                            "test.rna-gene-expression.pdf",
-                            "test.rna-insert-size-histogram.pdf"
+                            "test.base-distribution-by-cycle.pdf:md5,4a1873d1232953eb3a21b9ee0b5057a0",
+                            "test.gcbias-chart.pdf:md5,c552a445d65707eeb03c61ac25e5f06e",
+                            "test.isize-histogram.pdf:md5,a8879907eb2be7701d200b116ecc71e0",
+                            "test.mean-quality-by-cycle.pdf:md5,87a20a991d68b915767d5ed05f3a98f3",
+                            "test.quality-score-distribution.pdf:md5,dc343b71c2a741318b97de932a6acd7f",
+                            "test.rna-biotype.pdf:md5,7418e7f229854591d5507c9d0cdf68ed",
+                            "test.rna-coverage.pdf:md5,3263c6613a35bf22974c6f3e534fe503",
+                            "test.rna-gene-expression.pdf:md5,33b23281666152bbdfb42f1f08700442",
+                            "test.rna-insert-size-histogram.pdf:md5,93d826579219cb7fac82050c082a588b"
                         ]
                     ]
                 ],
@@ -450,7 +450,7 @@
                 "riker_wgs_metrics": [
                     
                 ],
-                "riker_wgs_per_base_bw": [
+                "riker_wgs_per_base": [
                     
                 ],
                 "samtools_coverage": [
@@ -499,7 +499,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-13T16:25:41.547569",
+        "timestamp": "2026-12-17T08:25:33.65969",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
@@ -731,12 +731,12 @@
                             "tag": "WES"
                         },
                         [
-                            "test.base-distribution-by-cycle.pdf",
-                            "test.gcbias-chart.pdf",
-                            "test.isize-histogram.pdf",
-                            "test.mean-quality-by-cycle.pdf",
-                            "test.quality-score-distribution.pdf",
-                            "test.wgs-coverage.pdf"
+                            "test.base-distribution-by-cycle.pdf:md5,4a1873d1232953eb3a21b9ee0b5057a0",
+                            "test.gcbias-chart.pdf:md5,c552a445d65707eeb03c61ac25e5f06e",
+                            "test.isize-histogram.pdf:md5,a8879907eb2be7701d200b116ecc71e0",
+                            "test.mean-quality-by-cycle.pdf:md5,87a20a991d68b915767d5ed05f3a98f3",
+                            "test.quality-score-distribution.pdf:md5,dc343b71c2a741318b97de932a6acd7f",
+                            "test.wgs-coverage.pdf:md5,85f42c3a672d61632a893d158e24a20e"
                         ]
                     ]
                 ],
@@ -785,7 +785,7 @@
                         "test.wgs-metrics.txt:md5,3e36382c91fb0219f289e2a126c45e99"
                     ]
                 ],
-                "riker_wgs_per_base_bw": [
+                "riker_wgs_per_base": [
                     [
                         {
                             "id": "test",
@@ -842,7 +842,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-11T09:02:44.906888",
+        "timestamp": "2026-12-17T08:18:14.962654",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
@@ -1074,12 +1074,12 @@
                             "tag": "seqcap"
                         },
                         [
-                            "test.base-distribution-by-cycle.pdf",
-                            "test.gcbias-chart.pdf",
-                            "test.isize-histogram.pdf",
-                            "test.mean-quality-by-cycle.pdf",
-                            "test.quality-score-distribution.pdf",
-                            "test.wgs-coverage.pdf"
+                            "test.base-distribution-by-cycle.pdf:md5,4a1873d1232953eb3a21b9ee0b5057a0",
+                            "test.gcbias-chart.pdf:md5,c552a445d65707eeb03c61ac25e5f06e",
+                            "test.isize-histogram.pdf:md5,a8879907eb2be7701d200b116ecc71e0",
+                            "test.mean-quality-by-cycle.pdf:md5,87a20a991d68b915767d5ed05f3a98f3",
+                            "test.quality-score-distribution.pdf:md5,dc343b71c2a741318b97de932a6acd7f",
+                            "test.wgs-coverage.pdf:md5,85f42c3a672d61632a893d158e24a20e"
                         ]
                     ]
                 ],
@@ -1128,7 +1128,7 @@
                         "test.wgs-metrics.txt:md5,3e36382c91fb0219f289e2a126c45e99"
                     ]
                 ],
-                "riker_wgs_per_base_bw": [
+                "riker_wgs_per_base": [
                     [
                         {
                             "id": "test",
@@ -1185,7 +1185,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-11T09:03:18.923671",
+        "timestamp": "2026-12-17T08:18:42.656049",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
@@ -1378,12 +1378,12 @@
                             "single_end": false
                         },
                         [
-                            "test.base-distribution-by-cycle.pdf",
-                            "test.gcbias-chart.pdf",
-                            "test.isize-histogram.pdf",
-                            "test.mean-quality-by-cycle.pdf",
-                            "test.quality-score-distribution.pdf",
-                            "test.wgs-coverage.pdf"
+                            "test.base-distribution-by-cycle.pdf:md5,4a1873d1232953eb3a21b9ee0b5057a0",
+                            "test.gcbias-chart.pdf:md5,c552a445d65707eeb03c61ac25e5f06e",
+                            "test.isize-histogram.pdf:md5,a8879907eb2be7701d200b116ecc71e0",
+                            "test.mean-quality-by-cycle.pdf:md5,87a20a991d68b915767d5ed05f3a98f3",
+                            "test.quality-score-distribution.pdf:md5,dc343b71c2a741318b97de932a6acd7f",
+                            "test.wgs-coverage.pdf:md5,85f42c3a672d61632a893d158e24a20e"
                         ]
                     ]
                 ],
@@ -1429,7 +1429,7 @@
                         "test.wgs-metrics.txt:md5,3e36382c91fb0219f289e2a126c45e99"
                     ]
                 ],
-                "riker_wgs_per_base_bw": [
+                "riker_wgs_per_base": [
                     [
                         {
                             "id": "test",
@@ -1481,7 +1481,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-11T09:01:14.181654",
+        "timestamp": "2026-12-17T08:17:28.399768",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
@@ -1655,7 +1655,7 @@
                 "riker_wgs_metrics": [
                     
                 ],
-                "riker_wgs_per_base_bw": [
+                "riker_wgs_per_base": [
                     
                 ],
                 "samtools_coverage": [
@@ -1686,7 +1686,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-11T09:02:04.297139",
+        "timestamp": "2026-12-17T08:17:50.328244",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
