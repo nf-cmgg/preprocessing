@@ -91,7 +91,7 @@
                     },
                     "multiqcsav": {
                         "branch": "master",
-                        "git_sha": "c578dba977c0ce72256de346cde6731045714313",
+                        "git_sha": "da6bf004d88b174b3c610611d050236f3a18ca1b",
                         "installed_by": ["modules"]
                     },
                     "riker/multi": {
