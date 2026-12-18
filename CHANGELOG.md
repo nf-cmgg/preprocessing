@@ -48,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | `htslib` (`samtools/*`)      | 1.23.1           | 1.25        |
 | `htslib` (`strobealign`)     | 1.22.1           | 1.24        |
 | `multiqc`                    | 1.34             | 1.35        |
+| `multiqcsav`                 | 0.2.0            | 0.3.0       |
 | `picard`                     | 3.4.0            | Removed     |
 | `riker`                      | -                | 0.5.1       |
 | `samtools` (`bowtie2/align`) | 1.21             | 1.24        |

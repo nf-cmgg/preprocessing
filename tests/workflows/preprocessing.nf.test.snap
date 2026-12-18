@@ -5218,7 +5218,6 @@
                                 "multiqc_sources.txt",
                                 "sav-intensity-vs-cycle-plot.txt",
                                 "sav-lane-metrics-summary-table.txt",
-                                "sav-pf-vs-occ-plot.txt",
                                 "sav-qscore-heatmap-plot.txt",
                                 "sav-qscore-histogram-plot.txt",
                                 "sav-read-metrics-summary-table.txt",
