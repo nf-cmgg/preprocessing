@@ -1,0 +1,309 @@
+nextflow_workflow {
+
+    name "Test Workflow FASTQ_TO_CRAM"
+    script "subworkflows/local/fastq_to_aligned_cram/main.nf"
+    workflow "FASTQ_TO_CRAM"
+
+    tag "subworkflows"
+    tag "subworkflows/local"
+    tag "subworkflows/local/fastq_to_aligned_cram"
+
+    test("fastq to cram - bwamem3 - bamsormadup") {
+        when {
+            workflow {
+                """
+                // [meta, [fq_1,fq_2], aligner_index]
+                input[0] = Channel.of([
+                    [
+                        id:'test',
+                        samplename:'test',
+                        single_end:false,
+                        sample_type:'DNA',
+                        markdup: "bamsormadup",
+                        readgroup: [ID: 'test.1', SM: 'test', LB: 'lib1', PL: 'ILLUMINA', CN: 'CMGG'],
+                        genome_data: [
+                            fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
+                            fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai"
+                        ]
+                    ], // meta map
+                    [
+                        file("s3://test-data/genomics/homo_sapiens/illumina/fastq/test_R1.fastq.gz", checkIfExists: true),
+                        file("s3://test-data/genomics/homo_sapiens/illumina/fastq/test_R2.fastq.gz", checkIfExists: true)
+                    ],
+                    "bwamem3", // aligner
+                    file("s3://test-data/genomics/homo_sapiens/genome/bwamem3/", checkIfExists: true),
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"),
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai"),
+                    []
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                {
+                    assert workflow.success
+                    def header = cram(workflow.out.cram_crai[0][1]).getHeader()
+                    assert header.any { it.startsWith("@RG\t") && it.contains("ID:test.1") && it.contains("SM:test") && it.contains("LB:lib1") && it.contains("CN:CMGG") }
+                    assert snapshot(
+                        sanitizeOutput(
+                            workflow.out,
+                            unstableKeys:["cram_crai"]
+                        )
+                    ).match()
+                }
+            )
+        }
+    }
+
+    test("fastq to cram - star - bamsormadup") {
+        when {
+            workflow {
+                """
+                // [meta, [fq_1,fq_2], aligner_index]
+                input[0] = Channel.of([
+                    [
+                        id:'test',
+                        samplename:'test',
+                        single_end:false,
+                        sample_type:'RNA',
+                        markdup: "bamsormadup",
+                        readgroup: [ID: 'test.1', SM: 'test', LB: 'lib1', PL: 'ILLUMINA', CN: 'CMGG'],
+                        genome_data: [
+                            fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
+                            fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                            star: "s3://test-data/genomics/homo_sapiens/genome/star/"
+                        ]
+                    ], // meta map
+                    [
+                        file("s3://test-data/genomics/homo_sapiens/illumina/fastq/test_R1.fastq.gz", checkIfExists: true),
+                        file("s3://test-data/genomics/homo_sapiens/illumina/fastq/test_R2.fastq.gz", checkIfExists: true)
+                    ],
+                    "star", // aligner
+                    file("s3://test-data/genomics/homo_sapiens/genome/star/", checkIfExists: true),
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"),
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai"),
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.gtf", checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                {
+                    assert workflow.success
+                    def header = cram(workflow.out.cram_crai[0][1]).getHeader()
+                    assert header.any { it.startsWith("@RG\tID:test.1\t") && it.contains("\tSM:test") && it.contains("\tLB:lib1") && it.contains("\tCN:CMGG") }
+                    assert workflow.out.align_reports.size() == 3
+                    assert workflow.out.rna_align_reports.size() == 1
+                    assert snapshot(
+                        sanitizeOutput(
+                            workflow.out,
+                            unstableKeys:["cram_crai", "rna_junctions", "align_reports", "rna_align_reports"]
+                        )
+                    ).match()
+                }
+            )
+        }
+    }
+
+    test("fastq to cram - bwamem3 - samtools sormadup") {
+        when {
+            workflow {
+                """
+                // [meta, [fq_1,fq_2], aligner, index, fasta]
+                input[0] = Channel.of([
+                    [
+                        id: "test",
+                        samplename: "test",
+                        single_end: false,
+                        sample_type: "DNA",
+                        markdup: "samtools",
+                        readgroup: [ID: 'test.1', SM: 'test', LB: 'lib1', PL: 'ILLUMINA', CN: 'CMGG'],
+                        genome_data: [
+                            fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
+                            fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai"
+                        ]
+                    ], // meta map
+                    [
+                        file("s3://test-data/genomics/homo_sapiens/illumina/fastq/test_R1.fastq.gz", checkIfExists: true),
+                        file("s3://test-data/genomics/homo_sapiens/illumina/fastq/test_R2.fastq.gz", checkIfExists: true)
+                    ],
+                    "bwamem3", // aligner
+                    file("s3://test-data/genomics/homo_sapiens/genome/bwamem3/", checkIfExists: true),
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"),
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai"),
+                    []
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                {
+                    assert workflow.success
+                    def header = cram(workflow.out.cram_crai[0][1]).getHeader()
+                    assert header.any { it.startsWith("@RG\t") && it.contains("SM:test") && it.contains("LB:lib1") && it.contains("CN:CMGG") }
+                    assert snapshot(
+                        sanitizeOutput(
+                            workflow.out,
+                            unstableKeys:["cram_crai"],
+                        )
+                    ).match()
+                }
+            )
+        }
+    }
+
+    test("fastq to cram - bwamem3 - samtools sort") {
+        when {
+            workflow {
+                """
+                // [meta, [fq_1,fq_2], aligner, index, fasta]
+                input[0] = Channel.of([
+                    [
+                        id: "test",
+                        samplename: "test",
+                        single_end: false,
+                        sample_type: "DNA",
+                        markdup: "false",
+                        readgroup: [ID: 'test.1', SM: 'test', LB: 'lib1', PL: 'ILLUMINA', CN: 'CMGG'],
+                        genome_data: [
+                            fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
+                            fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai"
+                        ]
+                    ], // meta map
+                    [
+                        file("s3://test-data/genomics/homo_sapiens/illumina/fastq/test_R1.fastq.gz", checkIfExists: true),
+                        file("s3://test-data/genomics/homo_sapiens/illumina/fastq/test_R2.fastq.gz", checkIfExists: true)
+                    ],
+                    "bwamem3", // aligner
+                    file("s3://test-data/genomics/homo_sapiens/genome/bwamem3/", checkIfExists: true),
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"),
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai"),
+                    []
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                {
+                    assert workflow.success
+                    def header = cram(workflow.out.cram_crai[0][1]).getHeader()
+                    assert header.any { it.startsWith("@RG\t") && it.contains("ID:test.1") && it.contains("SM:test") && it.contains("LB:lib1") && it.contains("CN:CMGG") }
+                    assert snapshot(
+                        sanitizeOutput(
+                            workflow.out,
+                            unstableKeys:["cram_crai"]
+                        )
+                    ).match()
+                }
+            )
+        }
+    }
+
+    test("fastq to cram - umi") {
+        when {
+            workflow {
+                """
+                // [meta, [fq_1,fq_2], aligner, index, fasta]
+                input[0] = Channel.of([
+                    [
+                        id: "test",
+                        samplename: "test",
+                        single_end: false,
+                        sample_type: "DNA",
+                        markdup: "false",
+                        call_consensus: true,
+                        readgroup: [ID: 'test.1', SM: 'test', LB: 'lib1', PL: 'ILLUMINA', CN: 'CMGG'],
+                        fgumi_extract_mode: "read_structures",
+                        fgumi_read_structure_r1: "3M3S+T",
+                        fgumi_read_structure_r2: "+T",
+                        fgumi_simplex_min_reads: 1,
+                        genome_data: [
+                            bwamem3: "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                            fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
+                            fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                            dict: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict"
+                        ]
+                    ], // meta map
+                    [
+                        file("https://github.com/nf-cmgg/test-datasets/raw/main/data/genomics/homo_sapiens/illumina/fastq/sample1_S31_R1_001.fastq.gz", checkIfExists: true),
+                        file("https://github.com/nf-cmgg/test-datasets/raw/main/data/genomics/homo_sapiens/illumina/fastq/sample1_S31_R2_001.fastq.gz", checkIfExists: true)
+                    ],
+                    "bwamem3", // aligner
+                    file("s3://test-data/genomics/homo_sapiens/genome/bwamem3/", checkIfExists: true),
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"),
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai"),
+                    []
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                {
+                    assert workflow.success
+                    def header = cram(workflow.out.cram_crai[0][1]).getHeader()
+                    assert header.any { it.startsWith("@RG\t") && it.contains("SM:test") && it.contains("LB:lib1") && it.contains("CN:CMGG") }
+                    assert snapshot(
+                        sanitizeOutput(
+                            workflow.out,
+                            unstableKeys:["cram_crai"],
+                        )
+                    ).match()
+                }
+            )
+        }
+    }
+
+    test("fastq to cram - stub") {
+        options "-stub"
+        when {
+            workflow {
+                """
+                // [meta, [fq_1,fq_2], aligner, index, fasta]
+                input[0] = Channel.of([
+                    [
+                        id: "test",
+                        samplename: "test",
+                        single_end: false,
+                        sample_type: "DNA",
+                        markdup: "false",
+                        genome_data: [
+                            fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
+                            fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai"
+                        ]
+                    ], // meta map
+                    [
+                        file("s3://test-data/genomics/homo_sapiens/illumina/fastq/test_R1.fastq.gz", checkIfExists: true),
+                        file("s3://test-data/genomics/homo_sapiens/illumina/fastq/test_R2.fastq.gz", checkIfExists: true)
+                    ],
+                    "bwamem3", // aligner
+                    file("s3://test-data/genomics/homo_sapiens/genome/bwamem3/", checkIfExists: true),
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna"),
+                    file("s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai"),
+                    []
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                {
+                    assert workflow.success
+                    assert snapshot(
+                        sanitizeOutput(workflow.out, unstableKeys:["cram_crai"],)
+                    ).match()
+                }
+            )
+        }
+    }
+}

@@ -8,6 +8,7 @@
 include { STAR_ALIGN                              } from "../../../modules/nf-core/star/align/main.nf"
 include { GNU_SORT as SORT_MERGE_JUNCTIONS        } from "../../../modules/nf-core/gnu/sort/main.nf"
 include { GNU_SORT as SORT_MERGE_SPLICE_JUNCTIONS } from "../../../modules/nf-core/gnu/sort/main.nf"
+include { groupBySample                           } from '../utils_nfcmgg_preprocessing_pipeline'
 
 workflow FASTQ_ALIGN_RNA {
     take:
@@ -31,7 +32,7 @@ workflow FASTQ_ALIGN_RNA {
     }
 
     // Align fastq files to reference genome
-    STAR_ALIGN(ch_to_align.star, "Illumina", "CMGG")
+    STAR_ALIGN(ch_to_align.star, false)
     // if aligner is STAR
     ch_bam = ch_bam.mix(STAR_ALIGN.out.bam)
     ch_reports = ch_reports.mix(
@@ -41,42 +42,14 @@ workflow FASTQ_ALIGN_RNA {
     )
 
     // Concatenate splice junction files
-    SORT_MERGE_SPLICE_JUNCTIONS(group_junctions(STAR_ALIGN.out.spl_junc_tab).map { meta, files -> [meta, files, "tab"]})
+    SORT_MERGE_SPLICE_JUNCTIONS(groupBySample(STAR_ALIGN.out.spl_junc_tab).map { meta, files -> [meta, files, "tab"] })
     // Concatenate junction files
-    SORT_MERGE_JUNCTIONS(group_junctions(STAR_ALIGN.out.junction).map { meta, files -> [meta, files, "junction"]})
+    SORT_MERGE_JUNCTIONS(groupBySample(STAR_ALIGN.out.junction).map { meta, files -> [meta, files, "junction"] })
 
     emit:
     bam              = ch_bam // channel: [ [meta], bam       ]
     splice_junctions = SORT_MERGE_SPLICE_JUNCTIONS.out.sorted // channel: [ [meta], splice_junctions ]
     junctions        = SORT_MERGE_JUNCTIONS.out.sorted // channel: [ [meta], junctions  ]
     reports          = ch_reports // channel: [ [meta], log       ]
-}
-
-def group_junctions(ch) {
-    return ch
-        .map { meta, files ->
-            def gk = (meta.chunks as Integer ?: 1)
-            return [
-                groupKey(
-                    meta - meta.subMap('readgroup', 'chunks') + [id: meta.id ==~ /^\d{4}\..*$/ ? meta.id[5..-1] : meta.id],
-                    gk,
-                ),
-                files,
-            ]
-        }
-        .groupTuple()
-        .map { meta, files ->
-            def gk = (meta.count as Integer ?: 1)
-            return [
-                groupKey(
-                    meta - meta.subMap('count') + [id: meta.samplename ?: meta.id],
-                    gk,
-                ),
-                files,
-            ]
-        }
-        .groupTuple()
-        .map { meta, files ->
-            return [meta, files.flatten()]
-        }
+    log_final        = STAR_ALIGN.out.log_final // channel: [ [meta], log_final ]
 }
