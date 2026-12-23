@@ -1,0 +1,181 @@
+nextflow_workflow {
+
+    name "Test Workflow FASTQ_UMICONSENSUS_FGUMI"
+    script "subworkflows/local/fastq_umiconsensus_fgumi/main.nf"
+    workflow "FASTQ_UMICONSENSUS_FGUMI"
+
+    tag "subworkflows"
+    tag "subworkflows/local"
+    tag "subworkflows/local/fastq_umiconsensus_fgumi"
+
+    test("umi consensus test") {
+        when {
+            workflow {
+                """
+                // [meta, [fq_1,fq_2]]
+                input[0] = channel.of([
+                    [
+                        id: 'test',
+                        readgroup: [
+                            ID: "test",
+                            SM: "test",
+                            LB: "lib1",
+                            PL: "ILLUMINA",
+                            PU: "unit1",
+                            PM: "model1",
+                            CN: "center1",
+                            PI: 300,
+                            DS: "description",
+                            DT: "2024-06-01"
+                        ],
+                        samplename: 'test',
+                        single_end: false,
+                        sample_type: 'DNA',
+                        markdup: "false",
+                        fgumi_extract_mode: "read_structures",
+                        fgumi_read_structure_r1: "3M3S+T",
+                        fgumi_read_structure_r2: "+T",
+                        fgumi_simplex_min_reads: 1,
+                        genome_data: [
+                            bwamem3: "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                            fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
+                            fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                            dict: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict"
+                        ]
+                    ], // meta map
+                    [
+                        file("https://github.com/nf-cmgg/test-datasets/raw/main/data/genomics/homo_sapiens/illumina/fastq/sample1_S31_R1_001.fastq.gz", checkIfExists: true),
+                        file("https://github.com/nf-cmgg/test-datasets/raw/main/data/genomics/homo_sapiens/illumina/fastq/sample1_S31_R2_001.fastq.gz", checkIfExists: true)
+                    ]
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                {
+                    assert workflow.success
+                    assert snapshot(
+                        sanitizeOutput(workflow.out, unstableKeys: ["bam"])
+                    ).match()
+                }
+            )
+        }
+    }
+
+    test("umi consensus test - multi-lane merge") {
+        when {
+            workflow {
+                """
+                def genome_data = [
+                    bwamem3: "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                    fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
+                    fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                    dict: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict"
+                ]
+                def reads_L001 = [
+                    file("s3://test-data/genomics/homo_sapiens/illumina/exome/fastq/sample1_R1.fq.gz", checkIfExists: true),
+                    file("s3://test-data/genomics/homo_sapiens/illumina/exome/fastq/sample1_R2.fq.gz", checkIfExists: true)
+                ]
+                def reads_L002 = [
+                    file("s3://test-data/genomics/homo_sapiens/illumina/exome/fastq/sample2_R1.fq.gz", checkIfExists: true),
+                    file("s3://test-data/genomics/homo_sapiens/illumina/exome/fastq/sample2_R2.fq.gz", checkIfExists: true)
+                ]
+                input[0] = channel.of(
+                    [
+                        [
+                            id: 'test_L001',
+                            count: 2,
+                            readgroup: [ID: "test_L001", SM: "test", LB: "lib1", PL: "ILLUMINA", PU: "unit1"],
+                            samplename: 'test',
+                            single_end: false,
+                            sample_type: 'DNA',
+                            markdup: "false",
+                            fgumi_extract_mode: "read_structures",
+                            fgumi_read_structure_r1: "3M3S+T",
+                            fgumi_read_structure_r2: "+T",
+                            fgumi_simplex_min_reads: 1,
+                            genome_data: genome_data
+                        ],
+                        reads_L001
+                    ],
+                    [
+                        [
+                            id: 'test_L002',
+                            count: 2,
+                            readgroup: [ID: "test_L002", SM: "test", LB: "lib1", PL: "ILLUMINA", PU: "unit2"],
+                            samplename: 'test',
+                            single_end: false,
+                            sample_type: 'DNA',
+                            markdup: "false",
+                            fgumi_extract_mode: "read_structures",
+                            fgumi_read_structure_r1: "3M3S+T",
+                            fgumi_read_structure_r2: "+T",
+                            fgumi_simplex_min_reads: 1,
+                            genome_data: genome_data
+                        ],
+                        reads_L002
+                    ]
+                )
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                {
+                    assert workflow.success
+                    assert snapshot(
+                        sanitizeOutput(workflow.out, unstableKeys: ["bam"])
+                    ).match()
+                }
+            )
+        }
+    }
+
+    test("umi consensus test - read_names stub") {
+        options "-stub"
+        when {
+            workflow {
+                """
+                input[0] = channel.of([
+                    [
+                        id: 'test',
+                        readgroup: [ID: "test", SM: "test", LB: "lib1", PL: "ILLUMINA"],
+                        samplename: 'test',
+                        single_end: false,
+                        sample_type: 'DNA',
+                        markdup: "false",
+                        fgumi_extract_mode: "read_names",
+                        fgumi_read_structure_r1: "+T",
+                        fgumi_read_structure_r2: "+T",
+                        fgumi_simplex_min_reads: 1,
+                        genome_data: [
+                            bwamem3: "s3://test-data/genomics/homo_sapiens/genome/bwamem3/",
+                            fasta: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna",
+                            fai: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.fna.fai",
+                            dict: "s3://test-data/genomics/homo_sapiens/genome/seq/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_chr21.dict"
+                        ]
+                    ],
+                    [
+                        file("https://github.com/nf-cmgg/test-datasets/raw/main/data/genomics/homo_sapiens/illumina/fastq/sample1_S31_R1_001.fastq.gz", checkIfExists: true),
+                        file("https://github.com/nf-cmgg/test-datasets/raw/main/data/genomics/homo_sapiens/illumina/fastq/sample1_S31_R2_001.fastq.gz", checkIfExists: true)
+                    ]
+                ])
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                {
+                    assert workflow.success
+                    assert snapshot(
+                        sanitizeOutput(workflow.out)
+                    ).match()
+                }
+            )
+        }
+    }
+}
